@@ -1,0 +1,19 @@
+profil,bluff_attempt,bluff_menang,win_rate_bluff_persen,win_rate_turnamen_persen,selisih_vs_baseline_persen
+Batu,445121,239520,53.81,11.98,41.31
+Calling_Station,9489,1956,20.61,37.39,8.11
+Maniak,25672,4318,16.82,0.03,4.32
+Penakut_Bom,60674,18732,30.87,1.35,18.37
+Trapper,83372,9794,11.75,0.53,-0.75
+Pressure_Sensitive,159006,50562,31.8,6.87,19.3
+Copycat,74712,15162,20.29,1.87,7.79
+Kelly_like,11536,918,7.96,0.5,-4.54
+AI_Belajar,13628,6550,48.06,51.97,35.56
+
+RINGKASAN_GLOBAL,,,,,
+total_bluff_attempt,883210
+total_bluff_menang,347512
+win_rate_bluff_global_persen,39.35
+baseline_win_rate_ronde_persen,12.5
+bom_joker_negatif_total,1230957
+bom_joker_positif_total (double joker),616640
+"seri_bom_joker_total (pot direfund, tanpa pemenang)",167670

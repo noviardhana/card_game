@@ -1,0 +1,1153 @@
+Log Simulasi God Mode
+Waktu   : 2026-07-09 15:10:15
+Model   : ai_model.pkl
+File Log: simulasi\simulasi_20260709_15-10-15.txt
+Konfigurasi: koin_awal=25, jumlah_pemain=8, maks_ronde=100
+
+
+============================================================
+🎬 MEMULAI TURNAMEN EKSIBISI (MODE LOG DETAIL & GOD MODE) 🎬
+============================================================
+
+🪑 KOMPOSISI MEJA (8 pemain, acak, AI maks 1x, profil lain maks 2x):
+   Kursi 0: Penakut_Bom
+   Kursi 1: Maniak
+   Kursi 2: Penakut_Bom
+   Kursi 3: Calling_Station
+   Kursi 4: Batu
+   Kursi 5: Calling_Station
+   Kursi 6: Copycat
+   Kursi 7: AI_Belajar
+💰 Koin awal per pemain : 25
+🔁 Batas maksimal ronde : 100
+
+----------------------------------------
+🏁 RONDE 1 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [10   ]
+   👀 Pemain 1 (Maniak             ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 2 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 3 (Calling_Station    ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [6    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [4    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 6 (Copycat            ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [1    ]
+   👀 Pemain 7 (AI_Belajar         ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 10)
+   👤 Pemain 1 (Maniak) memilih: RAISE (19 koin) (Biru: 7)
+   👤 Pemain 2 (Penakut_Bom) memilih: RAISE (14 koin) (Biru: 8)
+   👤 Pemain 3 (Calling_Station) memilih: CALL  (Biru: 6)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 4)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 9)
+   👤 Pemain 6 (Copycat) memilih: FOLD  (Biru: 1)
+   🤖 [AI_Belajar] (Sisa Koin: 20) membaca state: 'Sedang_Sekarat'
+   ➡️  AI MEMUTUSKAN: CALL
+
+⚔️ FASE SHOWDOWN! Total Pot: 88 koin. Pemain tersisa: 5 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Maniak): Merah [4] + Biru [7] -> Skor: 11
+   - Pemain 2 (Penakut_Bom): Merah [2] + Biru [8] -> Skor: 10
+   - Pemain 3 (Calling_Station): Merah [Joker] + Biru [6] -> Skor: 12
+   - Pemain 5 (Calling_Station): Merah [9] + Biru [9] -> Skor: 18
+   - Pemain 7 (AI_Belajar): Merah [6] + Biru [5] -> Skor: 11
+🏆 Pemenang Ronde: Pemain 5 (Calling_Station) meraup 88 koin!
+
+----------------------------------------
+🏁 RONDE 2 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [10   ]
+   👀 Pemain 1 (Maniak             ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [Joker]
+   👀 Pemain 2 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 3 (Calling_Station    ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [1    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [4    ]
+   👀 Pemain 6 (Copycat            ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 7 (AI_Belajar         ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [6    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 10)
+   👤 Pemain 1 (Maniak) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 2 (Penakut_Bom) memilih: RAISE (1 koin) (Biru: 7)
+   👤 Pemain 3 (Calling_Station) memilih: CALL  (Biru: 1)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 8)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 4)
+   👤 Pemain 6 (Copycat) memilih: CALL  (Biru: 9)
+   🤖 [AI_Belajar] (Sisa Koin: 10) membaca state: 'Sedang_Sekarat'
+   ➡️  AI MEMUTUSKAN: CALL
+
+⚔️ FASE SHOWDOWN! Total Pot: 57 koin. Pemain tersisa: 6 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Maniak): Merah [3] + Biru [Joker] -> Skor: 6
+   - Pemain 2 (Penakut_Bom): Merah [6] + Biru [7] -> Skor: 13
+   - Pemain 3 (Calling_Station): Merah [1] + Biru [1] -> Skor: 2
+   - Pemain 5 (Calling_Station): Merah [10] + Biru [4] -> Skor: 14
+   - Pemain 6 (Copycat): Merah [5] + Biru [9] -> Skor: 14
+   - Pemain 7 (AI_Belajar): Merah [2] + Biru [6] -> Skor: 8
+   🤝 Ada TIE antara Pemain [6, 5] dengan skor 14.
+   🏆 Pemenang dipilih berdasarkan nilai kartu Biru (tertiary tiebreaker).
+🏆 Pemenang Ronde: Pemain 6 (Copycat) meraup 57 koin!
+
+----------------------------------------
+🏁 RONDE 3 DIMULAI 🏁
+----------------------------------------
+💀 Pemain 1 (Maniak) TERELIMINASI (Bangkrut).
+💀 Pemain 2 (Penakut_Bom) TERELIMINASI (Bangkrut).
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 3 (Calling_Station    ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [1    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 6 (Copycat            ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 7 (AI_Belajar         ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [6    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 2)
+   👤 Pemain 3 (Calling_Station) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 4 (Batu) memilih: CALL  (Biru: 8)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 9)
+   👤 Pemain 6 (Copycat) memilih: FOLD  (Biru: 3)
+   👤 Pemain 7 (AI_Belajar) ALL-IN, otomatis CALL (koin sudah habis).
+
+⚔️ FASE SHOWDOWN! Total Pot: 40 koin. Pemain tersisa: 4 orang.
+   Kalkulasi Skor:
+   - Pemain 3 (Calling_Station): Merah [4] + Biru [1] -> Skor: 5
+   - Pemain 4 (Batu): Merah [9] + Biru [8] -> Skor: 17
+   - Pemain 5 (Calling_Station): Merah [2] + Biru [9] -> Skor: 11
+   - Pemain 7 (AI_Belajar): Merah [5] + Biru [6] -> Skor: 11
+🏆 Pemenang Ronde: Pemain 4 (Batu) meraup 40 koin!
+
+----------------------------------------
+🏁 RONDE 4 DIMULAI 🏁
+----------------------------------------
+💀 Pemain 3 (Calling_Station) TERELIMINASI (Bangkrut).
+💀 Pemain 7 (AI_Belajar) TERELIMINASI (Bangkrut).
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [1    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [Joker]
+   👀 Pemain 6 (Copycat            ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [4    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 2)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 1)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: Joker)
+   👤 Pemain 6 (Copycat) memilih: FOLD  (Biru: 4)
+
+⚔️ FASE SHOWDOWN! Total Pot: 25 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 5 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [Joker]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [4    ]
+   👀 Pemain 6 (Copycat            ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [2    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 3)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 4)
+   👤 Pemain 6 (Copycat) memilih: FOLD  (Biru: 2)
+
+⚔️ FASE SHOWDOWN! Total Pot: 25 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Penakut_Bom): Merah [4] + Biru [Joker] -> Skor: 8
+   - Pemain 5 (Calling_Station): Merah [1] + Biru [4] -> Skor: 5
+🏆 Pemenang Ronde: Pemain 0 (Penakut_Bom) meraup 25 koin!
+
+----------------------------------------
+🏁 RONDE 6 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [6    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [10   ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [4    ]
+   👀 Pemain 6 (Copycat            ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [7    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: CALL  (Biru: 6)
+   👤 Pemain 4 (Batu) memilih: CALL  (Biru: 10)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 4)
+   👤 Pemain 6 (Copycat) memilih: RAISE (21 koin) (Biru: 7)
+
+⚔️ FASE SHOWDOWN! Total Pot: 56 koin. Pemain tersisa: 4 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Penakut_Bom): Merah [4] + Biru [6] -> Skor: 10
+   - Pemain 4 (Batu): Merah [7] + Biru [10] -> Skor: 17
+   - Pemain 5 (Calling_Station): Merah [Joker] + Biru [4] -> Skor: 8
+   - Pemain 6 (Copycat): Merah [9] + Biru [7] -> Skor: 16
+🏆 Pemenang Ronde: Pemain 4 (Batu) meraup 56 koin!
+
+----------------------------------------
+🏁 RONDE 7 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [6    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 6 (Copycat            ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [3    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: CALL  (Biru: 6)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 7)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 2)
+   👤 Pemain 6 (Copycat) memilih: FOLD  (Biru: 3)
+
+⚔️ FASE SHOWDOWN! Total Pot: 30 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Penakut_Bom): Merah [8] + Biru [6] -> Skor: 14
+   - Pemain 5 (Calling_Station): Merah [6] + Biru [2] -> Skor: 8
+🏆 Pemenang Ronde: Pemain 0 (Penakut_Bom) meraup 30 koin!
+
+----------------------------------------
+🏁 RONDE 8 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [1    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [6    ]
+   👀 Pemain 6 (Copycat            ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [10   ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 1)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 8)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 6)
+   👤 Pemain 6 (Copycat) memilih: RAISE (13 koin) (Biru: 10)
+
+⚔️ FASE SHOWDOWN! Total Pot: 38 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 5 (Calling_Station): Merah [2] + Biru [6] -> Skor: 8
+   - Pemain 6 (Copycat): Merah [10] + Biru [10] -> Skor: 20
+🏆 Pemenang Ronde: Pemain 6 (Copycat) meraup 38 koin!
+
+----------------------------------------
+🏁 RONDE 9 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [10   ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [Joker]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 6 (Copycat            ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [8    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 10)
+   👤 Pemain 4 (Batu) memilih: CALL  (Biru: Joker)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 9)
+   👤 Pemain 6 (Copycat) memilih: RAISE (21 koin) (Biru: 8)
+
+⚔️ FASE SHOWDOWN! Total Pot: 51 koin. Pemain tersisa: 3 orang.
+   Kalkulasi Skor:
+   - Pemain 4 (Batu): Merah [10] + Biru [Joker] -> 💣 TERKENA BOM JOKER! (Skor Minus Tak Terhingga)
+   - Pemain 5 (Calling_Station): Merah [6] + Biru [9] -> Skor: 15
+   - Pemain 6 (Copycat): Merah [1] + Biru [8] -> Skor: 9
+🏆 Pemenang Ronde: Pemain 5 (Calling_Station) meraup 51 koin!
+
+----------------------------------------
+🏁 RONDE 10 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [8    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [6    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [4    ]
+   👀 Pemain 6 (Copycat            ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [1    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: RAISE (16 koin) (Biru: 8)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 6)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 4)
+   👤 Pemain 6 (Copycat) memilih: FOLD  (Biru: 1)
+
+⚔️ FASE SHOWDOWN! Total Pot: 41 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Penakut_Bom): Merah [Joker] + Biru [8] -> Skor: 16
+   - Pemain 5 (Calling_Station): Merah [3] + Biru [4] -> Skor: 7
+🏆 Pemenang Ronde: Pemain 0 (Penakut_Bom) meraup 41 koin!
+
+----------------------------------------
+🏁 RONDE 11 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [4    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [6    ]
+   👀 Pemain 6 (Copycat            ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [1    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 4)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 9)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 6)
+   👤 Pemain 6 (Copycat) memilih: FOLD  (Biru: 1)
+
+⚔️ FASE SHOWDOWN! Total Pot: 25 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 12 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [1    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [6    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [Joker]
+   👀 Pemain 6 (Copycat            ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [2    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 1)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 6)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: Joker)
+   👤 Pemain 6 (Copycat) ALL-IN, otomatis CALL (koin sudah habis).
+
+⚔️ FASE SHOWDOWN! Total Pot: 25 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 5 (Calling_Station): Merah [9] + Biru [Joker] -> Skor: 18
+   - Pemain 6 (Copycat): Merah [10] + Biru [2] -> Skor: 12
+🏆 Pemenang Ronde: Pemain 5 (Calling_Station) meraup 25 koin!
+
+----------------------------------------
+🏁 RONDE 13 DIMULAI 🏁
+----------------------------------------
+💀 Pemain 6 (Copycat) TERELIMINASI (Bangkrut).
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [5    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [6    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [10   ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: CALL  (Biru: 5)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 6)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 10)
+
+⚔️ FASE SHOWDOWN! Total Pot: 25 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Penakut_Bom): Merah [6] + Biru [5] -> Skor: 11
+   - Pemain 5 (Calling_Station): Merah [10] + Biru [10] -> Skor: 20
+🏆 Pemenang Ronde: Pemain 5 (Calling_Station) meraup 25 koin!
+
+----------------------------------------
+🏁 RONDE 14 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [4    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [10   ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [3    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 4)
+   👤 Pemain 4 (Batu) memilih: CALL  (Biru: 10)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 3)
+
+⚔️ FASE SHOWDOWN! Total Pot: 25 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 4 (Batu): Merah [10] + Biru [10] -> Skor: 20
+   - Pemain 5 (Calling_Station): Merah [Joker] + Biru [3] -> Skor: 6
+🏆 Pemenang Ronde: Pemain 4 (Batu) meraup 25 koin!
+
+----------------------------------------
+🏁 RONDE 15 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [Joker]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [4    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 2)
+   👤 Pemain 4 (Batu) memilih: CALL  (Biru: Joker)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 4)
+
+⚔️ FASE SHOWDOWN! Total Pot: 25 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 4 (Batu): Merah [5] + Biru [Joker] -> Skor: 10
+   - Pemain 5 (Calling_Station): Merah [2] + Biru [4] -> Skor: 6
+🏆 Pemenang Ronde: Pemain 4 (Batu) meraup 25 koin!
+
+----------------------------------------
+🏁 RONDE 16 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [4    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [8    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 2)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 4)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 8)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 17 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [7    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [3    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: RAISE (5 koin) (Biru: 7)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 2)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 3)
+
+⚔️ FASE SHOWDOWN! Total Pot: 25 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Penakut_Bom): Merah [Joker] + Biru [7] -> Skor: 14
+   - Pemain 5 (Calling_Station): Merah [6] + Biru [3] -> Skor: 9
+🏆 Pemenang Ronde: Pemain 0 (Penakut_Bom) meraup 25 koin!
+
+----------------------------------------
+🏁 RONDE 18 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [5    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [4    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: RAISE (17 koin) (Biru: 8)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 5)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 4)
+
+⚔️ FASE SHOWDOWN! Total Pot: 37 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Penakut_Bom): Merah [1] + Biru [8] -> Skor: 9
+   - Pemain 5 (Calling_Station): Merah [Joker] + Biru [4] -> Skor: 8
+🏆 Pemenang Ronde: Pemain 0 (Penakut_Bom) meraup 37 koin!
+
+----------------------------------------
+🏁 RONDE 19 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [1    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 1)
+   👤 Pemain 4 (Batu) memilih: CALL  (Biru: 8)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 5)
+
+⚔️ FASE SHOWDOWN! Total Pot: 25 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 4 (Batu): Merah [7] + Biru [8] -> Skor: 15
+   - Pemain 5 (Calling_Station): Merah [9] + Biru [5] -> Skor: 14
+🏆 Pemenang Ronde: Pemain 4 (Batu) meraup 25 koin!
+
+----------------------------------------
+🏁 RONDE 20 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [4    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [9    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 4)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 3)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 9)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 21 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [5    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [1    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: RAISE (10 koin) (Biru: 9)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 5)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 1)
+
+⚔️ FASE SHOWDOWN! Total Pot: 30 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Penakut_Bom): Merah [9] + Biru [9] -> Skor: 18
+   - Pemain 5 (Calling_Station): Merah [2] + Biru [1] -> Skor: 3
+🏆 Pemenang Ronde: Pemain 0 (Penakut_Bom) meraup 30 koin!
+
+----------------------------------------
+🏁 RONDE 22 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [4    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 3)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 9)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 4)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 23 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [6    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 3)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 7)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 6)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 24 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [6    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: RAISE (22 koin) (Biru: 7)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 3)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 6)
+
+⚔️ FASE SHOWDOWN! Total Pot: 42 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Penakut_Bom): Merah [6] + Biru [7] -> Skor: 13
+   - Pemain 5 (Calling_Station): Merah [4] + Biru [6] -> Skor: 10
+🏆 Pemenang Ronde: Pemain 0 (Penakut_Bom) meraup 42 koin!
+
+----------------------------------------
+🏁 RONDE 25 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [6    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [5    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [8    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: CALL  (Biru: 6)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 5)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 8)
+
+⚔️ FASE SHOWDOWN! Total Pot: 25 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Penakut_Bom): Merah [7] + Biru [6] -> Skor: 13
+   - Pemain 5 (Calling_Station): Merah [8] + Biru [8] -> Skor: 16
+🏆 Pemenang Ronde: Pemain 5 (Calling_Station) meraup 25 koin!
+
+----------------------------------------
+🏁 RONDE 26 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [10   ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [8    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: RAISE (23 koin) (Biru: 7)
+   👤 Pemain 4 (Batu) memilih: CALL  (Biru: 10)
+   👤 Pemain 5 (Calling_Station) memilih: RAISE (11 koin) (Biru: 8)
+
+⚔️ FASE SHOWDOWN! Total Pot: 54 koin. Pemain tersisa: 3 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Penakut_Bom): Merah [7] + Biru [7] -> Skor: 14
+   - Pemain 4 (Batu): Merah [5] + Biru [10] -> Skor: 15
+   - Pemain 5 (Calling_Station): Merah [6] + Biru [8] -> Skor: 14
+🏆 Pemenang Ronde: Pemain 4 (Batu) meraup 54 koin!
+
+----------------------------------------
+🏁 RONDE 27 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [10   ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [3    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 10)
+   👤 Pemain 4 (Batu) memilih: CALL  (Biru: 9)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 3)
+
+⚔️ FASE SHOWDOWN! Total Pot: 25 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 4 (Batu): Merah [9] + Biru [9] -> Skor: 18
+   - Pemain 5 (Calling_Station): Merah [7] + Biru [3] -> Skor: 10
+🏆 Pemenang Ronde: Pemain 4 (Batu) meraup 25 koin!
+
+----------------------------------------
+🏁 RONDE 28 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [4    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [1    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: RAISE (2 koin) (Biru: 7)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 4)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 1)
+
+⚔️ FASE SHOWDOWN! Total Pot: 22 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Penakut_Bom): Merah [8] + Biru [7] -> Skor: 15
+   - Pemain 5 (Calling_Station): Merah [5] + Biru [1] -> Skor: 6
+🏆 Pemenang Ronde: Pemain 0 (Penakut_Bom) meraup 22 koin!
+
+----------------------------------------
+🏁 RONDE 29 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [4    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [1    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [Joker]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 4)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 1)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: Joker)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 30 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [1    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: FOLD  (Biru: 3)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 8)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 1)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 31 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [4    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [8    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Penakut_Bom) memilih: RAISE (7 koin) (Biru: 9)
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 4)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 8)
+
+⚔️ FASE SHOWDOWN! Total Pot: 27 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Penakut_Bom): Merah [3] + Biru [9] -> Skor: 12
+   - Pemain 5 (Calling_Station): Merah [5] + Biru [8] -> Skor: 13
+🏆 Pemenang Ronde: Pemain 5 (Calling_Station) meraup 27 koin!
+
+----------------------------------------
+🏁 RONDE 32 DIMULAI 🏁
+----------------------------------------
+💀 Pemain 0 (Penakut_Bom) TERELIMINASI (Bangkrut).
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [Joker]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [2    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: CALL  (Biru: Joker)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 2)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 4 (Batu): Merah [10] + Biru [Joker] -> 💣 TERKENA BOM JOKER! (Skor Minus Tak Terhingga)
+   - Pemain 5 (Calling_Station): Merah [2] + Biru [2] -> Skor: 4
+🏆 Pemenang Ronde: Pemain 5 (Calling_Station) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 33 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [10   ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 3)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 10)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 34 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [10   ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [Joker]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: CALL  (Biru: 10)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: Joker)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 4 (Batu): Merah [10] + Biru [10] -> Skor: 20
+   - Pemain 5 (Calling_Station): Merah [8] + Biru [Joker] -> Skor: 16
+🏆 Pemenang Ronde: Pemain 4 (Batu) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 35 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 2)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 5)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 36 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [8    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [10   ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: CALL  (Biru: 8)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 10)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 4 (Batu): Merah [Joker] + Biru [8] -> Skor: 16
+   - Pemain 5 (Calling_Station): Merah [6] + Biru [10] -> Skor: 16
+   🤝 Ada TIE antara Pemain [5, 4] dengan skor 16.
+   🏆 Pemenang dipilih berdasarkan nilai kartu Biru (tertiary tiebreaker).
+🏆 Pemenang Ronde: Pemain 5 (Calling_Station) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 37 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [3    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 2)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 3)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 38 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [7    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 2)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 7)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 39 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [5    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [Joker]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 5)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: Joker)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 40 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [1    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [Joker]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 1)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: Joker)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 41 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [7    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: CALL  (Biru: 9)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 7)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 4 (Batu): Merah [7] + Biru [9] -> Skor: 16
+   - Pemain 5 (Calling_Station): Merah [6] + Biru [7] -> Skor: 13
+🏆 Pemenang Ronde: Pemain 4 (Batu) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 42 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [8    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [4    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 8)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 4)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 43 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [3    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [6    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 3)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 6)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 44 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [6    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [1    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 6)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 1)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 45 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [9    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: CALL  (Biru: 9)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 5)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 4 (Batu): Merah [Joker] + Biru [9] -> Skor: 18
+   - Pemain 5 (Calling_Station): Merah [6] + Biru [5] -> Skor: 11
+🏆 Pemenang Ronde: Pemain 4 (Batu) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 46 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [2    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 2)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 5)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 47 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [1    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 2)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 1)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 48 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 9)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 5)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 49 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [Joker]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [7    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: CALL  (Biru: Joker)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 7)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 4 (Batu): Merah [3] + Biru [Joker] -> Skor: 6
+   - Pemain 5 (Calling_Station): Merah [8] + Biru [7] -> Skor: 15
+🏆 Pemenang Ronde: Pemain 5 (Calling_Station) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 50 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [7    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [10   ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 7)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 10)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 51 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [9    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 2)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 9)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 52 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [6    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) memilih: FOLD  (Biru: 6)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 5)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 5 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 53 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 4 (Batu               ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [6    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 4 (Batu) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 6)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 4 (Batu): Merah [1] + Biru [9] -> Skor: 10
+   - Pemain 5 (Calling_Station): Merah [9] + Biru [6] -> Skor: 15
+🏆 Pemenang Ronde: Pemain 5 (Calling_Station) meraup 15 koin!
+
+----------------------------------------
+🏁 RONDE 54 DIMULAI 🏁
+----------------------------------------
+💀 Pemain 4 (Batu) TERELIMINASI (Bangkrut).
+
+============================================================
+🎉 TURNAMEN SELESAI! JUARANYA ADALAH PEMAIN 5 (Calling_Station) 🎉
+============================================================

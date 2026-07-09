@@ -1,0 +1,277 @@
+Log Simulasi God Mode
+Waktu   : 2026-07-09 15:08:16
+Model   : ai_model.pkl
+File Log: simulasi\simulasi_20260709_15-08-16.txt
+Konfigurasi: koin_awal=25, jumlah_pemain=8, maks_ronde=200
+
+
+============================================================
+🎬 MEMULAI TURNAMEN EKSIBISI (MODE LOG DETAIL & GOD MODE) 🎬
+============================================================
+
+🪑 KOMPOSISI MEJA (8 pemain, acak, AI maks 1x, profil lain maks 2x):
+   Kursi 0: Batu
+   Kursi 1: Copycat
+   Kursi 2: Maniak
+   Kursi 3: Trapper
+   Kursi 4: Calling_Station
+   Kursi 5: Calling_Station
+   Kursi 6: Kelly_like
+   Kursi 7: AI_Belajar
+💰 Koin awal per pemain : 25
+🔁 Batas maksimal ronde : 200
+
+----------------------------------------
+🏁 RONDE 1 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Batu               ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 1 (Copycat            ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [10   ]
+   👀 Pemain 2 (Maniak             ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 3 (Trapper            ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [6    ]
+   👀 Pemain 4 (Calling_Station    ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [1    ]
+   👀 Pemain 6 (Kelly_like         ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [4    ]
+   👀 Pemain 7 (AI_Belajar         ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [2    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Batu) memilih: FOLD  (Biru: 7)
+   👤 Pemain 1 (Copycat) memilih: CALL  (Biru: 10)
+   👤 Pemain 2 (Maniak) memilih: RAISE (19 koin) (Biru: 8)
+   👤 Pemain 3 (Trapper) memilih: CALL  (Biru: 6)
+   👤 Pemain 4 (Calling_Station) memilih: CALL  (Biru: 9)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 1)
+   👤 Pemain 6 (Kelly_like) memilih: FOLD  (Biru: 4)
+   🤖 [AI_Belajar] (Sisa Koin: 20) membaca state: 'Rendah_Sekarat'
+   ➡️  AI MEMUTUSKAN: CALL
+
+⚔️ FASE SHOWDOWN! Total Pot: 84 koin. Pemain tersisa: 6 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Copycat): Merah [Joker] + Biru [10] -> 💣 TERKENA BOM JOKER! (Skor Minus Tak Terhingga)
+   - Pemain 2 (Maniak): Merah [5] + Biru [8] -> Skor: 13
+   - Pemain 3 (Trapper): Merah [4] + Biru [6] -> Skor: 10
+   - Pemain 4 (Calling_Station): Merah [3] + Biru [9] -> Skor: 12
+   - Pemain 5 (Calling_Station): Merah [10] + Biru [1] -> Skor: 11
+   - Pemain 7 (AI_Belajar): Merah [9] + Biru [2] -> Skor: 11
+🏆 Pemenang Ronde: Pemain 2 (Maniak) meraup 84 koin!
+
+----------------------------------------
+🏁 RONDE 2 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Batu               ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [10   ]
+   👀 Pemain 1 (Copycat            ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [5    ]
+   👀 Pemain 2 (Maniak             ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [9    ]
+   👀 Pemain 3 (Trapper            ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [6    ]
+   👀 Pemain 4 (Calling_Station    ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 6 (Kelly_like         ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [1    ]
+   👀 Pemain 7 (AI_Belajar         ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [Joker]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Batu) memilih: CALL  (Biru: 10)
+   👤 Pemain 1 (Copycat) memilih: CALL  (Biru: 5)
+   👤 Pemain 2 (Maniak) memilih: CALL  (Biru: 9)
+   👤 Pemain 3 (Trapper) memilih: CALL  (Biru: 6)
+   👤 Pemain 4 (Calling_Station) memilih: CALL  (Biru: 8)
+   👤 Pemain 5 (Calling_Station) memilih: CALL  (Biru: 7)
+   👤 Pemain 6 (Kelly_like) memilih: FOLD  (Biru: 1)
+   🤖 [AI_Belajar] (Sisa Koin: 10) membaca state: 'Joker_Sekarat'
+   ➡️  AI MEMUTUSKAN: CALL
+
+⚔️ FASE SHOWDOWN! Total Pot: 75 koin. Pemain tersisa: 7 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Batu): Merah [6] + Biru [10] -> Skor: 16
+   - Pemain 1 (Copycat): Merah [8] + Biru [5] -> Skor: 13
+   - Pemain 2 (Maniak): Merah [Joker] + Biru [9] -> Skor: 18
+   - Pemain 3 (Trapper): Merah [10] + Biru [6] -> Skor: 16
+   - Pemain 4 (Calling_Station): Merah [1] + Biru [8] -> Skor: 9
+   - Pemain 5 (Calling_Station): Merah [9] + Biru [7] -> Skor: 16
+   - Pemain 7 (AI_Belajar): Merah [7] + Biru [Joker] -> Skor: 14
+🏆 Pemenang Ronde: Pemain 2 (Maniak) meraup 75 koin!
+
+----------------------------------------
+🏁 RONDE 3 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Batu               ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 1 (Copycat            ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 2 (Maniak             ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [10   ]
+   👀 Pemain 3 (Trapper            ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 4 (Calling_Station    ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [Joker]
+   👀 Pemain 5 (Calling_Station    ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 6 (Kelly_like         ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [6    ]
+   👀 Pemain 7 (AI_Belajar         ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Batu) memilih: FOLD  (Biru: 7)
+   👤 Pemain 1 (Copycat) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 2 (Maniak) memilih: RAISE (132 koin) (Biru: 10)
+   👤 Pemain 3 (Trapper) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 4 (Calling_Station) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 5 (Calling_Station) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 6 (Kelly_like) memilih: CALL  (Biru: 6)
+   👤 Pemain 7 (AI_Belajar) ALL-IN, otomatis CALL (koin sudah habis).
+
+⚔️ FASE SHOWDOWN! Total Pot: 177 koin. Pemain tersisa: 7 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Copycat): Merah [6] + Biru [2] -> Skor: 8
+   - Pemain 2 (Maniak): Merah [5] + Biru [10] -> Skor: 15
+   - Pemain 3 (Trapper): Merah [2] + Biru [3] -> Skor: 5
+   - Pemain 4 (Calling_Station): Merah [Joker] + Biru [Joker] -> 🌟 DUA JOKER! MENANG MUTLAK!
+   - Pemain 5 (Calling_Station): Merah [4] + Biru [9] -> Skor: 13
+   - Pemain 6 (Kelly_like): Merah [10] + Biru [6] -> Skor: 16
+   - Pemain 7 (AI_Belajar): Merah [3] + Biru [5] -> Skor: 8
+🏆 Pemenang Ronde: Pemain 4 (Calling_Station) meraup 177 koin!
+
+----------------------------------------
+🏁 RONDE 4 DIMULAI 🏁
+----------------------------------------
+💀 Pemain 1 (Copycat) TERELIMINASI (Bangkrut).
+💀 Pemain 3 (Trapper) TERELIMINASI (Bangkrut).
+💀 Pemain 5 (Calling_Station) TERELIMINASI (Bangkrut).
+💀 Pemain 7 (AI_Belajar) TERELIMINASI (Bangkrut).
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Batu               ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 2 (Maniak             ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [6    ]
+   👀 Pemain 4 (Calling_Station    ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 6 (Kelly_like         ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [3    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Batu) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 2 (Maniak) memilih: RAISE (8 koin) (Biru: 6)
+   👤 Pemain 4 (Calling_Station) memilih: CALL  (Biru: 7)
+   👤 Pemain 6 (Kelly_like) ALL-IN, otomatis CALL (koin sudah habis).
+
+⚔️ FASE SHOWDOWN! Total Pot: 33 koin. Pemain tersisa: 4 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Batu): Merah [2] + Biru [2] -> Skor: 4
+   - Pemain 2 (Maniak): Merah [Joker] + Biru [6] -> Skor: 12
+   - Pemain 4 (Calling_Station): Merah [1] + Biru [7] -> Skor: 8
+   - Pemain 6 (Kelly_like): Merah [9] + Biru [3] -> Skor: 12
+   🤝 Ada TIE antara Pemain [2, 6] dengan skor 12.
+   🏆 Pemenang dipilih berdasarkan nilai kartu Biru (tertiary tiebreaker).
+🏆 Pemenang Ronde: Pemain 2 (Maniak) meraup 33 koin!
+
+----------------------------------------
+🏁 RONDE 5 DIMULAI 🏁
+----------------------------------------
+💀 Pemain 0 (Batu) TERELIMINASI (Bangkrut).
+💀 Pemain 6 (Kelly_like) TERELIMINASI (Bangkrut).
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 2 (Maniak             ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [Joker]
+   👀 Pemain 4 (Calling_Station    ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [6    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 2 (Maniak) memilih: RAISE (20 koin) (Biru: Joker)
+   👤 Pemain 4 (Calling_Station) memilih: CALL  (Biru: 6)
+
+⚔️ FASE SHOWDOWN! Total Pot: 35 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 2 (Maniak): Merah [9] + Biru [Joker] -> Skor: 18
+   - Pemain 4 (Calling_Station): Merah [7] + Biru [6] -> Skor: 13
+🏆 Pemenang Ronde: Pemain 2 (Maniak) meraup 35 koin!
+
+----------------------------------------
+🏁 RONDE 6 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 2 (Maniak             ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 4 (Calling_Station    ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [3    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 2 (Maniak) memilih: RAISE (28 koin) (Biru: 8)
+   👤 Pemain 4 (Calling_Station) memilih: CALL  (Biru: 3)
+
+⚔️ FASE SHOWDOWN! Total Pot: 43 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 2 (Maniak): Merah [5] + Biru [8] -> Skor: 13
+   - Pemain 4 (Calling_Station): Merah [7] + Biru [3] -> Skor: 10
+🏆 Pemenang Ronde: Pemain 2 (Maniak) meraup 43 koin!
+
+----------------------------------------
+🏁 RONDE 7 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 2 (Maniak             ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [Joker]
+   👀 Pemain 4 (Calling_Station    ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [4    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 2 (Maniak) memilih: RAISE (23 koin) (Biru: Joker)
+   👤 Pemain 4 (Calling_Station) memilih: CALL  (Biru: 4)
+
+⚔️ FASE SHOWDOWN! Total Pot: 38 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 2 (Maniak): Merah [9] + Biru [Joker] -> Skor: 18
+   - Pemain 4 (Calling_Station): Merah [3] + Biru [4] -> Skor: 7
+🏆 Pemenang Ronde: Pemain 2 (Maniak) meraup 38 koin!
+
+----------------------------------------
+🏁 RONDE 8 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 2 (Maniak             ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [Joker]
+   👀 Pemain 4 (Calling_Station    ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [2    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 2 (Maniak) memilih: RAISE (55 koin) (Biru: Joker)
+   👤 Pemain 4 (Calling_Station) memilih: CALL  (Biru: 2)
+
+⚔️ FASE SHOWDOWN! Total Pot: 70 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 2 (Maniak): Merah [2] + Biru [Joker] -> Skor: 4
+   - Pemain 4 (Calling_Station): Merah [9] + Biru [2] -> Skor: 11
+🏆 Pemenang Ronde: Pemain 4 (Calling_Station) meraup 70 koin!
+
+----------------------------------------
+🏁 RONDE 9 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 2 (Maniak             ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 4 (Calling_Station    ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [10   ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 2 (Maniak) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 4 (Calling_Station) memilih: CALL  (Biru: 10)
+
+⚔️ FASE SHOWDOWN! Total Pot: 13 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 2 (Maniak): Merah [7] + Biru [2] -> Skor: 9
+   - Pemain 4 (Calling_Station): Merah [5] + Biru [10] -> Skor: 15
+🏆 Pemenang Ronde: Pemain 4 (Calling_Station) meraup 13 koin!
+
+----------------------------------------
+🏁 RONDE 10 DIMULAI 🏁
+----------------------------------------
+💀 Pemain 2 (Maniak) TERELIMINASI (Bangkrut).
+
+============================================================
+🎉 TURNAMEN SELESAI! JUARANYA ADALAH PEMAIN 4 (Calling_Station) 🎉
+============================================================

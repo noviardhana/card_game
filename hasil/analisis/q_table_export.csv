@@ -1,0 +1,11 @@
+State,Fold_Q,Call_Q,Raise_Q,Best_Action,Max_Q
+Angka_10_Beresiko_Aman,-5.0,17.0722,-32.4634,call,17.0722
+Angka_10_Beresiko_Sekarat,-4.9997,34.5414,8.8192,call,34.5414
+Joker_Aman,-5.0,9.6401,-94.1625,call,9.6401
+Joker_Sekarat,-4.9998,10.2816,4.9919,call,10.2816
+Rendah_Aman,-5.0,9.3523,-90.4907,call,9.3523
+Rendah_Sekarat,-5.0,15.1788,-6.2138,call,15.1788
+Sedang_Aman,-5.0,8.7541,-139.2346,call,8.7541
+Sedang_Sekarat,-5.0,5.4856,1.1479,call,5.4856
+Tinggi_Aman_Aman,-5.0,34.6372,-35.0298,call,34.6372
+Tinggi_Aman_Sekarat,-5.0,65.912,9.2519,call,65.912

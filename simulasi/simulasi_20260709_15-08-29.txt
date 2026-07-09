@@ -1,0 +1,963 @@
+Log Simulasi God Mode
+Waktu   : 2026-07-09 15:08:29
+Model   : ai_model.pkl
+File Log: simulasi\simulasi_20260709_15-08-29.txt
+Konfigurasi: koin_awal=25, jumlah_pemain=8, maks_ronde=200
+
+
+============================================================
+🎬 MEMULAI TURNAMEN EKSIBISI (MODE LOG DETAIL & GOD MODE) 🎬
+============================================================
+
+🪑 KOMPOSISI MEJA (8 pemain, acak, AI maks 1x, profil lain maks 2x):
+   Kursi 0: Kelly_like
+   Kursi 1: Pressure_Sensitive
+   Kursi 2: Trapper
+   Kursi 3: Copycat
+   Kursi 4: Penakut_Bom
+   Kursi 5: AI_Belajar
+   Kursi 6: Maniak
+   Kursi 7: Calling_Station
+💰 Koin awal per pemain : 25
+🔁 Batas maksimal ronde : 200
+
+----------------------------------------
+🏁 RONDE 1 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Kelly_like         ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [4    ]
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 2 (Trapper            ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [6    ]
+   👀 Pemain 3 (Copycat            ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 4 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [10   ]
+   👀 Pemain 5 (AI_Belajar         ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [1    ]
+   👀 Pemain 6 (Maniak             ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Kelly_like) memilih: FOLD  (Biru: 4)
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 7)
+   👤 Pemain 2 (Trapper) memilih: CALL  (Biru: 6)
+   👤 Pemain 3 (Copycat) memilih: CALL  (Biru: 8)
+   👤 Pemain 4 (Penakut_Bom) memilih: FOLD  (Biru: 10)
+   🤖 [AI_Belajar] (Sisa Koin: 20) membaca state: 'Rendah_Sekarat'
+   ➡️  AI MEMUTUSKAN: CALL
+   👤 Pemain 6 (Maniak) memilih: RAISE (20 koin) (Biru: 3)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 5)
+
+⚔️ FASE SHOWDOWN! Total Pot: 85 koin. Pemain tersisa: 6 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [2] + Biru [7] -> Skor: 9
+   - Pemain 2 (Trapper): Merah [Joker] + Biru [6] -> Skor: 12
+   - Pemain 3 (Copycat): Merah [6] + Biru [8] -> Skor: 14
+   - Pemain 5 (AI_Belajar): Merah [3] + Biru [1] -> Skor: 4
+   - Pemain 6 (Maniak): Merah [5] + Biru [3] -> Skor: 8
+   - Pemain 7 (Calling_Station): Merah [10] + Biru [5] -> Skor: 15
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 85 koin!
+
+----------------------------------------
+🏁 RONDE 2 DIMULAI 🏁
+----------------------------------------
+💀 Pemain 6 (Maniak) TERELIMINASI (Bangkrut).
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Kelly_like         ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [6    ]
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [4    ]
+   👀 Pemain 2 (Trapper            ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 3 (Copycat            ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [2    ]
+   👀 Pemain 4 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [Joker]
+   👀 Pemain 5 (AI_Belajar         ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [10   ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Kelly_like) memilih: CALL  (Biru: 6)
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 4)
+   👤 Pemain 2 (Trapper) memilih: FOLD  (Biru: 3)
+   👤 Pemain 3 (Copycat) memilih: FOLD  (Biru: 2)
+   👤 Pemain 4 (Penakut_Bom) memilih: FOLD  (Biru: Joker)
+   🤖 [AI_Belajar] (Sisa Koin: 10) membaca state: 'Sedang_Sekarat'
+   ➡️  AI MEMUTUSKAN: CALL
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 10)
+
+⚔️ FASE SHOWDOWN! Total Pot: 55 koin. Pemain tersisa: 4 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Kelly_like): Merah [1] + Biru [6] -> Skor: 7
+   - Pemain 1 (Pressure_Sensitive): Merah [5] + Biru [4] -> Skor: 9
+   - Pemain 5 (AI_Belajar): Merah [8] + Biru [7] -> Skor: 15
+   - Pemain 7 (Calling_Station): Merah [9] + Biru [10] -> Skor: 19
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 55 koin!
+
+----------------------------------------
+🏁 RONDE 3 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 0 (Kelly_like         ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 2 (Trapper            ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 3 (Copycat            ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [5    ]
+   👀 Pemain 4 (Penakut_Bom        ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 5 (AI_Belajar         ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [6    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [1    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 0 (Kelly_like) memilih: RAISE (5 koin) (Biru: 9)
+   👤 Pemain 1 (Pressure_Sensitive) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 2 (Trapper) memilih: FOLD  (Biru: 2)
+   👤 Pemain 3 (Copycat) memilih: RAISE (5 koin) (Biru: 5)
+   👤 Pemain 4 (Penakut_Bom) memilih: RAISE (10 koin) (Biru: 7)
+   👤 Pemain 5 (AI_Belajar) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 1)
+
+⚔️ FASE SHOWDOWN! Total Pot: 60 koin. Pemain tersisa: 6 orang.
+   Kalkulasi Skor:
+   - Pemain 0 (Kelly_like): Merah [7] + Biru [9] -> Skor: 16
+   - Pemain 1 (Pressure_Sensitive): Merah [9] + Biru [8] -> Skor: 17
+   - Pemain 3 (Copycat): Merah [1] + Biru [5] -> Skor: 6
+   - Pemain 4 (Penakut_Bom): Merah [8] + Biru [7] -> Skor: 15
+   - Pemain 5 (AI_Belajar): Merah [Joker] + Biru [6] -> Skor: 12
+   - Pemain 7 (Calling_Station): Merah [6] + Biru [1] -> Skor: 7
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 60 koin!
+
+----------------------------------------
+🏁 RONDE 4 DIMULAI 🏁
+----------------------------------------
+💀 Pemain 0 (Kelly_like) TERELIMINASI (Bangkrut).
+💀 Pemain 3 (Copycat) TERELIMINASI (Bangkrut).
+💀 Pemain 4 (Penakut_Bom) TERELIMINASI (Bangkrut).
+💀 Pemain 5 (AI_Belajar) TERELIMINASI (Bangkrut).
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [Joker]
+   👀 Pemain 2 (Trapper            ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [6    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [10   ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: Joker)
+   👤 Pemain 2 (Trapper) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 10)
+
+⚔️ FASE SHOWDOWN! Total Pot: 25 koin. Pemain tersisa: 3 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [9] + Biru [Joker] -> Skor: 18
+   - Pemain 2 (Trapper): Merah [5] + Biru [6] -> Skor: 11
+   - Pemain 7 (Calling_Station): Merah [7] + Biru [10] -> Skor: 17
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 25 koin!
+
+----------------------------------------
+🏁 RONDE 5 DIMULAI 🏁
+----------------------------------------
+💀 Pemain 2 (Trapper) TERELIMINASI (Bangkrut).
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: RAISE (25 koin) 🎭[BLUFF] (Biru: 2)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 5)
+
+⚔️ FASE SHOWDOWN! Total Pot: 40 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [2] + Biru [2] -> Skor: 4
+   - Pemain 7 (Calling_Station): Merah [3] + Biru [5] -> Skor: 8
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 40 koin!
+
+----------------------------------------
+🏁 RONDE 6 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [Joker]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 9)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: Joker)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [8] + Biru [9] -> Skor: 17
+   - Pemain 7 (Calling_Station): Merah [5] + Biru [Joker] -> Skor: 10
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 7 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [6    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [7    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 6)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 7)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [7] + Biru [6] -> Skor: 13
+   - Pemain 7 (Calling_Station): Merah [9] + Biru [7] -> Skor: 16
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 8 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [2    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 8)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 2)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [6] + Biru [8] -> Skor: 14
+   - Pemain 7 (Calling_Station): Merah [3] + Biru [2] -> Skor: 5
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 9 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [4    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [6    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 4)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 6)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [5] + Biru [4] -> Skor: 9
+   - Pemain 7 (Calling_Station): Merah [2] + Biru [6] -> Skor: 8
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 10 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [Joker]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [6    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: RAISE (58 koin) (Biru: Joker)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 6)
+
+⚔️ FASE SHOWDOWN! Total Pot: 73 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [8] + Biru [Joker] -> Skor: 16
+   - Pemain 7 (Calling_Station): Merah [3] + Biru [6] -> Skor: 9
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 73 koin!
+
+----------------------------------------
+🏁 RONDE 11 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [9    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [2    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: RAISE (62 koin) (Biru: 9)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 2)
+
+⚔️ FASE SHOWDOWN! Total Pot: 77 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [Joker] + Biru [9] -> Skor: 18
+   - Pemain 7 (Calling_Station): Merah [4] + Biru [2] -> Skor: 6
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 77 koin!
+
+----------------------------------------
+🏁 RONDE 12 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 8)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 5)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [4] + Biru [8] -> Skor: 12
+   - Pemain 7 (Calling_Station): Merah [1] + Biru [5] -> Skor: 6
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 13 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [10   ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [9    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: RAISE (55 koin) (Biru: 10)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 9)
+
+⚔️ FASE SHOWDOWN! Total Pot: 70 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [9] + Biru [10] -> Skor: 19
+   - Pemain 7 (Calling_Station): Merah [2] + Biru [9] -> Skor: 11
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 70 koin!
+
+----------------------------------------
+🏁 RONDE 14 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [4    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: FOLD  (Biru: 3)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 4)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 7 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 15 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [8    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 9)
+   👤 Pemain 7 (Calling_Station) memilih: RAISE (24 koin) (Biru: 8)
+
+⚔️ FASE SHOWDOWN! Total Pot: 39 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [3] + Biru [9] -> Skor: 12
+   - Pemain 7 (Calling_Station): Merah [7] + Biru [8] -> Skor: 15
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 39 koin!
+
+----------------------------------------
+🏁 RONDE 16 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [Joker]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: Joker)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 5)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [Joker] + Biru [Joker] -> 🌟 DUA JOKER! MENANG MUTLAK!
+   - Pemain 7 (Calling_Station): Merah [4] + Biru [5] -> Skor: 9
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 17 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [4    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [Joker]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 4)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: Joker)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [Joker] + Biru [4] -> Skor: 8
+   - Pemain 7 (Calling_Station): Merah [5] + Biru [Joker] -> Skor: 10
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 18 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [5    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [2    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 5)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 2)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [1] + Biru [5] -> Skor: 6
+   - Pemain 7 (Calling_Station): Merah [6] + Biru [2] -> Skor: 8
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 19 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [1    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: RAISE (35 koin) 🎭[BLUFF] (Biru: 1)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 5)
+
+⚔️ FASE SHOWDOWN! Total Pot: 50 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [Joker] + Biru [1] -> Skor: 2
+   - Pemain 7 (Calling_Station): Merah [3] + Biru [5] -> Skor: 8
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 50 koin!
+
+----------------------------------------
+🏁 RONDE 20 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [6    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [2    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 6)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 2)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [10] + Biru [6] -> Skor: 16
+   - Pemain 7 (Calling_Station): Merah [Joker] + Biru [2] -> Skor: 4
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 21 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [8    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [4    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 8)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 4)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [8] + Biru [8] -> Skor: 16
+   - Pemain 7 (Calling_Station): Merah [3] + Biru [4] -> Skor: 7
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 22 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [9    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [7    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: RAISE (11 koin) (Biru: 9)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 7)
+
+⚔️ FASE SHOWDOWN! Total Pot: 26 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [10] + Biru [9] -> Skor: 19
+   - Pemain 7 (Calling_Station): Merah [9] + Biru [7] -> Skor: 16
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 26 koin!
+
+----------------------------------------
+🏁 RONDE 23 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [6    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: FOLD  (Biru: 3)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 6)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 7 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 24 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [1    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 9)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 1)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [9] + Biru [9] -> Skor: 18
+   - Pemain 7 (Calling_Station): Merah [2] + Biru [1] -> Skor: 3
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 25 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [5    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [7    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 5)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 7)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [5] + Biru [5] -> Skor: 10
+   - Pemain 7 (Calling_Station): Merah [8] + Biru [7] -> Skor: 15
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 26 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [10   ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [9    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 10)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 9)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [4] + Biru [10] -> Skor: 14
+   - Pemain 7 (Calling_Station): Merah [3] + Biru [9] -> Skor: 12
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 27 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [4    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [3    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 4)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 3)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [8] + Biru [4] -> Skor: 12
+   - Pemain 7 (Calling_Station): Merah [2] + Biru [3] -> Skor: 5
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 28 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [9    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [2    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: RAISE (52 koin) (Biru: 9)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 2)
+
+⚔️ FASE SHOWDOWN! Total Pot: 67 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [3] + Biru [9] -> Skor: 12
+   - Pemain 7 (Calling_Station): Merah [7] + Biru [2] -> Skor: 9
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 67 koin!
+
+----------------------------------------
+🏁 RONDE 29 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [5    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [7    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 5)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 7)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [Joker] + Biru [5] -> Skor: 10
+   - Pemain 7 (Calling_Station): Merah [4] + Biru [7] -> Skor: 11
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 30 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [7    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [8    ] | Biru (Rahasia): [9    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 7)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 9)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [7] + Biru [7] -> Skor: 14
+   - Pemain 7 (Calling_Station): Merah [8] + Biru [9] -> Skor: 17
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 31 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [5    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [8    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 5)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 8)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [2] + Biru [5] -> Skor: 7
+   - Pemain 7 (Calling_Station): Merah [5] + Biru [8] -> Skor: 13
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 32 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [2    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [4    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: FOLD  (Biru: 2)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 4)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 7 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 33 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [10   ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: RAISE (17 koin) (Biru: 10)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 5)
+
+⚔️ FASE SHOWDOWN! Total Pot: 32 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [1] + Biru [10] -> Skor: 11
+   - Pemain 7 (Calling_Station): Merah [5] + Biru [5] -> Skor: 10
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 32 koin!
+
+----------------------------------------
+🏁 RONDE 34 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [4    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [7    ] | Biru (Rahasia): [8    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 4)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 8)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [Joker] + Biru [4] -> Skor: 8
+   - Pemain 7 (Calling_Station): Merah [7] + Biru [8] -> Skor: 15
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 35 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [5    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [3    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 5)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 3)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [1] + Biru [5] -> Skor: 6
+   - Pemain 7 (Calling_Station): Merah [10] + Biru [3] -> Skor: 13
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 36 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [6    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: FOLD  (Biru: 3)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 6)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 7 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 37 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [10   ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [4    ] | Biru (Rahasia): [5    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 10)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 5)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [Joker] + Biru [10] -> 💣 TERKENA BOM JOKER! (Skor Minus Tak Terhingga)
+   - Pemain 7 (Calling_Station): Merah [4] + Biru [5] -> Skor: 9
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 38 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [1    ] | Biru (Rahasia): [Joker]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [6    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: RAISE (14 koin) (Biru: Joker)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 6)
+
+⚔️ FASE SHOWDOWN! Total Pot: 29 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [1] + Biru [Joker] -> Skor: 2
+   - Pemain 7 (Calling_Station): Merah [6] + Biru [6] -> Skor: 12
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 29 koin!
+
+----------------------------------------
+🏁 RONDE 39 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [5    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [3    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: CALL  (Biru: 5)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 3)
+
+⚔️ FASE SHOWDOWN! Total Pot: 20 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [5] + Biru [5] -> Skor: 10
+   - Pemain 7 (Calling_Station): Merah [10] + Biru [3] -> Skor: 13
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 20 koin!
+
+----------------------------------------
+🏁 RONDE 40 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [9    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [4    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: FOLD  (Biru: 2)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 4)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 7 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 41 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [2    ] | Biru (Rahasia): [1    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 1)
+
+⚔️ FASE SHOWDOWN! Total Pot: 11 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [5] + Biru [3] -> Skor: 8
+   - Pemain 7 (Calling_Station): Merah [2] + Biru [1] -> Skor: 3
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 11 koin!
+
+----------------------------------------
+🏁 RONDE 42 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [3    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [10   ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: FOLD  (Biru: 3)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 10)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 7 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 43 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [6    ] | Biru (Rahasia): [2    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [Joker] | Biru (Rahasia): [3    ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: FOLD  (Biru: 2)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 3)
+
+⚔️ FASE SHOWDOWN! Total Pot: 15 koin. Pemain tersisa: 1 orang.
+🏆 Pemain 7 (Calling_Station) menang karena semua lawan FOLD!
+
+----------------------------------------
+🏁 RONDE 44 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [8    ]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [5    ] | Biru (Rahasia): [10   ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) ALL-IN, otomatis CALL (koin sudah habis).
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 10)
+
+⚔️ FASE SHOWDOWN! Total Pot: 11 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [10] + Biru [8] -> Skor: 18
+   - Pemain 7 (Calling_Station): Merah [5] + Biru [10] -> Skor: 15
+🏆 Pemenang Ronde: Pemain 1 (Pressure_Sensitive) meraup 11 koin!
+
+----------------------------------------
+🏁 RONDE 45 DIMULAI 🏁
+----------------------------------------
+💸 Menarik uang Ante (Taruhan Wajib 5 koin)...
+
+👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:
+   👀 Pemain 1 (Pressure_Sensitive ) -> Merah (Terbuka ke lawan): [3    ] | Biru (Rahasia): [Joker]
+   👀 Pemain 7 (Calling_Station    ) -> Merah (Terbuka ke lawan): [10   ] | Biru (Rahasia): [10   ]
+----------------------------------------
+
+🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):
+   👤 Pemain 1 (Pressure_Sensitive) memilih: RAISE (6 koin) (Biru: Joker)
+   👤 Pemain 7 (Calling_Station) memilih: CALL  (Biru: 10)
+
+⚔️ FASE SHOWDOWN! Total Pot: 21 koin. Pemain tersisa: 2 orang.
+   Kalkulasi Skor:
+   - Pemain 1 (Pressure_Sensitive): Merah [3] + Biru [Joker] -> Skor: 6
+   - Pemain 7 (Calling_Station): Merah [10] + Biru [10] -> Skor: 20
+🏆 Pemenang Ronde: Pemain 7 (Calling_Station) meraup 21 koin!
+
+----------------------------------------
+🏁 RONDE 46 DIMULAI 🏁
+----------------------------------------
+💀 Pemain 1 (Pressure_Sensitive) TERELIMINASI (Bangkrut).
+
+============================================================
+🎉 TURNAMEN SELESAI! JUARANYA ADALAH PEMAIN 7 (Calling_Station) 🎉
+============================================================
