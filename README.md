@@ -40,7 +40,7 @@
 - Aturan **"Bom Joker"**: kombinasi Joker + 10 = kalah mutlak.
 - **Raise variatif** (10 koin s.d. all-in) dan **bluffing** untuk semua profil, termasuk AI.
 - Analisis mendalam: pengaruh bluffing terhadap kemenangan, frekuensi Bom Joker, korelasi bluff vs win-rate.
-- **God Mode Viewer**: alat terpisah untuk menonton 1 turnamen eksibisi secara detail dengan kartu semua pemain terbuka (untuk debugging/demo), lengkap dengan logging ke file, **kini benar-benar sinkron secara logika dengan skrip training** *(lihat §10.d–f)*.
+- **God Mode Viewer**: alat terpisah untuk menonton 1 turnamen eksibisi secara detail dengan kartu semua pemain terbuka (untuk debugging/demo), lengkap dengan logging ke file, **kini benar-benar sinkron secara logika dengan skrip training** .
 
 ---
 
@@ -110,7 +110,7 @@ sama, penentu seri (*tie-break*) adalah nilai kartu Biru (Joker = 11).
 > kehilangan ante-nya, sesuai aturan umum fold di [§5](#5-alur-satu-ronde)).
 > Kejadian ini dicatat sebagai statistik `seri_bom_joker_total`.
 > *(Lihat [§10](#10-riwayat-perbaikan-logika); untuk fix konsistensi
-> `tonton_god_mode.py` lihat [§10.e](#10-riwayat-perbaikan-logika).)*
+> `tonton_god_mode.py` lihat bagian Cara Menjalankan.)*
 
 ---
 
@@ -152,7 +152,7 @@ sama, penentu seri (*tie-break*) adalah nilai kartu Biru (Joker = 11).
   > *tidak pernah* memilih fold otomatis tidak akan pernah bisa bluffing,
   > berapa pun `PELUANG_BLUFF` yang dikonfigurasi untuknya. Kasus nyata ini
   > pernah terjadi pada profil `Calling_Station` — lihat
-  > [§10.f](#10-riwayat-perbaikan-logika).
+  > bagian Cara Menjalankan.
 
 ---
 
@@ -168,7 +168,7 @@ dijalankan.
 | Profil | Tipe | Gaya Raise | Peluang Bluff | Karakter |
 |---|---|---|---|---|
 | **Batu** | Tight-Passive | Kecil | 4% | Sangat selektif — call otomatis jika kartu Biru = Joker/10, 50% peluang call jika kartu Biru tinggi (≥8), sisanya fold. |
-| **Calling_Station** | Loose-Passive | Kecil | 5% | Hampir selalu call apa pun kartunya, jarang raise (10% peluang jika kartu Biru ≥8), dan **kini** punya sedikit peluang fold (5%) saat kartu sangat lemah (≤2) — lihat [§10.f](#10-riwayat-perbaikan-logika). |
+| **Calling_Station** | Loose-Passive | Kecil | 5% | Hampir selalu call apa pun kartunya, jarang raise (10% peluang jika kartu Biru ≥8), dan **kini** punya sedikit peluang fold (5%) saat kartu sangat lemah (≤2) — lihat bagian Cara Menjalankan. |
 | **Maniak** | Loose-Aggressive | Besar | 30% | Sangat agresif — sering raise besar bahkan dengan kartu biasa. Peluang bluff tertinggi. |
 | **Penakut_Bom** | Bomb-Aware | Normal | 6% | Langsung fold jika kartu Biru = Joker atau 10 (kombinasi paling berbahaya), tapi raise jika kartu tinggi & aman (≥7). |
 | **Trapper** | Slow-Player | Besar | 20% | *Slow-play* di ronde-ronde awal (ronde ≤5), lalu menjadi agresif di ronde berikutnya. |
@@ -406,6 +406,4 @@ karena datanya sudah tersedia atau mudah ditambahkan tanpa mengubah logika inti.
 
 *Dokumen ini adalah proyek portofolio/edukasi. Bebas dimodifikasi dan
 didistribusikan (MIT-style). Jika digunakan ulang, mohon cantumkan kredit
-"Simulasi Turnamen Kartu — Juli 2026".*#   c a r d _ g a m e 
- 
- 
+"Simulasi Turnamen Kartu — Juli 2026".*#
