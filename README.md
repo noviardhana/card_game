@@ -2,11 +2,6 @@
 
 **Aturan Khusus: "Bom Joker"** · 8 Pemain × 9 Profil Strategi × Q-Learning AI
 
-> Dokumen ini menggabungkan dokumentasi aturan permainan (README) dan
-> ringkasan proyek (INDEX) menjadi satu referensi tunggal, sekaligus
-> disinkronkan dengan kode aktual di `simulasi_turnamen.py` agar tidak ada
-> informasi yang menyesatkan.
-
 ---
 
 ## 📋 Daftar Isi
@@ -411,5 +406,6 @@ karena datanya sudah tersedia atau mudah ditambahkan tanpa mengubah logika inti.
 
 *Dokumen ini adalah proyek portofolio/edukasi. Bebas dimodifikasi dan
 didistribusikan (MIT-style). Jika digunakan ulang, mohon cantumkan kredit
-"Simulasi Turnamen Kartu — Juli 2026".*#   c a r d _ g a m e  
+"Simulasi Turnamen Kartu — Juli 2026".*#   c a r d _ g a m e 
+ 
  
