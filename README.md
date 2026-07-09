@@ -124,7 +124,7 @@ sama, penentu seri (*tie-break*) adalah nilai kartu Biru (Joker = 11).
 4. **Evaluasi pemenang** — di antara pemain yang tidak fold, skor tangan dibandingkan *(§4)* dan pemenang mengambil seluruh pot.
 5. **Ulangi** sampai tersisa satu pemain aktif.
 
-> Catatan desain: jika **semua** pemain fold di suatu ronde, pot dikembalikan penuh ke masing-masing pemain (ante tidak hangus). Ini pilihan desain, bukan bug.
+> Catatan desain: jika **semua** pemain fold di suatu ronde, pot dikembalikan penuh ke masing-masing pemain (ante tidak hangus).
 
 ---
 
@@ -236,7 +236,7 @@ pengambilan keputusan AI langkah demi langkah.
 | Koin awal | Tetap 100 | Bisa diatur (default **25**) |
 | Batas ronde | Tidak dibatasi eksplisit | Dibatasi (default 100 ronde) |
 | Exploration AI | Aktif sesuai training | Dimatikan (`exploration_rate = 0.0`) — AI selalu memilih aksi terbaik menurut Q-table |
-| Ambang jumlah fold untuk trend Copycat "passive" | Tetap `4` (karena jumlah pemain tetap 8) | Proporsional: `jumlah_pemain // 2`, karena jumlah pemain bisa 4–10 *(deviasi yang disengaja, lihat §10.f — bukan bug)* |
+| Ambang jumlah fold untuk trend Copycat "passive" | Tetap `4` (karena jumlah pemain tetap 8) | Proporsional: `jumlah_pemain // 2`, karena jumlah pemain bisa 4–10 |
 | Output | CSV & PNG di `hasil/` | Log teks di `simulasi/simulasi_YYYYMMDD_HH-MM-SS.txt` |
 
 Fitur tambahan: daftar & perbandingan hasil-hasil simulasi eksibisi yang
