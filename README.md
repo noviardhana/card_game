@@ -109,8 +109,6 @@ sama, penentu seri (*tie-break*) adalah nilai kartu Biru (Joker = 11).
 > yang sudah FOLD di ronde itu **tidak** ikut menerima refund (mereka tetap
 > kehilangan ante-nya, sesuai aturan umum fold di [§5](#5-alur-satu-ronde)).
 > Kejadian ini dicatat sebagai statistik `seri_bom_joker_total`.
-> *(Lihat [§10](#10-riwayat-perbaikan-logika); untuk fix konsistensi
-> `tonton_god_mode.py` lihat bagian Cara Menjalankan.)*
 
 ---
 
