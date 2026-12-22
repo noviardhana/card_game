@@ -1,13 +1,13 @@
-"""Turnamen eksibisi dengan semua kartu terbuka."""
+"""Perintah `tonton`: turnamen dengan semua kartu terbuka."""
+import argparse
+from .ronde import putar_meja
 import os
 import random
 import sys
 from datetime import datetime
 from pathlib import Path
-
 from .agen import AgenML
-from .konfigurasi import MODEL_AI_PATH, PILIHAN_PROFIL
-from .ronde import mainkan_ronde
+from .konfigurasi import MODEL_AI_PATH, PILIHAN_PROFIL, path_model
 
 FOLDER_SIMULASI = 'simulasi'
 
@@ -177,12 +177,9 @@ def tonton_satu_turnamen(agen_terlatih, profil_pemain=None,
 
     # Matikan sifat coba-coba AI (Exploration = 0)
     agen_terlatih.exploration_rate = 0.0
-
-    agen_terlatih.mulai_meja()
+    agen_terlatih.beku = True          # tonton model apa adanya
 
     ronde = 0
-    trend_ronde = 'neutral'  # dipakai oleh profil Copycat
-    pertama = -1             # giliran pertama berputar tiap ronde
 
     # PERBAIKAN: Track untuk output ringkas di akhir
     hasil = {
@@ -192,30 +189,23 @@ def tonton_satu_turnamen(agen_terlatih, profil_pemain=None,
         'koin_akhir': koin_pemain.copy(),
     }
 
-    while sum(pemain_aktif) > 1 and ronde < maks_ronde:
-        ronde += 1
-        hasil['total_ronde'] = ronde
+    def tampilkan_kartu(ke, merah, biru):
         print(f"\n" + "-"*40)
-        print(f"🏁 RONDE {ronde} DIMULAI 🏁")
+        print(f"🏁 RONDE {ke} DIMULAI 🏁")
         print("-"*40)
-
-        deck_merah = random.sample(deck_dasar, jumlah_pemain)
-        deck_biru = random.sample(deck_dasar, jumlah_pemain)
-
         print("\n👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:")
         for i in range(jumlah_pemain):
             if pemain_aktif[i]:
-                print(f"   👀 Pemain {i} ({profil_pemain[i]:<19}) -> Merah: [{deck_merah[i]:<5}] "
-                      f"| Biru (Rahasia): [{deck_biru[i]:<5}]")
-
+                print(f"   👀 Pemain {i} ({profil_pemain[i]:<19}) -> Merah: [{merah[i]:<5}] "
+                      f"| Biru (Rahasia): [{biru[i]:<5}]")
         print("\n🗣️  FASE TARUHAN (ante 5 koin):")
-        r = mainkan_ronde(profil_pemain, koin_pemain, pemain_aktif,
-                          deck_merah, deck_biru, agen_terlatih,
-                          ronde, trend_ronde, log=print,
-                          pertama_sebelumnya=pertama)
+
+    meja = putar_meja(profil_pemain, koin_pemain, pemain_aktif, agen_terlatih,
+                      maks_ronde=maks_ronde, log=print, sebelum=tampilkan_kartu)
+
+    for ronde, deck_merah, deck_biru, r, tersingkir in meja:
+        hasil['total_ronde'] = ronde
         riwayat_koin.append(koin_pemain.copy())
-        trend_ronde = r['trend']
-        pertama = r['pertama']
 
         print(f"\n⚔️ SHOWDOWN! Total Pot: {r['pot']} koin.")
         if not r['skor']:
@@ -236,10 +226,8 @@ def tonton_satu_turnamen(agen_terlatih, profil_pemain=None,
             else:
                 print(f"🏆 {nama} ({jumlah}): Pemain {pemenang} ({profil_pemain[pemenang]})")
 
-        for i in range(jumlah_pemain):
-            if pemain_aktif[i] and koin_pemain[i] <= 0:
-                pemain_aktif[i] = False
-                print(f"💀 Pemain {i} ({profil_pemain[i]}) TERELIMINASI (Bangkrut).")
+        for i in tersingkir:
+            print(f"💀 Pemain {i} ({profil_pemain[i]}) TERELIMINASI (Bangkrut).")
 
     # --- AKHIR TURNAMEN ---
     print("\n" + "="*60)
@@ -299,10 +287,11 @@ def jalankan_god_mode_dan_simpan(model_path=MODEL_AI_PATH):
     Path(FOLDER_SIMULASI).mkdir(exist_ok=True)
 
     # 2. Load model AI yang sudah dilatih (PERBAIKAN: error handling)
+    model_path = path_model(model_path)
     if not os.path.exists(model_path):
         print(f"✗ Model '{model_path}' tidak ditemukan.")
         # [FIX#1] Nama file skrip training yang benar: 'simulasi_turnamen.py'.
-        print("  Jalankan simulasi_turnamen.py dulu untuk melatih & menyimpan model.")
+        print("  Jalankan main.py latih dulu untuk melatih & menyimpan model.")
         print("  Lokasi file dicari di: ", os.path.abspath(model_path))
         return None
 
@@ -451,3 +440,49 @@ def validasi_pilihan(pilihan, rentang):
         return 0 <= nilai <= rentang
     except ValueError:
         return False
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model', default=MODEL_AI_PATH, help='file model yang ditonton')
+    model = parser.parse_args().model
+    print("\n" + "="*60)
+    print("GOD MODE VIEWER - Simulasi Turnamen dengan AI Terlatih")
+    print("="*60)
+    print("  1. Jalankan turnamen baru (God Mode) & simpan log")
+    print("  2. Lihat daftar hasil simulasi tersimpan")
+    print("  3. Bandingkan semua hasil simulasi tersimpan")
+    print("  0. Keluar")
+
+    # PERBAIKAN: Input validation
+    while True:
+        pilihan = input("\nPilih (0-3): ").strip()
+        if validasi_pilihan(pilihan, 3):
+            pilihan = int(pilihan)
+            break
+        print("⚠ Input tidak valid. Pilih angka 0-3.")
+
+    if pilihan == 1:
+        while True:
+            jalankan_god_mode_dan_simpan(model)
+
+            print("\n" + "-"*60)
+            print("  1. Jalankan simulasi lagi")
+            print("  0. Keluar")
+
+            while True:
+                lanjut = input("Pilih (0-1): ").strip()
+                if validasi_pilihan(lanjut, 1):
+                    lanjut = int(lanjut)
+                    break
+                print("⚠ Input tidak valid. Pilih angka 0-1.")
+
+            if lanjut != 1:
+                print("Keluar.")
+                break
+    elif pilihan == 2:
+        daftar_hasil_simulasi()
+    elif pilihan == 3:
+        bandingkan_hasil_simulasi()
+    else:
+        print("Keluar.")

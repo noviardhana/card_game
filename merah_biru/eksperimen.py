@@ -1,18 +1,20 @@
-"""Lima eksperimen hipotesis."""
+"""Perintah `eksperimen`: bom, duel, lawan, modal, laju."""
+import argparse
+from .konfigurasi import bulat_positif
 import csv
 import os
 import random
-
 import matplotlib
-matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
-
 from . import kartu
 from .agen import AgenML
 from .latihan import AGRESIF, LAWAN, PASIF, latih, mode_uji, turnamen, ukur
 from .penyimpanan import muat_model
 from .konfigurasi import *
+
+matplotlib.use('Agg')
+
 
 FOLDER = os.path.join(HASIL_DIR, 'eksperimen')
 
@@ -180,3 +182,28 @@ def eksperimen_laju(args):
 
 SEMUA = {'bom': eksperimen_bom, 'duel': eksperimen_duel, 'lawan': eksperimen_lawan,
          'modal': eksperimen_modal, 'laju': eksperimen_laju}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('nama', nargs='*', help=' / '.join(SEMUA) + ' (kosong = semua)')
+    parser.add_argument('--latih', type=bulat_positif, default=20000,
+                        help='turnamen training per kondisi')
+    parser.add_argument('--uji', type=bulat_positif, default=50000,
+                        help='ronde uji per kondisi')
+    parser.add_argument('--duel', type=bulat_positif, default=2000,
+                        help='turnamen per pasangan (duel) / per modal')
+    parser.add_argument('--cepat', action='store_true', help='ukuran kecil untuk uji coba')
+    args = parser.parse_args()
+    salah = [x for x in args.nama if x not in SEMUA]
+    if salah:
+        parser.error(f"eksperimen tidak dikenal: {', '.join(salah)}")
+    if args.cepat:
+        args.latih, args.uji, args.duel = 1000, 5000, 200
+    args.uji = max(2, args.uji)
+
+    os.makedirs(FOLDER, exist_ok=True)
+    for nama in args.nama or SEMUA:
+        print(f"\n=== {nama.upper()} ===", flush=True)
+        SEMUA[nama](args)

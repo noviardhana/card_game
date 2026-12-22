@@ -1,37 +1,7 @@
-# Virtual environments
-venv/
-.venv/
-env/
-ENV/
-
-# Python cache and compiled files
 __pycache__/
-*.py[cod]
-*$py.class
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Environment variables and secrets
-.env
-.env.*
-!.env.example
-
-# Model files and backups
 *.pkl
 *.bak
-
-# Generated project outputs
 hasil/
 simulasi/
 
-# Jupyter
-.ipynb_checkpoints/
-
-# IDE and editor settings
-.vscode/
-.idea/
-
-# OS-generated files
-.DS_Store
-Thumbs.db
+venv/

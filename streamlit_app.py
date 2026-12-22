@@ -1,7 +1,7 @@
 """
 Streamlit dashboard (English).
 
-    pip install -r requirements-dashboard.txt
+    pip install -r requirements.txt
     streamlit run streamlit_app.py
 """
 from pathlib import Path
@@ -9,7 +9,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from dashboard import baca
+from merah_biru.dashboard import baca
+from merah_biru.konfigurasi import MODEL_AI_PATH
 from merah_biru.penyimpanan import muat_model
 
 ROOT = Path(__file__).parent
@@ -91,7 +92,7 @@ st.title('Red-Blue Card Tournament')
 overview, training, bluffing, agents, experiments, qtable, god = st.tabs(
     ['Overview', 'Training', 'Bluffing', 'Agents', 'Experiments', 'Q-table', 'God Mode'])
 
-SIMULATE = 'python simulasi_turnamen.py --turnamen 80000 --no-show'
+SIMULATE = 'python main.py latih --turnamen 80000 --no-show'
 
 with overview:
     profiles = load('laporan_profil.csv')
@@ -122,10 +123,10 @@ with bluffing:
     show('Bluffing by profile', 'laporan_bluffing.csv', SIMULATE, 'Profile', 'Bluff value (coins)')
 
 with agents:
-    show('Agent comparison', 'banding_agen.csv', 'python latih_lanjutan.py banding',
+    show('Agent comparison', 'banding_agen.csv', 'python main.py agen banding',
          'Agent', 'Coins per round')
-    show('Multi-seed test', 'banding_seed.csv', 'python tala_dqn.py', 'Agent', 'Coins per round')
-    show('DQN tuning (validation)', 'tuning_dqn.csv', 'python tala_dqn.py',
+    show('Multi-seed test', 'banding_seed.csv', 'python main.py tala', 'Agent', 'Coins per round')
+    show('DQN tuning (validation)', 'tuning_dqn.csv', 'python main.py tala',
          'Configuration', 'Validation coins per round')
 
 with experiments:
@@ -133,10 +134,10 @@ with experiments:
             ('Joker Bomb rule', 'bom_joker', 'bom'), ('Head-to-head win rate (%)', 'duel', 'duel'),
             ('New opponents', 'lawan_baru', 'lawan'), ('Starting coins', 'modal_awal', 'modal'),
             ('Learning rate', 'learning_rate', 'laju')]:
-        show(title, f'eksperimen/{name}.csv', f'python eksperimen.py {key}')
+        show(title, f'eksperimen/{name}.csv', f'python main.py eksperimen {key}')
 
 with qtable:
-    path = ROOT / 'ai_model.pkl'
+    path = Path(MODEL_AI_PATH)
     model = load_model(str(path), path.stat().st_mtime) if path.exists() else None
     if model is None or not model.q_table:
         st.info(f'No compatible model. Run `{SIMULATE}`.')
@@ -166,7 +167,7 @@ with qtable:
 with god:
     logs = sorted((ROOT / 'simulasi').glob('simulasi_*.txt'), reverse=True)
     if not logs:
-        st.info('No games yet. Run `python tonton_god_mode.py`.')
+        st.info('No games yet. Run `python main.py tonton`.')
     else:
         log = st.selectbox('Game', logs, format_func=lambda p: p.stem)
         chart = log.with_suffix('.png')

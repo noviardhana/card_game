@@ -1,12 +1,13 @@
-"""Analisis Q-table."""
+"""Perintah `analisis`: analisis Q-table."""
 import csv
+import random
 from pathlib import Path
-
 import matplotlib.pyplot as plt
 import numpy as np
-
 from .konfigurasi import *
+from .latihan import mode_uji
 from .penyimpanan import muat_model
+from .ronde import mainkan_ronde
 
 # Urutan peluang menang dari lemah -> kuat.
 URUTAN_KATEGORI_KARTU = ['SangatLemah', 'Lemah', 'Sedang', 'Kuat', 'SangatKuat']
@@ -21,7 +22,7 @@ FOLDER_OUTPUT_DEFAULT = str(Path('hasil') / 'analisis')
 class AnalisatorHasil:
     """Utility class untuk analisis hasil simulasi."""
 
-    def __init__(self, model_path='ai_model.pkl', folder_output=FOLDER_OUTPUT_DEFAULT):
+    def __init__(self, model_path=MODEL_AI_PATH, folder_output=FOLDER_OUTPUT_DEFAULT):
         """
         Load model AI dari file.
 
@@ -34,7 +35,7 @@ class AnalisatorHasil:
             Default: 'hasil/analisis' (folder dibuat otomatis jika belum ada,
             termasuk folder induk 'hasil/' jika belum ada).
         """
-        self.model_path = model_path
+        self.model_path = path_model(model_path)
         self.agen = None
 
         self.folder_output = Path(folder_output)
@@ -221,42 +222,69 @@ class AnalisatorHasil:
         plt.show()
         plt.close(fig)
 
-    def compare_profile_strategies(self):
-        """
-        Perbandingan strategi: AI vs rule-based profiles.
-        (Conceptual - memerlukan data history dari simulasi)
-        """
+    def compare_profile_strategies(self, ronde=20000):
+        """Mensimulasikan ronde nyata: aksi dan hasil AI vs pemain berbasis aturan."""
         if self.agen is None:
             print("⚠ No model loaded")
             return
 
-        print(f"\n{'='*80}")
-        print("STRATEGY COMPARISON: AI vs Rule-Based Profiles")
-        print(f"{'='*80}\n")
+        profil_semua = list(PILIHAN_PROFIL)
+        hitung = {p: {'fold': 0, 'call': 0, 'raise': 0, 'laba': 0, 'n': 0} for p in profil_semua}
+        acak = random.getstate()
+        random.seed(0)
+        with mode_uji(self.agen):
+            for _ in range(ronde):
+                meja = random.sample(profil_semua, JUMLAH_PEMAIN)
+                self.agen.mulai_meja()
+                r = mainkan_ronde(meja, [KOIN_AWAL] * JUMLAH_PEMAIN, [True] * JUMLAH_PEMAIN,
+                                  random.sample(DECK_DASAR, JUMLAH_PEMAIN),
+                                  random.sample(DECK_DASAR, JUMLAH_PEMAIN),
+                                  self.agen, 10, 'neutral',
+                                  pertama_sebelumnya=random.randrange(JUMLAH_PEMAIN))
+                for i, p in enumerate(meja):
+                    hitung[p]['n'] += 1
+                    hitung[p]['laba'] += r['laba'][i]
+                    for a in r['aksi'][i]:
+                        hitung[p][a] += 1
+        random.setstate(acak)
 
-        print("Based on learned Q-values, AI strategy summary:\n")
+        print(f"\nPERBANDINGAN STRATEGI ({ronde:,} ronde, 100 koin)\n")
+        print(f"{'Profil':<20}{'Fold %':>8}{'Call %':>8}{'Raise %':>9}{'Koin/ronde':>12}")
+        baris = []
+        for p, h in sorted(hitung.items(), key=lambda x: -x[1]['laba'] / max(1, x[1]['n'])):
+            total = max(1, h['fold'] + h['call'] + h['raise'])
+            data = [p] + [round(100 * h[a] / total, 1) for a in ('fold', 'call', 'raise')]
+            data.append(round(h['laba'] / max(1, h['n']), 2))
+            baris.append(data)
+            print(f"{data[0]:<20}{data[1]:>8}{data[2]:>8}{data[3]:>9}{data[4]:>+12}")
+        with open(self._p('perbandingan_strategi.csv'), 'w', newline='', encoding='utf-8') as f:
+            w = csv.writer(f)
+            w.writerow(['profil', 'fold_%', 'call_%', 'raise_%', 'koin_per_ronde'])
+            w.writerows(baris)
 
-        strong_states = []
-        weak_states = []
-
-        for state, q_values in self._tabel_ringkas().items():
-            max_q = max(q_values.values())
-            best_action = max(q_values, key=q_values.get)
-
-            if max_q > 2:
-                strong_states.append((state, best_action, max_q))
-            elif max_q < -1:
-                weak_states.append((state, best_action, max_q))
-
-        print("STRONG STATES (max Q > 2):")
-        for state, action, q in sorted(strong_states, key=lambda x: x[2], reverse=True):
-            print(f"  {state:25} → {action.upper():5} (Q={q:.2f})")
-
-        print("\nWEAK STATES (max Q < -1):")
-        for state, action, q in sorted(weak_states, key=lambda x: x[2]):
-            print(f"  {state:25} → {action.upper():5} (Q={q:.2f})")
-
-        print("\n" + "="*80 + "\n")
+    def analyze_price_and_opponents(self):
+        """Porsi state yang aksi terbaiknya raise, menurut harga, lawan, dan gaya lawan."""
+        if self.agen is None:
+            print("⚠ No model loaded")
+            return
+        dimensi = {'Harga': (2, ['Murah', 'Wajar', 'Mahal']),
+                   'Jumlah lawan': (3, ['L1', 'L23', 'L4'])}
+        if any(len(s.split('_')) > 4 for s in self.agen.q_table):
+            dimensi['Gaya lawan'] = (4, ['Asing', 'Pasif', 'Normal', 'Agresif'])
+        fig, axes = plt.subplots(1, len(dimensi), figsize=(5 * len(dimensi), 4), squeeze=False)
+        for ax, (judul, (indeks, label)) in zip(axes[0], dimensi.items()):
+            porsi = []
+            for nilai in label:
+                terbaik = [max(q, key=q.get) for s, q in self._tabel_ringkas().items()
+                           if s.split('_')[indeks] == nilai]
+                porsi.append(100 * terbaik.count('raise') / len(terbaik) if terbaik else 0)
+                print(f"  {judul:<14}{nilai:<9} raise terbaik di {porsi[-1]:5.1f}% "
+                      f"dari {len(terbaik)} state")
+            ax.bar(label, porsi)
+            ax.set(title=judul, ylim=(0, 100), ylabel='State dengan raise terbaik (%)')
+        plt.tight_layout()
+        plt.savefig(self._p('harga_dan_lawan.png'), dpi=150)
+        plt.close(fig)
 
     def export_q_table_csv(self, filename='q_table_export.csv'):
         """Export Q-table ke CSV untuk analisis di Excel/pandas."""
@@ -778,6 +806,7 @@ class AnalisatorHasil:
         print("Generating advanced insight visualizations...\n")
         self.analyze_card_strength_vs_aggression()
         self.analyze_bankroll_effect()
+        self.analyze_price_and_opponents()
         self.plot_decision_margin()
         self.plot_state_visit_confidence()
         self.plot_learning_curve()
@@ -791,3 +820,72 @@ class AnalisatorHasil:
         print("\n" + "="*80)
         print("✓ ANALYSIS COMPLETE")
         print("="*80 + "\n")
+
+
+def main():
+    print("\n" + "="*80)
+    print("SIMULASI TURNAMEN KARTU - ADVANCED ANALYSIS TOOL")
+    print("="*80 + "\n")
+
+    if not Path(MODEL_AI_PATH).exists():
+        print(f"⚠ Model file '{MODEL_AI_PATH}' not found!")
+        print("Run the simulation script first to generate the model.\n")
+        exit(1)
+
+    print(f"Semua hasil (PNG & CSV) akan disimpan ke folder: '{FOLDER_OUTPUT_DEFAULT}/'\n")
+    analyzer = AnalisatorHasil(MODEL_AI_PATH)
+
+    while True:
+        print("\nAnalysis Menu:")
+        print("  1.  Print Q-table (detailed)")
+        print("  2.  Print Agent Statistics")
+        print("  3.  Plot Q-Value Heatmap")
+        print("  4.  Plot Q-Value Distribution")
+        print("  5.  Compare Strategies")
+        print("  6.  Export Q-table to CSV")
+        print("  7.  Analisis Agresivitas vs Kekuatan Kartu")
+        print("  8.  Analisis Efek Tekanan Bankroll (Banyak vs Sedikit)")
+        print("  9.  Tingkat Keyakinan Keputusan (Decision Margin)")
+        print("  10. Keandalan Sampel per-State (Jumlah Kunjungan)")
+        print("  11. Kurva Pembelajaran (Learning Curve)")
+        print("  12. Ringkasan Insight Otomatis (naratif)")
+        print("  13. Generate Full Report (semua di atas)")
+        print("  0.  Exit")
+
+        choice = input("\nSelect option (0-13): ").strip()
+
+        if choice == '1':
+            verbose = input("Verbose mode? (y/n): ").strip().lower() == 'y'
+            analyzer.print_q_table(verbose=verbose)
+        elif choice == '2':
+            analyzer.print_agent_stats()
+        elif choice == '3':
+            analyzer.plot_q_value_heatmap()
+        elif choice == '4':
+            analyzer.plot_q_value_distribution()
+        elif choice == '5':
+            analyzer.compare_profile_strategies()
+        elif choice == '6':
+            filename = input("Filename (default: q_table_export.csv): ").strip()
+            if not filename:
+                filename = 'q_table_export.csv'
+            analyzer.export_q_table_csv(filename)
+        elif choice == '7':
+            analyzer.analyze_card_strength_vs_aggression()
+        elif choice == '8':
+            analyzer.analyze_bankroll_effect()
+        elif choice == '9':
+            analyzer.plot_decision_margin()
+        elif choice == '10':
+            analyzer.plot_state_visit_confidence()
+        elif choice == '11':
+            analyzer.plot_learning_curve()
+        elif choice == '12':
+            analyzer.generate_insight_summary()
+        elif choice == '13':
+            analyzer.generate_report()
+        elif choice == '0':
+            print("\n✓ Goodbye!\n")
+            break
+        else:
+            print("⚠ Invalid option")

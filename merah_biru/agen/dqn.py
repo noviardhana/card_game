@@ -39,6 +39,10 @@ class AgenDQN(AgenML):
         self.memori, self.ukuran_memori, self.posisi = [], ukuran_memori, 0
         self.batch, self.latih_tiap, self.sinkron_tiap = batch, latih_tiap, sinkron_tiap
 
+    def __getstate__(self):
+        # Replay buffer hanya untuk training; tidak ikut disimpan
+        return {**self.__dict__, 'memori': [], 'posisi': 0}
+
     def dapatkan_state(self, kartu_merah, kartu_biru, merah_lawan, pot,
                        harga_call, sisa_koin, id_lawan=None):
         return np.array([
@@ -75,7 +79,7 @@ class AgenDQN(AgenML):
                 lanjut = np.zeros(N_FITUR) if akhir else urutan[k + 1][0]
                 topeng = np.array([not akhir and a in urutan[k + 1][2] for a in AKSI_AI])
                 self._ingat((state, AKSI_AI.index(aksi),
-                             reward / SKALA_REWARD if akhir else 0.0, lanjut, topeng))
+                             (reward - (0 if akhir else urutan[k + 1][3])) / SKALA_REWARD, lanjut, topeng))
                 self.total_keputusan += 1
                 self.total_reward += reward
                 self.reward_per_aksi[aksi].append(reward)

@@ -1,12 +1,13 @@
-"""Konstanta permainan, path, dan konfigurasi profil."""
+"""Konstanta, path, konfigurasi profil, dan fungsi bantu."""
 import os
+import argparse
 
 DECK_DASAR = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 'Joker')  # 11 kartu unik
 JUMLAH_PEMAIN = 8
 KOIN_AWAL = 100
 NILAI_ANTE = 5
 MAKS_RERAISE = 2       # 1 raise pembuka + maksimal 2 re-raise per ronde
-VERSI_MODEL = 4  # naikkan jika arti state/reward berubah
+VERSI_MODEL = 5  # naikkan jika arti state/reward berubah
 AKSI_TERSEDIA = ('fold', 'call', 'raise')            # aksi pemain non-AI
 AKSI_RAISE_AI = ('raise_kecil', 'raise_pot', 'all_in')
 AKSI_AI = ('fold', 'call') + AKSI_RAISE_AI             # aksi yang dipelajari AI
@@ -26,7 +27,11 @@ PILIHAN_PROFIL = (
 # Folder untuk menyimpan seluruh hasil laporan (CSV & PNG)
 HASIL_DIR = 'hasil'
 # Path for menyimpan model AI (tetap di direktori kerja, bukan laporan)
-MODEL_AI_PATH = 'ai_model.pkl'
+# Semua model disimpan dan dibaca dari folder model/ di root proyek.
+# Variabel lingkungan hanya dipakai uji otomatis agar model asli tidak tersentuh.
+AKAR_PROYEK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_DIR = os.environ.get('MERAH_BIRU_MODEL_DIR') or os.path.join(AKAR_PROYEK, 'model')
+MODEL_AI_PATH = os.path.join(MODEL_DIR, 'ai_model.pkl')
 # Path output laporan (semua disimpan di folder 'hasil/')
 CSV_LAPORAN_PROFIL = os.path.join(HASIL_DIR, 'laporan_profil.csv')
 CSV_LAPORAN_BLUFFING = os.path.join(HASIL_DIR, 'laporan_bluffing.csv')
@@ -57,3 +62,19 @@ PELUANG_BLUFF = {
     'AI_Belajar':          0.15,
 }
 os.makedirs(HASIL_DIR, exist_ok=True)
+
+
+def path_model(nama):
+    """Nama berkas tanpa folder dianggap berada di folder model/."""
+    nama = str(nama)
+    return nama if os.path.dirname(nama) else os.path.join(MODEL_DIR, nama)
+
+
+def bulat_positif(teks):
+    try:
+        nilai = int(teks)
+    except ValueError:
+        nilai = 0
+    if nilai <= 0:
+        raise argparse.ArgumentTypeError("harus bilangan bulat positif")
+    return nilai

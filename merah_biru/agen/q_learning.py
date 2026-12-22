@@ -1,4 +1,5 @@
 """Agen tabular Q-Learning."""
+import os
 import pickle
 import random
 from collections import deque
@@ -57,10 +58,11 @@ class AgenML:
 
     def pilih_aksi(self, state, legal=AKSI_AI):
         """Epsilon-greedy di antara aksi yang legal."""
-        if random.random() < self.exploration_rate:
-            return random.choice(legal)
-
         jumlah = self.keputusan_per_state.get(state, {})
+        if random.random() < self.exploration_rate:
+            # Eksplorasi diarahkan ke aksi yang sampelnya paling sedikit
+            return min(legal, key=lambda a: (jumlah.get(a, 0), random.random()))
+
         dicoba = [a for a in legal if jumlah.get(a, 0) > 0]
         if self.exploration_rate > 0:
             belum = [a for a in legal if a not in dicoba]
@@ -103,6 +105,8 @@ class AgenML:
 
     def simpan_model(self, path=MODEL_AI_PATH):
         """Menyimpan model AI ke file pickle."""
+        path = path_model(path)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'wb') as f:
             pickle.dump(self, f)
         print(f"✓ Model AI disimpan ke: {path}")

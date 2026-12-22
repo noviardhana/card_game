@@ -1,10 +1,13 @@
-"""Turnamen dan simulasi banyak turnamen dengan statistik."""
+"""Training: turnamen, statistik, dan perintah `latih`."""
+from .konfigurasi import bulat_positif as _bulat_positif
+from .laporan import *
+from .penyimpanan import cadangkan_model
+from .ronde import putar_meja
 import random
-
 from . import kartu
 from .agen import AgenML
-from .ronde import mainkan_ronde
 from .konfigurasi import *
+import argparse
 
 def jalankan_satu_turnamen(agen_cerdas):
     """
@@ -28,35 +31,23 @@ def jalankan_satu_turnamen(agen_cerdas):
     bom_positif_total = 0                      # jumlah tangan "Double Joker" (+inf)
     seri_bom_joker_total = 0                   # jumlah ronde "seri" (semua bertahan = -inf, pot direfund)
 
-    bluff_laba = [0] * JUMLAH_PEMAIN           # total untung/rugi ronde bluff
     # per kursi, kelompok [bluff, tetap fold]: [n, jumlah, jumlah kuadrat]
     uji_bluff = [[[0, 0, 0], [0, 0, 0]] for _ in range(JUMLAH_PEMAIN)]
 
     ronde_ke = 0
-    trend_ronde = 'neutral'
     pertama = random.randrange(JUMLAH_PEMAIN) - 1
+    meja = putar_meja(profil_pemain, koin_pemain, pemain_aktif, agen_cerdas, pertama)
 
-    agen_cerdas.mulai_meja()
-
-    while sum(pemain_aktif) > 1:
-        ronde_ke += 1
-        kartu_merah = random.sample(DECK_DASAR, JUMLAH_PEMAIN)
-        kartu_biru = random.sample(DECK_DASAR, JUMLAH_PEMAIN)
-
+    for ronde_ke, kartu_merah, kartu_biru, r, tersingkir in meja:
+        hadir = [pemain_aktif[i] or i in tersingkir for i in range(JUMLAH_PEMAIN)]
         for i in range(JUMLAH_PEMAIN):
-            if pemain_aktif[i]:
+            if hadir[i]:
                 skor_i = kartu.hitung_skor(kartu_merah[i], kartu_biru[i])
                 if skor_i == float('-inf'):
                     bom_negatif_total += 1
                 elif skor_i == float('inf'):
                     bom_positif_total += 1
 
-        r = mainkan_ronde(profil_pemain, koin_pemain, pemain_aktif,
-                          kartu_merah, kartu_biru, agen_cerdas,
-                          ronde_ke, trend_ronde,
-                          pertama_sebelumnya=pertama)
-        trend_ronde = r['trend']
-        pertama = r['pertama']
         if any(w is None for _, w in r['daftar_pot']):
             seri_bom_joker_total += 1
 
@@ -81,10 +72,8 @@ def jalankan_satu_turnamen(agen_cerdas):
                     raise_asli_sum[i] += besar
                     raise_asli_count[i] += 1
 
-            # eliminasi di akhir ronde supaya hitungan ronde bertahan tepat
-            if pemain_aktif[i] and koin_pemain[i] <= 0:
-                pemain_aktif[i] = False
-                ronde_bertahan[i] = ronde_ke
+        for i in tersingkir:
+            ronde_bertahan[i] = ronde_ke
 
     if sum(pemain_aktif) == 1:
         pemenang = pemain_aktif.index(True)
@@ -107,7 +96,6 @@ def jalankan_satu_turnamen(agen_cerdas):
         'bom_negatif_total': bom_negatif_total,
         'bom_positif_total': bom_positif_total,
         'seri_bom_joker_total': seri_bom_joker_total,
-        'bluff_laba': bluff_laba,
         'uji_bluff': uji_bluff,
     }
 
@@ -140,7 +128,6 @@ def jalankan_simulasi_turnamen(jumlah_turnamen, agen_cerdas=None, lanjut_trainin
         # --- Statistik Bluffing ---
         'bluff_attempt': {p: 0 for p in PILIHAN_PROFIL},
         'bluff_menang': {p: 0 for p in PILIHAN_PROFIL},
-        'bluff_laba': {p: 0 for p in PILIHAN_PROFIL},
         'uji_bluff': {p: [[0, 0, 0], [0, 0, 0]] for p in PILIHAN_PROFIL},
         'raise_asli_sum': {p: 0 for p in PILIHAN_PROFIL},
         'raise_asli_count': {p: 0 for p in PILIHAN_PROFIL},
@@ -178,7 +165,6 @@ def jalankan_simulasi_turnamen(jumlah_turnamen, agen_cerdas=None, lanjut_trainin
 
             statistik['bluff_attempt'][profil] += hasil['bluff_attempt'][i]
             statistik['bluff_menang'][profil] += hasil['bluff_menang'][i]
-            statistik['bluff_laba'][profil] += hasil['bluff_laba'][i]
             for k in range(2):
                 for m in range(3):
                     statistik['uji_bluff'][profil][k][m] += hasil['uji_bluff'][i][k][m]
@@ -207,9 +193,12 @@ def jalankan_simulasi_turnamen(jumlah_turnamen, agen_cerdas=None, lanjut_trainin
     print(f"{'='*70}\n")
 
     for state, q_values in sorted(agen_cerdas.q_table.items()):
-        aksi_terbaik = max(q_values, key=q_values.get)
-        q_ringkas = {k: round(v, 3) for k, v in q_values.items()}
+        jumlah = agen_cerdas.keputusan_per_state[state]
+        dicoba = [a for a in q_values if jumlah[a]]
+        aksi_terbaik = max(dicoba, key=q_values.get) if dicoba else 'fold'
+        q_ringkas = {k: round(v, 3) for k, v in q_values.items() if jumlah[k]}
         print(f"  [{state:<22}] → {aksi_terbaik.upper():5} | {q_ringkas}")
+        print(f"      sampel: {sum(jumlah.values()):,}")
 
     print(f"\n{'='*70}")
     stats_ai = agen_cerdas.dapatkan_statistik()
@@ -224,3 +213,78 @@ def jalankan_simulasi_turnamen(jumlah_turnamen, agen_cerdas=None, lanjut_trainin
 
     statistik['agen_cerdas'] = agen_cerdas
     return statistik
+
+
+def _parse_argumen():
+    parser = argparse.ArgumentParser(
+        description="Simulasi Turnamen Kartu Merah-Biru dengan Aturan Bom Joker"
+    )
+    parser.add_argument('--turnamen', type=_bulat_positif, default=None,
+                         help='Jumlah turnamen yang dijalankan (default: 1000)')
+    parser.add_argument('--lanjut', action='store_true',
+                         help='Lanjutkan training model AI sebelumnya jika ada')
+    parser.add_argument('--no-show', action='store_true',
+                         help='Jangan tampilkan jendela plot (hanya simpan PNG)')
+    return parser.parse_args()
+
+
+def main():
+    print("\n" + "="*70)
+    print("SIMULASI TURNAMEN KARTU 'MERAH-BIRU' DENGAN ATURAN 'BOM JOKER'")
+    print("8 Pemain x 9 Profil x Q-Learning AI dengan Model Persistence")
+    print("Raise Variatif (10-AllIn), Bluffing, & Analisis Pengaruhnya")
+    print(f"Output CSV & PNG akan disimpan di folder: '{HASIL_DIR}/'")
+    print("="*70 + "\n")
+
+    args = _parse_argumen()
+
+    if args.turnamen is not None or args.lanjut or args.no_show:
+        lanjut = args.lanjut
+        jumlah_turnamen = args.turnamen or 1000
+        tampilkan_plot_flag = not args.no_show
+    else:
+        print("Pilihan:")
+        print("  1. Training AI baru (fresh start)")
+        print("  2. Lanjut training AI sebelumnya")
+        pilihan = ''
+        while pilihan not in ('1', '2'):
+            pilihan = input("Pilih (1 or 2): ").strip()
+        lanjut = (pilihan == '2')
+
+        jumlah_turnamen = None
+        while jumlah_turnamen is None:
+            teks = input("Jumlah turnamen (default 1000): ").strip() or '1000'
+            try:
+                jumlah_turnamen = _bulat_positif(teks)
+            except argparse.ArgumentTypeError as e:
+                print(f"⚠ Jumlah turnamen {e}.")
+        tampilkan_plot_flag = True
+
+    cadangkan_model()
+
+    statistik = jalankan_simulasi_turnamen(jumlah_turnamen, lanjut_training=lanjut)
+
+    agen = statistik['agen_cerdas']
+    agen.simpan_model(MODEL_AI_PATH)
+
+    cetak_laporan_detail(statistik)
+    tampilkan_plot(statistik, tampilkan=tampilkan_plot_flag)
+
+    cetak_laporan_bluffing(statistik)
+    tampilkan_plot_bluffing(statistik, tampilkan=tampilkan_plot_flag)
+
+    tampilkan_plot_insight_tambahan(statistik, tampilkan=tampilkan_plot_flag)
+    tampilkan_plot_training(statistik, tampilkan=tampilkan_plot_flag)
+
+    simpan_csv_laporan_profil(statistik)
+    simpan_csv_laporan_bluffing(statistik)
+    simpan_csv_riwayat(statistik)
+
+    print("\n✓ Simulasi selesai!")
+    print(f"  - Model AI tersimpan di      : {MODEL_AI_PATH}")
+    print(f"  - Grafik utama               : {PNG_PLOT_UTAMA}")
+    print(f"  - Grafik pengaruh bluffing   : {PNG_PLOT_BLUFFING}")
+    print(f"  - Grafik insight tambahan    : {PNG_PLOT_INSIGHT}")
+    print(f"  - CSV laporan per profil     : {CSV_LAPORAN_PROFIL}")
+    print(f"  - CSV laporan bluffing       : {CSV_LAPORAN_BLUFFING}")
+    print(f"  - Total simulasi AI: {agen.dapatkan_statistik()['total_keputusan']:,} keputusan")

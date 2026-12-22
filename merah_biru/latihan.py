@@ -5,6 +5,7 @@ from contextlib import contextmanager
 import numpy as np
 
 from .agen import AgenML
+from .ronde import putar_meja
 from .ronde import mainkan_ronde
 from .konfigurasi import *
 
@@ -18,17 +19,9 @@ def turnamen(profil, agen, koin_awal=KOIN_AWAL):
     """Satu turnamen. Mengembalikan daftar kursi juara (lebih dari satu = seri)."""
     n = len(profil)
     koin, aktif = [koin_awal] * n, [True] * n
-    trend, pertama, ronde = 'neutral', random.randrange(n) - 1, 0
-    for a in (agen.values() if isinstance(agen, dict) else [agen]):
-        a.mulai_meja()
-    while sum(aktif) > 1 and ronde < MAKS_RONDE:
-        ronde += 1
-        r = mainkan_ronde(profil, koin, aktif,
-                            random.sample(DECK_DASAR, n),
-                            random.sample(DECK_DASAR, n),
-                            agen, ronde, trend, pertama_sebelumnya=pertama)
-        trend, pertama = r['trend'], r['pertama']
-        aktif = [a and k > 0 for a, k in zip(aktif, koin)]
+    pertama = random.randrange(n) - 1
+    for _ in putar_meja(profil, koin, aktif, agen, pertama, MAKS_RONDE):
+        pass
     sisa = [i for i in range(n) if aktif[i]]
     terbanyak = max(koin[i] for i in sisa)
     return [i for i in sisa if koin[i] == terbanyak]

@@ -17,8 +17,12 @@ class _Pembaca(pickle.Unpickler):
 
 def muat_model(path=MODEL_AI_PATH):
     """Mengembalikan agen, atau None jika file tidak ada / versinya lama."""
+    path = path_model(path)
     if not os.path.exists(path):
         print(f"⚠ File model tidak ditemukan: {path}")
+        lama = os.path.join(AKAR_PROYEK, os.path.basename(path))
+        if os.path.exists(lama):
+            print(f"  Ada model di root proyek. Pindahkan ke: {path}")
         return None
     with open(path, 'rb') as f:
         agen = _Pembaca(f).load()
@@ -32,6 +36,7 @@ def muat_model(path=MODEL_AI_PATH):
 
 def cadangkan_model(path=MODEL_AI_PATH):
     """Menyalin model lama sebelum ditimpa."""
+    path = path_model(path)
     if os.path.exists(path):
         cadangan = f"{path}.{datetime.now():%Y%m%d_%H%M%S}.bak"
         shutil.copy2(path, cadangan)
