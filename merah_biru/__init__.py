@@ -1,0 +1,1 @@
+"""Turnamen Kartu Merah-Biru."""

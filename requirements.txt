@@ -1,0 +1,22 @@
+# Simulasi Turnamen Kartu "Merah-Biru" - Dependencies
+# Python 3.8+
+
+# Core scientific computing
+numpy>=1.21.0
+matplotlib>=3.6.0
+
+# Optional (untuk advanced analysis)
+pandas>=1.3.0          # Data manipulation & analysis
+scipy>=1.7.0           # Scientific computing
+seaborn>=0.11.0        # Statistical data visualization
+scikit-learn>=1.0.0    # Machine learning utilities
+plotly>=5.0.0          # Interactive visualizations (optional)
+
+# Development & Testing (optional)
+pytest>=6.2.0          # Unit testing
+black>=21.0            # Code formatter
+flake8>=3.9.0          # Code linter
+ipython>=7.0.0         # Interactive Python (untuk Jupyter)
+
+# Performance (optional)
+numba>=0.54.0          # JIT compilation untuk Python functions
