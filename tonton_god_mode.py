@@ -63,9 +63,7 @@ from pathlib import Path
 import __main__ as _main_module
 try:
     from simulasi_turnamen import (
-        AgenML, hitung_skor, nilai_biru,
-        PILIHAN_PROFIL, tentukan_aksi_non_ai, NILAI_TARUHAN,
-        hitung_taruhan, terapkan_bluff
+        AgenML, PILIHAN_PROFIL, mainkan_ronde
     )
     _main_module.AgenML = AgenML
 except ImportError:
@@ -259,189 +257,44 @@ def tonton_satu_turnamen(agen_terlatih, profil_pemain=None,
         print(f"🏁 RONDE {ronde} DIMULAI 🏁")
         print("-"*40)
 
-        # Cek eliminasi (PERBAIKAN: sebelum phase ante)
-        untuk_eliminasi = []
-        for i in range(jumlah_pemain):
-            if pemain_aktif[i] and koin_pemain[i] <= 0:
-                pemain_aktif[i] = False
-                untuk_eliminasi.append(i)
-                print(f"💀 Pemain {i} ({profil_pemain[i]}) TERELIMINASI (Bangkrut).")
+        deck_merah = random.sample(deck_dasar, jumlah_pemain)
+        deck_biru = random.sample(deck_dasar, jumlah_pemain)
 
-        if sum(pemain_aktif) <= 1:
-            break
-
-        deck_merah = deck_dasar.copy()
-        deck_biru = deck_dasar.copy()
-        random.shuffle(deck_merah)
-        random.shuffle(deck_biru)
-
-        pot = 0
-        taruhan_sementara = [-1] * jumlah_pemain
-        kontribusi_ronde = [0] * jumlah_pemain
-
-        # 1. Fase Ante
-        print("💸 Menarik uang Ante (Taruhan Wajib 5 koin)...")
-        for i in range(jumlah_pemain):
-            if pemain_aktif[i]:
-                ante = min(5, koin_pemain[i])
-                koin_pemain[i] -= ante
-                kontribusi_ronde[i] += ante
-                pot += ante
-                taruhan_sementara[i] = 0
-
-        # --- FITUR: GOD MODE (MENGINTIP SEMUA KARTU) ---
         print("\n👁️  [GOD MODE] KARTU PEMAIN DI RONDE INI:")
         for i in range(jumlah_pemain):
             if pemain_aktif[i]:
-                merah = deck_merah[i]
-                biru = deck_biru[i]
-                print(f"   👀 Pemain {i} ({profil_pemain[i]:<19}) -> Merah (Terbuka ke lawan): [{merah:<5}] | Biru (Rahasia): [{biru:<5}]")
-        print("-" * 40)
+                print(f"   👀 Pemain {i} ({profil_pemain[i]:<19}) -> Merah: [{deck_merah[i]:<5}] "
+                      f"| Biru (Rahasia): [{deck_biru[i]:<5}]")
 
-        # 2. Fase Taruhan & Observasi
-        print("\n🗣️  MEMASUKI FASE TARUHAN (PENGAMBILAN KEPUTUSAN):")
-        raise_count = 0
+        print("\n🗣️  FASE TARUHAN (ante 5 koin):")
+        r = mainkan_ronde(profil_pemain, koin_pemain, pemain_aktif,
+                          deck_merah, deck_biru, agen_terlatih,
+                          ronde, trend_ronde, log=print)
+        trend_ronde = r['trend']
+
+        print(f"\n⚔️ SHOWDOWN! Total Pot: {r['pot']} koin.")
+        if not r['skor']:
+            print("   Semua pemain fold, pot dikembalikan.")
+        for i, skor in r['skor'].items():
+            if skor == float('-inf'):
+                info = "💣 BOM JOKER"
+            elif skor == float('inf'):
+                info = "🌟 DUA JOKER"
+            else:
+                info = f"Skor: {skor}"
+            print(f"   - Pemain {i} ({profil_pemain[i]}): Merah [{deck_merah[i]}] "
+                  f"+ Biru [{deck_biru[i]}] -> {info}")
+        for nomor, (jumlah, pemenang) in enumerate(r['daftar_pot']):
+            nama = 'Pot utama' if nomor == 0 else f'Side pot {nomor}'
+            if pemenang is None:
+                print(f"   💣 {nama} ({jumlah}): seri Bom Joker, dikembalikan.")
+            else:
+                print(f"🏆 {nama} ({jumlah}): Pemain {pemenang} ({profil_pemain[pemenang]})")
+
         for i in range(jumlah_pemain):
-            if not pemain_aktif[i] or taruhan_sementara[i] == -1:
-                continue
-
-            merah = deck_merah[i]
-            biru = deck_biru[i]
-            profil = profil_pemain[i]
-            aksi = 'fold'
-            bayar = 0
-
-            if koin_pemain[i] == 0:
-                # All-in: otomatis dianggap call tanpa bayar tambahan
-                aksi, bayar = 'call', 0
-                print(f"   👤 Pemain {i} ({profil}) ALL-IN, otomatis CALL (koin sudah habis).")
-
-            elif profil == 'AI_Belajar':
-                state_ai_sekarang = agen_terlatih.dapatkan_state(biru, koin_pemain[i])
-                aksi = agen_terlatih.pilih_aksi(state_ai_sekarang)
-
-                print(f"   🤖 [AI_Belajar] (Sisa Koin: {koin_pemain[i]}) membaca state: '{state_ai_sekarang}'")
-
-                # AI juga bisa BLUFFING
-                # PERBAIKAN: terapkan_bluff() sekarang mengembalikan tuple
-                # (aksi_final, is_bluff), bukan aksi tunggal seperti versi lama.
-                aksi_sebelum_bluff = aksi
-                aksi, is_bluff = terapkan_bluff(aksi, 'AI_Belajar', koin_pemain[i])
-                if is_bluff:
-                    print(f"   🎭 AI MENGGERTAK (BLUFF)! Niat awal '{aksi_sebelum_bluff.upper()}' -> jadi '{aksi.upper()}'")
-
-                bayar = hitung_taruhan(aksi, 'AI_Belajar', biru, koin_pemain[i])
-
-                if aksi == 'raise':
-                    print(f"   ➡️  AI MEMUTUSKAN: {aksi.upper()} sebesar {bayar} koin")
-                else:
-                    print(f"   ➡️  AI MEMUTUSKAN: {aksi.upper()}")
-
-            else:
-                # Profil non-AI
-                # PERBAIKAN: tentukan_aksi_non_ai() sekarang mengembalikan
-                # 3-tuple (aksi, nilai_taruhan, is_bluff) — versi lama di
-                # simulasi_turnamen.py hanya 2-tuple (aksi, nilai_taruhan).
-                # Ini akar penyebab error "too many values to unpack".
-                ada_raise = raise_count > 0
-                aksi, nilai_taruhan, is_bluff = tentukan_aksi_non_ai(
-                    profil, biru, koin_pemain[i], ronde, ada_raise, trend_ronde
-                )
-                bayar = min(nilai_taruhan, koin_pemain[i])
-                keterangan_raise = f" ({bayar} koin)" if aksi == 'raise' else ""
-                keterangan_bluff = " 🎭[BLUFF]" if is_bluff else ""
-                print(f"   👤 Pemain {i} ({profil}) memilih: {aksi.upper():<5}{keterangan_raise}{keterangan_bluff} (Biru: {biru})")
-
-            if aksi == 'raise':
-                raise_count += 1
-
-            if aksi == 'fold':
-                taruhan_sementara[i] = -1
-            else:
-                koin_pemain[i] -= bayar
-                kontribusi_ronde[i] += bayar
-                pot += bayar
-                taruhan_sementara[i] = bayar
-
-        # [FIX#3] Tentukan trend untuk ronde berikutnya (dipakai profil
-        # Copycat). Sebelumnya struktur if/elif membuat 'aggressive' selalu
-        # menang duluan jika kedua syarat (banyak raise & banyak fold)
-        # sama-sama terpenuhi di ronde yang sama. Sekarang disamakan dengan
-        # simulasi_turnamen.py: dua pengecekan terpisah, di mana 'passive'
-        # menjadi penentu akhir jika keduanya terpenuhi bersamaan. Ambang
-        # jumlah fold tetap proporsional (jumlah_pemain // 2), bukan angka
-        # tetap 4 seperti di mode training, karena God Mode mendukung
-        # jumlah pemain variabel (4-10 orang).
-        trend_baru = 'neutral'
-        if raise_count >= 3:
-            trend_baru = 'aggressive'
-        if sum(1 for x in taruhan_sementara if x == -1) >= (jumlah_pemain // 2):
-            trend_baru = 'passive'
-        trend_ronde = trend_baru
-
-        # 3. Fase Showdown & Penentuan Pemenang
-        pemain_bertahan = [i for i in range(jumlah_pemain) if taruhan_sementara[i] != -1]
-        print(f"\n⚔️ FASE SHOWDOWN! Total Pot: {pot} koin. Pemain tersisa: {len(pemain_bertahan)} orang.")
-
-        # PERBAIKAN: Logic yang benar untuk penanganan fold
-        if len(pemain_bertahan) == 0:
-            # Tidak mungkin terjadi, tapi safety check
-            print("   ⚠ ERROR: Tidak ada pemain bertahan setelah fase taruhan.")
-            continue
-        elif len(pemain_bertahan) == 1:
-            pemenang_id = pemain_bertahan[0]
-            print(f"🏆 Pemain {pemenang_id} ({profil_pemain[pemenang_id]}) menang karena semua lawan FOLD!")
-            koin_pemain[pemenang_id] += pot
-        else:
-            # Showdown antara multiple pemain
-            skor_akhir = []
-            print("   Kalkulasi Skor:")
-            for i in pemain_bertahan:
-                merah, biru = deck_merah[i], deck_biru[i]
-                skor = hitung_skor(merah, biru)
-                skor_akhir.append((skor, nilai_biru(biru), i))
-
-                # Deteksi Bom atau Kemenangan Mutlak
-                if skor == float('-inf'):
-                    info = "💣 TERKENA BOM JOKER! (Skor Minus Tak Terhingga)"
-                elif skor == float('inf'):
-                    info = "🌟 DUA JOKER! MENANG MUTLAK!"
-                else:
-                    info = f"Skor: {skor}"
-
-                print(f"   - Pemain {i} ({profil_pemain[i]}): Merah [{merah}] + Biru [{biru}] -> {info}")
-
-            # PERBAIKAN: Handle tie dengan tertiary sort (nilai_biru)
-            skor_akhir.sort(reverse=True)
-            pemenang_skor = skor_akhir[0][0]
-
-            # PERBAIKAN (sinkron dengan simulasi_turnamen.py): jika skor
-            # tertinggi di antara pemain bertahan adalah -inf, artinya SEMUA
-            # pemain yang tidak fold sama-sama kena Bom Joker. Tidak ada
-            # pemenang yang sah -> pot direfund ke masing-masing kontributor,
-            # bukan diberikan ke satu orang lewat tie-break.
-            if pemenang_skor == float('-inf'):
-                print("   💣 SEMUA PEMAIN BERTAHAN KENA BOM JOKER! Pot dikembalikan ke masing-masing kontributor (tidak ada pemenang).")
-                # [FIX#2] Refund HANYA ke pemain_bertahan (yang tidak fold
-                # ronde ini), bukan ke range(jumlah_pemain). Versi sebelumnya
-                # keliru ikut me-refund pemain yang sudah FOLD di ronde ini
-                # (padahal fold seharusnya tetap kehilangan ante-nya, sesuai
-                # aturan §5 di dokumentasi) serta pemain yang sudah
-                # tereliminasi (kontribusi_ronde-nya 0 sehingga tidak
-                # berdampak, tapi tetap salah secara logika).
-                for i in pemain_bertahan:
-                    koin_pemain[i] += kontribusi_ronde[i]
-            else:
-                pemenang_id = skor_akhir[0][2]
-
-                # Check jika ada tie di posisi pertama
-                tied_players = [x[2] for x in skor_akhir if x[0] == pemenang_skor]
-                if len(tied_players) > 1:
-                    print(f"   🤝 Ada TIE antara Pemain {tied_players} dengan skor {pemenang_skor}.")
-                    print(f"   🏆 Pemenang dipilih berdasarkan nilai kartu Biru (tertiary tiebreaker).")
-
-                print(f"🏆 Pemenang Ronde: Pemain {pemenang_id} ({profil_pemain[pemenang_id]}) meraup {pot} koin!")
-                koin_pemain[pemenang_id] += pot
+            if pemain_aktif[i] and koin_pemain[i] <= 0:
+                pemain_aktif[i] = False
+                print(f"💀 Pemain {i} ({profil_pemain[i]}) TERELIMINASI (Bangkrut).")
 
     # --- AKHIR TURNAMEN ---
     print("\n" + "="*60)
@@ -462,7 +315,9 @@ def tonton_satu_turnamen(agen_terlatih, profil_pemain=None,
             if len(pemenang_kandidat) == 1:
                 hasil['pemenang_id'] = pemenang_kandidat[0]
                 hasil['pemenang_profil'] = profil_pemain[pemenang_kandidat[0]]
-                print(f"   Pemain dengan koin terbanyak: {hasil['pemenang_id']} ({hasil['pemenang_profil']}) dengan {koin_maksimal} koin")
+                print(f"   JUARA (koin terbanyak): PEMAIN {hasil['pemenang_id']} ({hasil['pemenang_profil']}) dengan {koin_maksimal} koin")
+            else:
+                print(f"   HASIL SERI antara pemain {pemenang_kandidat} ({koin_maksimal} koin)")
     
     print("="*60)
     
@@ -600,6 +455,13 @@ def _ekstrak_ringkasan(path_file):
                 ringkasan['juara_profil'] = bagian.split('(')[1].split(')')[0]
             except IndexError:
                 pass
+
+        if 'JUARA (koin terbanyak): PEMAIN' in baris:
+            bagian = baris.split(': PEMAIN')[1]
+            ringkasan['juara_id'] = bagian.split('(')[0].strip()
+            ringkasan['juara_profil'] = bagian.split('(')[1].split(')')[0]
+        if 'HASIL SERI' in baris:
+            ringkasan['juara_profil'] = 'SERI'
 
     return ringkasan
 

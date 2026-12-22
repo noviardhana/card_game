@@ -74,6 +74,8 @@ import csv
 import random
 import pickle
 import os
+from collections import deque
+import shutil
 import sys
 import numpy as np
 import matplotlib.pyplot as plt
@@ -85,7 +87,10 @@ DECK_DASAR = (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 'Joker')  # 11 kartu unik
 JUMLAH_PEMAIN = 8
 KOIN_AWAL = 100
 NILAI_ANTE = 5
-AKSI_TERSEDIA = ('fold', 'call', 'raise')
+VERSI_MODEL = 3  # naikkan jika arti state/reward berubah
+AKSI_TERSEDIA = ('fold', 'call', 'raise')            # aksi pemain non-AI
+AKSI_RAISE_AI = ('raise_kecil', 'raise_pot', 'all_in')
+AKSI_AI = ('fold', 'call') + AKSI_RAISE_AI             # aksi yang dipelajari AI
 NILAI_TARUHAN = {'raise': 10, 'call': 5, 'fold': 0}  # 'raise' = batas MINIMAL saja
 
 # Profil pemain yang diperluas
@@ -153,9 +158,10 @@ class AgenML:
     Dengan fitur penyimpanan model and tracking statistics.
     """
 
-    def __init__(self, nama, learning_rate=0.1, exploration_rate=0.2,
-                 exploration_decay=0.99995, exploration_min=0.01):
+    def __init__(self, nama, learning_rate=0.01, exploration_rate=0.3,
+                 exploration_decay=0.999995, exploration_min=0.05):
         self.nama = nama
+        self.versi = VERSI_MODEL
         self.q_table = {}
         self.learning_rate = learning_rate
         self.exploration_rate = exploration_rate
@@ -166,50 +172,54 @@ class AgenML:
         self.total_keputusan = 0
         self.total_reward = 0
         self.keputusan_per_state = {}
-        self.reward_per_aksi = {'fold': [], 'call': [], 'raise': []}
+        self.reward_per_aksi = {a: deque(maxlen=20000) for a in AKSI_AI}
 
     def _pastikan_state_ada(self, state):
-        """Menginisialisasi entri Q-table for state baru if belum ada."""
+        """Menginisialisasi entri Q-table untuk state baru."""
         if state not in self.q_table:
-            self.q_table[state] = {aksi: 0.0 for aksi in AKSI_TERSEDIA}
-            self.keputusan_per_state[state] = {'fold': 0, 'call': 0, 'raise': 0}
+            self.q_table[state] = {aksi: 0.0 for aksi in AKSI_AI}
+            self.keputusan_per_state[state] = {aksi: 0 for aksi in AKSI_AI}
 
-    def dapatkan_state(self, kartu_biru, sisa_koin):
+    def dapatkan_state(self, kartu_merah, kartu_biru, merah_lawan, pot,
+                       harga_call, sisa_koin):
         """
-        Mengubah (kartu Biru, sisa koin) menjadi kode state diskrit.
+        State: PeluangMenang_Koin_PotOdds_JumlahLawan.
+        Hanya memakai informasi yang sah: kartu sendiri & Merah lawan.
         """
-        if kartu_biru == 'Joker':
-            kategori_kartu = 'Joker'
-        elif kartu_biru == 10:
-            kategori_kartu = 'Angka_10_Beresiko'
-        elif kartu_biru >= 8:
-            kategori_kartu = 'Tinggi_Aman'
-        elif kartu_biru >= 5:
-            kategori_kartu = 'Sedang'
-        else:
-            kategori_kartu = 'Rendah'
+        peluang = peluang_menang(kartu_merah, kartu_biru, merah_lawan)
+        nama = ('SangatLemah', 'Lemah', 'Sedang', 'Kuat', 'SangatKuat')
+        kategori = nama[sum(peluang >= b for b in (0.1, 0.25, 0.45, 0.7))]
+        koin = 'Sedikit' if sisa_koin <= 30 else 'Cukup' if sisa_koin <= 80 else 'Banyak'
+        odds = harga_call / (pot + harga_call) if harga_call > 0 else 0
+        harga = 'Murah' if odds <= 0.2 else 'Wajar' if odds <= 0.4 else 'Mahal'
+        n = len(merah_lawan)
+        lawan = 'L1' if n <= 1 else 'L23' if n <= 3 else 'L4'
+        return f"{kategori}_{koin}_{harga}_{lawan}"
 
-        status_koin = 'Aman' if sisa_koin > 30 else 'Sekarat'
-        return f"{kategori_kartu}_{status_koin}"
-
-    def pilih_aksi(self, state):
-        """Memilih aksi via epsilon-greedy."""
+    def pilih_aksi(self, state, legal=AKSI_AI):
+        """Epsilon-greedy di antara aksi yang legal."""
         if random.random() < self.exploration_rate:
-            return random.choice(AKSI_TERSEDIA)
+            return random.choice(legal)
 
-        self._pastikan_state_ada(state)
-        return max(self.q_table[state], key=self.q_table[state].get)
+        jumlah = self.keputusan_per_state.get(state, {})
+        dicoba = [a for a in legal if jumlah.get(a, 0) > 0]
+        if self.exploration_rate > 0:
+            belum = [a for a in legal if a not in dicoba]
+            if belum:
+                return random.choice(belum)
+        if not dicoba:
+            return 'fold'      # state belum pernah dilatih
+        return max(dicoba, key=self.q_table[state].get)
 
     def belajar(self, state, aksi, reward):
-        """Update Q-value."""
+        """Update Q: rata-rata sampel, lalu laju tetap minimal learning_rate."""
         self._pastikan_state_ada(state)
-        nilai_q_lama = self.q_table[state][aksi]
-        self.q_table[state][aksi] = nilai_q_lama + \
-                                   self.learning_rate * (reward - nilai_q_lama)
+        self.keputusan_per_state[state][aksi] += 1
+        laju = max(self.learning_rate, 1 / self.keputusan_per_state[state][aksi])
+        self.q_table[state][aksi] += laju * (reward - self.q_table[state][aksi])
 
         self.total_keputusan += 1
         self.total_reward += reward
-        self.keputusan_per_state[state][aksi] += 1
         self.reward_per_aksi[aksi].append(reward)
 
     def kurangi_eksplorasi(self):
@@ -229,6 +239,10 @@ class AgenML:
         if os.path.exists(path):
             with open(path, 'rb') as f:
                 agen = pickle.load(f)
+            if getattr(agen, 'versi', 1) != VERSI_MODEL:
+                print(f"⚠ Model '{path}' dari versi lama (state & reward berbeda), "
+                      "tidak bisa dipakai. Latih ulang dari nol.")
+                return None
             print(f"✓ Model AI dimuat dari: {path}")
             return agen
         else:
@@ -241,7 +255,7 @@ class AgenML:
                     if self.total_keputusan > 0 else 0
 
         avg_reward_per_aksi = {}
-        for aksi in AKSI_TERSEDIA:
+        for aksi in AKSI_AI:
             rewards = self.reward_per_aksi[aksi]
             avg_reward_per_aksi[aksi] = np.mean(rewards) if rewards else 0
 
@@ -282,6 +296,23 @@ def hitung_skor(merah, biru):
         return merah * 2
     else:
         return merah + biru
+
+
+def peluang_menang(merah, biru, merah_lawan):
+    """
+    Perkiraan peluang tangan ini mengalahkan semua lawan yang masih bertahan.
+    Kartu Biru lawan dianggap acak dari kartu selain Biru milik sendiri
+    (antar lawan dianggap independen).
+    """
+    saya = (hitung_skor(merah, biru), nilai_biru(biru))
+    if saya[0] == float('-inf'):
+        return 0.0
+    mungkin = [b for b in DECK_DASAR if b != biru]
+    peluang = 1.0
+    for m in merah_lawan:
+        kalah = sum((hitung_skor(m, b), nilai_biru(b)) < saya for b in mungkin)
+        peluang *= kalah / len(mungkin)
+    return peluang
 
 
 # --- 2b. SISTEM RAISE VARIATIF & BLUFFING ---
@@ -487,7 +518,7 @@ def tentukan_aksi_kelly_like(kartu_biru, sisa_koin):
 
 
 def tentukan_aksi_non_ai(profil, kartu_biru, sisa_koin, ronde_ke=1,
-                          ada_raise=False, trend='neutral'):
+                          ada_raise=False, trend='neutral', boleh_bluff=True):
     """
     Routing for menentukan aksi pemain non-AI berdasarkan profilnya, lalu:
       1. Menerapkan kemungkinan BLUFFING.
@@ -515,9 +546,195 @@ def tentukan_aksi_non_ai(profil, kartu_biru, sisa_koin, ronde_ke=1,
     else:
         aksi = 'fold'
 
-    aksi, is_bluff = terapkan_bluff(aksi, profil, sisa_koin)
+    is_bluff = False
+    if boleh_bluff:
+        aksi, is_bluff = terapkan_bluff(aksi, profil, sisa_koin)
     nilai_taruhan = hitung_taruhan(aksi, profil, kartu_biru, sisa_koin)
     return aksi, nilai_taruhan, is_bluff
+
+
+# --- 3b. MESIN SATU RONDE (dipakai training DAN God Mode) ---
+def bagi_pot(kontribusi, skor, biru):
+    """
+    Membagi pot dengan side pot: pemain hanya bisa memenangkan bagian pot
+    sebesar kontribusinya sendiri dari tiap lawan.
+
+    skor: {id_pemain: skor} untuk pemain yang tidak fold.
+    Mengembalikan (pembayaran, daftar_pot).
+    daftar_pot berisi (jumlah, pemenang atau None jika seri Bom Joker).
+    """
+    pembayaran = [0] * len(kontribusi)
+    daftar_pot = []
+    batas = sorted({kontribusi[i] for i in skor})
+    bawah = 0
+    for level in batas:
+        jumlah = sum(min(k, level) - min(k, bawah) for k in kontribusi)
+        if level == batas[-1]:
+            # sisa dari pemain fold yang kontribusinya paling besar
+            jumlah += sum(max(0, k - level) for k in kontribusi)
+        berhak = [i for i in skor if kontribusi[i] >= level]
+        pemenang = max(berhak, key=lambda i: (skor[i], nilai_biru(biru[i])))
+        if skor[pemenang] == float('-inf'):
+            # seri Bom Joker: tiap pemain bertahan menerima kembali bagiannya
+            for i in berhak:
+                pembayaran[i] += level - bawah
+            daftar_pot.append((jumlah, None))
+        else:
+            pembayaran[pemenang] += jumlah
+            daftar_pot.append((jumlah, pemenang))
+        bawah = level
+    return pembayaran, daftar_pot
+
+
+def mainkan_ronde(profil_pemain, koin_pemain, pemain_aktif, kartu_merah,
+                  kartu_biru, agen, ronde_ke, trend, log=None):
+    """
+    Menjalankan satu ronde lengkap. koin_pemain diubah langsung.
+
+    Fase 1: tiap pemain memilih fold/call/raise.
+    Fase 2: pemain yang taruhannya di bawah taruhan tertinggi harus
+            menyamai (call) atau fold.
+    """
+    catat = log or (lambda pesan: None)
+    n = len(profil_pemain)
+    aktif = [i for i in range(n) if pemain_aktif[i]]
+    koin_awal = list(koin_pemain)
+    kontribusi = [0] * n
+    taruhan = [0] * n              # di luar ante
+    masih_main = set(aktif)
+    aksi_ronde = [[] for _ in range(n)]
+    raise_info = {}                # id -> (besar, is_bluff)
+    keputusan_ai = []              # (id, state, aksi)
+    niat_fold = {}                 # id -> True jika diundi jadi bluff
+    taruhan_tertinggi = 0
+    raise_count = 0
+
+    def bayar(i, jumlah):
+        koin_pemain[i] -= jumlah
+        kontribusi[i] += jumlah
+
+    for i in aktif:
+        bayar(i, min(NILAI_ANTE, koin_pemain[i]))
+
+    def putuskan(i, respons):
+        nonlocal taruhan_tertinggi, raise_count
+        profil = profil_pemain[i]
+        if respons:
+            harga = taruhan_tertinggi - taruhan[i]
+        else:
+            harga = max(NILAI_TARUHAN['call'], taruhan_tertinggi)
+        is_bluff = False
+        pilihan_ai = None
+        koin = koin_pemain[i]
+        bisa_raise = not respons and koin > taruhan_tertinggi
+
+        if profil == 'AI_Belajar':
+            lawan = [kartu_merah[j] for j in sorted(masih_main) if j != i]
+            harga_nyata = min(taruhan_tertinggi - taruhan[i] if respons else harga, koin)
+            state = agen.dapatkan_state(kartu_merah[i], kartu_biru[i], lawan,
+                                        sum(kontribusi), harga_nyata, koin)
+            legal = ('fold', 'call') + (AKSI_RAISE_AI if bisa_raise else ())
+            aksi = pilihan_ai = agen.pilih_aksi(state, legal)
+        else:
+            aksi, _, _ = tentukan_aksi_non_ai(
+                profil, kartu_biru[i], koin, ronde_ke,
+                raise_count > 0, trend, boleh_bluff=False)
+            if respons and aksi != 'fold':
+                aksi = 'call'
+
+        # Bluff diundi hanya saat niat fold DAN raise memungkinkan, sehingga
+        # kelompok "jadi bluff" dan "tetap fold" sebanding (uji A/B).
+        if aksi == 'fold' and bisa_raise:
+            aksi, is_bluff = terapkan_bluff(aksi, profil, koin)
+            niat_fold[i] = is_bluff
+            if is_bluff:
+                pilihan_ai = None      # hasil acak, tidak dipelajari AI
+
+        total = 0
+        if aksi == 'raise' or aksi in AKSI_RAISE_AI:
+            minimal = taruhan_tertinggi + NILAI_TARUHAN['raise']
+            if aksi == 'raise_kecil':
+                total = minimal
+            elif aksi == 'raise_pot':
+                total = max(minimal, taruhan_tertinggi + sum(kontribusi) + harga)
+            elif aksi == 'all_in':
+                total = koin
+            else:
+                total = max(minimal, hitung_taruhan('raise', profil, kartu_biru[i], koin))
+            total = min(total, koin)
+            if total <= taruhan_tertinggi:
+                aksi, is_bluff = 'call', False
+            else:
+                aksi = 'raise'
+
+        if aksi == 'fold':
+            masih_main.discard(i)
+            dibayar = 0
+        elif aksi == 'call':
+            dibayar = min(harga, koin_pemain[i])
+        else:
+            dibayar = total
+            raise_info[i] = (total, is_bluff)
+            raise_count += 1
+
+        bayar(i, dibayar)
+        taruhan[i] += dibayar
+        taruhan_tertinggi = max(taruhan_tertinggi, taruhan[i])
+        aksi_ronde[i].append(aksi)
+        if pilihan_ai is not None:
+            keputusan_ai.append((i, state, pilihan_ai))
+
+        tanda = ' 🎭[BLUFF]' if is_bluff else ''
+        catat(f"   Pemain {i} ({profil}): {aksi.upper():<5} bayar {dibayar} koin, "
+              f"sisa {koin_pemain[i]}{tanda}")
+
+    for i in aktif:
+        if koin_pemain[i] == 0:
+            aksi_ronde[i].append('call')
+            catat(f"   Pemain {i} ({profil_pemain[i]}): ALL-IN dari ante")
+        else:
+            putuskan(i, respons=False)
+
+    for i in aktif:
+        if i in masih_main and koin_pemain[i] > 0 and taruhan[i] < taruhan_tertinggi:
+            putuskan(i, respons=True)
+
+    # Tren ronde ini dipakai Copycat di ronde berikutnya. Yang dihitung
+    # hanya pemain aktif, bukan pemain yang sudah tereliminasi.
+    jumlah_fold = len(aktif) - len(masih_main)
+    trend_baru = 'neutral'
+    if raise_count >= 3:
+        trend_baru = 'aggressive'
+    if jumlah_fold * 2 >= len(aktif):
+        trend_baru = 'passive'
+
+    pot = sum(kontribusi)
+    skor = {i: hitung_skor(kartu_merah[i], kartu_biru[i])
+            for i in sorted(masih_main)}
+    if skor:
+        pembayaran, daftar_pot = bagi_pot(kontribusi, skor, kartu_biru)
+    else:
+        pembayaran, daftar_pot = list(kontribusi), []   # semua fold: refund
+
+    for i in range(n):
+        koin_pemain[i] += pembayaran[i]
+
+    # Reward AI = untung/rugi bersih satu ronde (ante ikut dihitung)
+    for i, state, aksi in keputusan_ai:
+        agen.belajar(state, aksi, koin_pemain[i] - koin_awal[i])
+        agen.kurangi_eksplorasi()
+
+    return {
+        'pot': pot,
+        'skor': skor,
+        'daftar_pot': daftar_pot,
+        'pemenang': daftar_pot[0][1] if daftar_pot else None,
+        'aksi': aksi_ronde,
+        'raise_info': raise_info,
+        'niat_fold': niat_fold,
+        'laba': [koin_pemain[i] - koin_awal[i] for i in range(n)],
+        'trend': trend_baru,
+    }
 
 
 # --- 4. FUNGSI SIMULASI SATU TURNAMEN ---
@@ -543,29 +760,18 @@ def jalankan_satu_turnamen(agen_cerdas):
     bom_positif_total = 0                      # jumlah tangan "Double Joker" (+inf)
     seri_bom_joker_total = 0                   # jumlah ronde "seri" (semua bertahan = -inf, pot direfund)
 
-    ronde_ke = 0
+    bluff_laba = [0] * JUMLAH_PEMAIN           # total untung/rugi ronde bluff
+    # per kursi, kelompok [bluff, tetap fold]: [n, jumlah, jumlah kuadrat]
+    uji_bluff = [[[0, 0, 0], [0, 0, 0]] for _ in range(JUMLAH_PEMAIN)]
 
-    # [FIX] trend_ronde kini dideklarasikan SEBELUM loop dan dibawa (carry-over)
-    # dari ronde sebelumnya ke ronde berikutnya, alih-alih direset menjadi
-    # 'neutral' di setiap awal ronde sebelum sempat dipakai (bug lama membuat
-    # fitur "mengikuti tren" milik Copycat tidak pernah aktif).
+    ronde_ke = 0
     trend_ronde = 'neutral'
 
     while sum(pemain_aktif) > 1:
         ronde_ke += 1
-
-        for i in range(JUMLAH_PEMAIN):
-            if pemain_aktif[i] and koin_pemain[i] <= 0:
-                pemain_aktif[i] = False
-                ronde_bertahan[i] = ronde_ke
-
-        if sum(pemain_aktif) <= 1:
-            break
-
         kartu_merah = random.sample(DECK_DASAR, JUMLAH_PEMAIN)
         kartu_biru = random.sample(DECK_DASAR, JUMLAH_PEMAIN)
 
-        # Hitung kemunculan Bom Joker / Double Joker pada tangan pemain aktif
         for i in range(JUMLAH_PEMAIN):
             if pemain_aktif[i]:
                 skor_i = hitung_skor(kartu_merah[i], kartu_biru[i])
@@ -574,135 +780,38 @@ def jalankan_satu_turnamen(agen_cerdas):
                 elif skor_i == float('inf'):
                     bom_positif_total += 1
 
-        # --- Fase Ante ---
-        pot = 0
-        taruhan_sementara = [-1] * JUMLAH_PEMAIN
-        kontribusi_ronde = [0] * JUMLAH_PEMAIN
+        r = mainkan_ronde(profil_pemain, koin_pemain, pemain_aktif,
+                          kartu_merah, kartu_biru, agen_cerdas,
+                          ronde_ke, trend_ronde)
+        trend_ronde = r['trend']
+        if any(w is None for _, w in r['daftar_pot']):
+            seri_bom_joker_total += 1
 
         for i in range(JUMLAH_PEMAIN):
-            if pemain_aktif[i]:
-                ante = min(NILAI_ANTE, koin_pemain[i])
-                koin_pemain[i] -= ante
-                kontribusi_ronde[i] += ante
-                pot += ante
-                taruhan_sementara[i] = 0
-
-        # --- Fase Taruhan ---
-        state_ai_dict = {}
-        bluff_flag_ronde = [False] * JUMLAH_PEMAIN
-        raise_count = 0
-
-        for i in range(JUMLAH_PEMAIN):
-            if not pemain_aktif[i] or taruhan_sementara[i] == -1:
-                continue
-
-            biru = kartu_biru[i]
-            profil = profil_pemain[i]
-
-            if koin_pemain[i] == 0:
-                aksi_pemain[i]['call'] += 1
-                continue
-
-            is_bluff = False
-
-            if profil == 'AI_Belajar':
-                koin_sebelum = koin_pemain[i]
-                state = agen_cerdas.dapatkan_state(biru, koin_pemain[i])
-                aksi = agen_cerdas.pilih_aksi(state)
-
-                aksi, is_bluff = terapkan_bluff(aksi, 'AI_Belajar', koin_pemain[i])
-                nilai_taruhan = hitung_taruhan(aksi, 'AI_Belajar', biru, koin_pemain[i])
-
-                state_ai_dict[i] = {
-                    'state': state,
-                    'aksi': aksi,
-                    'koin_awal': koin_sebelum
-                }
-            else:
-                ada_raise = raise_count > 0
-                # trend_ronde di sini adalah tren HASIL RONDE SEBELUMNYA
-                aksi, nilai_taruhan, is_bluff = tentukan_aksi_non_ai(
-                    profil, biru, koin_pemain[i], ronde_ke, ada_raise, trend_ronde
-                )
-
-            if aksi == 'fold':
-                taruhan_sementara[i] = -1
-            else:
-                if aksi == 'raise':
-                    raise_count += 1
-                    if is_bluff:
-                        bluff_attempt[i] += 1
-                        bluff_flag_ronde[i] = True
-                        raise_bluff_sum[i] += nilai_taruhan
-                        raise_bluff_count[i] += 1
-                    else:
-                        raise_asli_sum[i] += nilai_taruhan
-                        raise_asli_count[i] += 1
-
-                bayar = min(nilai_taruhan, koin_pemain[i])
-                koin_pemain[i] -= bayar
-                kontribusi_ronde[i] += bayar
-                pot += bayar
-                taruhan_sementara[i] = bayar
-
-            aksi_pemain[i][aksi] += 1
-
-        # [FIX] Hitung tren untuk RONDE BERIKUTNYA berdasarkan aksi ronde ini,
-        # bukan menimpa nilai yang baru saja dipakai pada ronde ini.
-        trend_baru = 'neutral'
-        if raise_count >= 3:
-            trend_baru = 'aggressive'
-        if sum(1 for x in taruhan_sementara if x == -1) >= 4:
-            trend_baru = 'passive'
-        trend_ronde = trend_baru
-
-        # --- Evaluasi Pemenang Ronde ---
-        pemain_bertahan = [i for i in range(JUMLAH_PEMAIN)
-                          if taruhan_sementara[i] != -1]
-
-        if len(pemain_bertahan) == 0:
-            for i in range(JUMLAH_PEMAIN):
-                koin_pemain[i] += kontribusi_ronde[i]
-        else:
-            skor_masing2 = {i: hitung_skor(kartu_merah[i], kartu_biru[i])
-                            for i in pemain_bertahan}
-            skor_max = max(skor_masing2.values())
-
-            if skor_max == float('-inf'):
-                # [FIX] Semua pemain yang bertahan (tidak fold) sama-sama kena
-                # "Bom Joker" (kalah mutlak). Tidak ada pemenang yang sah,
-                # maka pot dikembalikan (refund) ke masing-masing kontributor,
-                # alih-alih diberikan ke satu orang secara tie-break.
-                seri_bom_joker_total += 1
-                for i in pemain_bertahan:
-                    koin_pemain[i] += kontribusi_ronde[i]
-            else:
-                if len(pemain_bertahan) == 1:
-                    pemenang_ronde = pemain_bertahan[0]
+            if i in r['niat_fold']:
+                g = uji_bluff[i][0 if r['niat_fold'][i] else 1]
+                g[0] += 1
+                g[1] += r['laba'][i]
+                g[2] += r['laba'][i] ** 2
+            for aksi in r['aksi'][i]:
+                aksi_pemain[i][aksi] += 1
+            if i in r['raise_info']:
+                besar, is_bluff = r['raise_info'][i]
+                if is_bluff:
+                    bluff_attempt[i] += 1
+                    raise_bluff_sum[i] += besar
+                    raise_bluff_count[i] += 1
+                    bluff_laba[i] += r['laba'][i]
+                    if r['pemenang'] == i:
+                        bluff_menang[i] += 1
                 else:
-                    skor_terbaik = None
-                    pemenang_ronde = pemain_bertahan[0]
-                    for i in pemain_bertahan:
-                        skor = (skor_masing2[i], nilai_biru(kartu_biru[i]))
-                        if skor_terbaik is None or skor > skor_terbaik:
-                            skor_terbaik = skor
-                            pemenang_ronde = i
+                    raise_asli_sum[i] += besar
+                    raise_asli_count[i] += 1
 
-                koin_pemain[pemenang_ronde] += pot
-
-                # Catat jika pemenang ronde ini menang lewat aksi BLUFF
-                if bluff_flag_ronde[pemenang_ronde]:
-                    bluff_menang[pemenang_ronde] += 1
-
-        # --- Fase Belajar AI ---
-        for id_ai, data in state_ai_dict.items():
-            if data['aksi'] == 'fold':
-                reward = -NILAI_ANTE
-            else:
-                reward = (koin_pemain[id_ai] - data['koin_awal']) + NILAI_ANTE
-
-            agen_cerdas.belajar(data['state'], data['aksi'], reward)
-            agen_cerdas.kurangi_eksplorasi()
+            # eliminasi di akhir ronde supaya hitungan ronde bertahan tepat
+            if pemain_aktif[i] and koin_pemain[i] <= 0:
+                pemain_aktif[i] = False
+                ronde_bertahan[i] = ronde_ke
 
     if sum(pemain_aktif) == 1:
         pemenang = pemain_aktif.index(True)
@@ -725,6 +834,8 @@ def jalankan_satu_turnamen(agen_cerdas):
         'bom_negatif_total': bom_negatif_total,
         'bom_positif_total': bom_positif_total,
         'seri_bom_joker_total': seri_bom_joker_total,
+        'bluff_laba': bluff_laba,
+        'uji_bluff': uji_bluff,
     }
 
 
@@ -757,6 +868,8 @@ def jalankan_simulasi_turnamen(jumlah_turnamen, agen_cerdas=None, lanjut_trainin
         # --- Statistik Bluffing ---
         'bluff_attempt': {p: 0 for p in PILIHAN_PROFIL},
         'bluff_menang': {p: 0 for p in PILIHAN_PROFIL},
+        'bluff_laba': {p: 0 for p in PILIHAN_PROFIL},
+        'uji_bluff': {p: [[0, 0, 0], [0, 0, 0]] for p in PILIHAN_PROFIL},
         'raise_asli_sum': {p: 0 for p in PILIHAN_PROFIL},
         'raise_asli_count': {p: 0 for p in PILIHAN_PROFIL},
         'raise_bluff_sum': {p: 0 for p in PILIHAN_PROFIL},
@@ -788,6 +901,10 @@ def jalankan_simulasi_turnamen(jumlah_turnamen, agen_cerdas=None, lanjut_trainin
 
             statistik['bluff_attempt'][profil] += hasil['bluff_attempt'][i]
             statistik['bluff_menang'][profil] += hasil['bluff_menang'][i]
+            statistik['bluff_laba'][profil] += hasil['bluff_laba'][i]
+            for k in range(2):
+                for m in range(3):
+                    statistik['uji_bluff'][profil][k][m] += hasil['uji_bluff'][i][k][m]
             statistik['raise_asli_sum'][profil] += hasil['raise_asli_sum'][i]
             statistik['raise_asli_count'][profil] += hasil['raise_asli_count'][i]
             statistik['raise_bluff_sum'][profil] += hasil['raise_bluff_sum'][i]
@@ -924,6 +1041,20 @@ def tampilkan_plot(statistik, tampilkan=True):
 
 
 # --- 6b. FUNGSI VISUALISASI PENGARUH BLUFFING ---
+def nilai_bluff(kelompok):
+    """
+    Selisih rata-rata koin (jadi bluff - tetap fold) dan setengah lebar
+    selang kepercayaan 95% (perkiraan). None jika sampel kurang.
+    """
+    if min(g[0] for g in kelompok) < 2:
+        return None, None
+    rata, var = [], []
+    for n, s, s2 in kelompok:
+        rata.append(s / n)
+        var.append(max(0, s2 - s * s / n) / (n - 1) / n)
+    return rata[0] - rata[1], 1.96 * (var[0] + var[1]) ** 0.5
+
+
 def hitung_metrik_bluffing(statistik):
     """
     Menghitung metrik pengaruh bluffing per profil:
@@ -956,7 +1087,10 @@ def hitung_metrik_bluffing(statistik):
         total_raise = raise_asli_count + raise_bluff_count
         persentase_bluff_dari_raise = (raise_bluff_count / total_raise * 100) if total_raise > 0 else 0
 
+        selisih, margin = nilai_bluff(statistik['uji_bluff'][p])
         hasil[p] = {
+            'nilai_bluff': selisih,
+            'margin_bluff': margin,
             'bluff_attempt': attempt,
             'bluff_menang': menang,
             'win_rate_bluff': win_rate_bluff,
@@ -993,22 +1127,15 @@ def cetak_laporan_bluffing(statistik):
     print(f"  - 'Avg Raise Asli'    : rata-rata besar taruhan saat raise JUJUR (bukan bluff).")
     print(f"  - 'Avg Raise Bluff'   : rata-rata besar taruhan saat raise hasil BLUFF.")
 
-    total_bluff = sum(statistik['bluff_attempt'].values())
-    total_bluff_menang = sum(statistik['bluff_menang'].values())
-    win_rate_bluff_global = (total_bluff_menang / total_bluff * 100) if total_bluff > 0 else 0
-    peluang_dasar = 100 / JUMLAH_PEMAIN
-
-    print(f"\nRINGKASAN GLOBAL BLUFFING:")
-    print(f"  Total percobaan bluff di semua turnamen : {total_bluff:,}")
-    print(f"  Total bluff yang berhasil menang ronde   : {total_bluff_menang:,}")
-    print(f"  Win-rate bluff keseluruhan                : {win_rate_bluff_global:.2f}%")
-    print(f"  Baseline peluang menang ronde acak        : {peluang_dasar:.2f}%")
-    if win_rate_bluff_global > peluang_dasar:
-        selisih = win_rate_bluff_global - peluang_dasar
-        print(f"  -> Bluffing secara agregat MENGUNTUNGKAN, {selisih:.2f} poin di atas baseline.")
-    else:
-        selisih = peluang_dasar - win_rate_bluff_global
-        print(f"  -> Bluffing secara agregat MERUGIKAN, {selisih:.2f} poin di bawah baseline.")
+    print("\nNILAI BLUFF = rata-rata koin (jadi bluff) - (tetap fold), selang 95%:")
+    for p in PILIHAN_PROFIL:
+        v, m = metrik[p]['nilai_bluff'], metrik[p]['margin_bluff']
+        if v is None:
+            print(f"  {p:<20} data kurang")
+            continue
+        arti = ('menguntungkan' if v - m > 0 else
+                'merugikan' if v + m < 0 else 'belum jelas')
+        print(f"  {p:<20}{v:>+8.2f} ± {m:.2f}  ({arti})")
     print(f"\n  Total ronde 'seri Bom Joker' (semua bertahan kalah mutlak, pot direfund):")
     print(f"    {statistik['seri_bom_joker_total']:,}")
     print(f"{'='*90}\n")
@@ -1026,8 +1153,6 @@ def tampilkan_plot_bluffing(statistik, tampilkan=True):
     metrik = hitung_metrik_bluffing(statistik)
     profil_kunci = list(PILIHAN_PROFIL)
 
-    win_rate_bluff = [metrik[p]['win_rate_bluff'] for p in profil_kunci]
-    win_rate_turnamen = [metrik[p]['win_rate_turnamen'] for p in profil_kunci]
     persen_bluff = [metrik[p]['persentase_bluff_dari_raise'] for p in profil_kunci]
     avg_raise_asli = [metrik[p]['avg_raise_asli'] for p in profil_kunci]
     avg_raise_bluff = [metrik[p]['avg_raise_bluff'] for p in profil_kunci]
@@ -1038,18 +1163,15 @@ def tampilkan_plot_bluffing(statistik, tampilkan=True):
     x = np.arange(len(profil_kunci))
     lebar = 0.35
 
-    axes[0].bar(x - lebar/2, win_rate_bluff, width=lebar, label='Win-Rate saat Bluff',
-                color='#C0392B', edgecolor='black')
-    axes[0].bar(x + lebar/2, win_rate_turnamen, width=lebar, label='Win-Rate Turnamen (umum)',
-                color='#2E86C1', edgecolor='black')
-    peluang_dasar = 100 / JUMLAH_PEMAIN
-    axes[0].axhline(peluang_dasar, color='black', linestyle='--', linewidth=1.5,
-                     label=f'Baseline ({peluang_dasar:.1f}%)')
-    axes[0].set_title('Win-Rate: Bluff vs Umum', fontsize=12, fontweight='bold')
-    axes[0].set_ylabel('Win Rate (%)')
+    nilai = [metrik[p]['nilai_bluff'] or 0 for p in profil_kunci]
+    margin = [metrik[p]['margin_bluff'] or 0 for p in profil_kunci]
+    axes[0].bar(x, nilai, yerr=margin, capsize=4, edgecolor='black',
+                color=['#28B463' if v > 0 else '#C0392B' for v in nilai])
+    axes[0].axhline(0, color='black', linewidth=1)
+    axes[0].set_title('Nilai Bluff dibanding Fold (selang 95%)', fontsize=12, fontweight='bold')
+    axes[0].set_ylabel('Koin per ronde')
     axes[0].set_xticks(x)
     axes[0].set_xticklabels(profil_kunci, rotation=45, ha='right')
-    axes[0].legend(fontsize=9)
 
     axes[1].bar(x, persen_bluff, color='#9B59B6', edgecolor='black')
     axes[1].set_title('Persentase Raise yang Merupakan Bluff', fontsize=12, fontweight='bold')
@@ -1248,22 +1370,21 @@ def simpan_csv_laporan_bluffing(statistik, path=CSV_LAPORAN_BLUFFING):
     plus ringkasan global, ke file CSV di folder 'hasil/'.
     """
     metrik = hitung_metrik_bluffing(statistik)
-    peluang_dasar = 100 / JUMLAH_PEMAIN
-
     with open(path, 'w', newline='', encoding='utf-8') as f:
         writer = csv.writer(f)
         writer.writerow([
             'profil', 'bluff_attempt', 'bluff_menang', 'win_rate_bluff_persen',
-            'win_rate_turnamen_persen', 'selisih_vs_baseline_persen'
+            'win_rate_turnamen_persen', 'nilai_bluff_koin', 'margin_95'
         ])
 
         for p in PILIHAN_PROFIL:
             m = metrik[p]
-            selisih = m['win_rate_bluff'] - peluang_dasar
+            v = m['nilai_bluff']
             writer.writerow([
                 p, m['bluff_attempt'], m['bluff_menang'],
                 round(m['win_rate_bluff'], 2), round(m['win_rate_turnamen'], 2),
-                round(selisih, 2),
+                '' if v is None else round(v, 2),
+                '' if v is None else round(m['margin_bluff'], 2),
             ])
 
         total_bluff = sum(statistik['bluff_attempt'].values())
@@ -1275,7 +1396,6 @@ def simpan_csv_laporan_bluffing(statistik, path=CSV_LAPORAN_BLUFFING):
         writer.writerow(['total_bluff_attempt', total_bluff])
         writer.writerow(['total_bluff_menang', total_bluff_menang])
         writer.writerow(['win_rate_bluff_global_persen', round(win_rate_global, 2)])
-        writer.writerow(['baseline_win_rate_ronde_persen', round(peluang_dasar, 2)])
         writer.writerow(['bom_joker_negatif_total', statistik['bom_negatif_total']])
         writer.writerow(['bom_joker_positif_total (double joker)', statistik['bom_positif_total']])
         writer.writerow(['seri_bom_joker_total (pot direfund, tanpa pemenang)', statistik['seri_bom_joker_total']])
@@ -1284,11 +1404,29 @@ def simpan_csv_laporan_bluffing(statistik, path=CSV_LAPORAN_BLUFFING):
 
 
 # --- 9. MAIN PROGRAM ---
+def _bulat_positif(teks):
+    try:
+        nilai = int(teks)
+    except ValueError:
+        nilai = 0
+    if nilai <= 0:
+        raise argparse.ArgumentTypeError("harus bilangan bulat positif")
+    return nilai
+
+
+def _cadangkan_model(path=MODEL_AI_PATH):
+    """Menyalin model lama sebelum ditimpa."""
+    if os.path.exists(path):
+        cadangan = f"{path}.{datetime.now():%Y%m%d_%H%M%S}.bak"
+        shutil.copy2(path, cadangan)
+        print(f"✓ Model lama dicadangkan ke: {cadangan}")
+
+
 def _parse_argumen():
     parser = argparse.ArgumentParser(
         description="Simulasi Turnamen Kartu Merah-Biru dengan Aturan Bom Joker"
     )
-    parser.add_argument('--turnamen', type=int, default=None,
+    parser.add_argument('--turnamen', type=_bulat_positif, default=None,
                          help='Jumlah turnamen yang dijalankan (default: 1000)')
     parser.add_argument('--lanjut', action='store_true',
                          help='Lanjutkan training model AI sebelumnya jika ada')
@@ -1307,20 +1445,29 @@ if __name__ == "__main__":
 
     args = _parse_argumen()
 
-    if args.turnamen is not None:
+    if args.turnamen is not None or args.lanjut or args.no_show:
         lanjut = args.lanjut
-        jumlah_turnamen = args.turnamen
+        jumlah_turnamen = args.turnamen or 1000
         tampilkan_plot_flag = not args.no_show
     else:
         print("Pilihan:")
         print("  1. Training AI baru (fresh start)")
         print("  2. Lanjut training AI sebelumnya")
-        pilihan = input("Pilih (1 or 2): ").strip()
-
+        pilihan = ''
+        while pilihan not in ('1', '2'):
+            pilihan = input("Pilih (1 or 2): ").strip()
         lanjut = (pilihan == '2')
-        jumlah_turnamen_input = input("Jumlah turnamen (default 1000): ").strip()
-        jumlah_turnamen = int(jumlah_turnamen_input) if jumlah_turnamen_input else 1000
+
+        jumlah_turnamen = None
+        while jumlah_turnamen is None:
+            teks = input("Jumlah turnamen (default 1000): ").strip() or '1000'
+            try:
+                jumlah_turnamen = _bulat_positif(teks)
+            except argparse.ArgumentTypeError as e:
+                print(f"⚠ Jumlah turnamen {e}.")
         tampilkan_plot_flag = True
+
+    _cadangkan_model()
 
     statistik = jalankan_simulasi_turnamen(jumlah_turnamen, lanjut_training=lanjut)
 

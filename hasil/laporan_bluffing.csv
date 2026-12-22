@@ -1,19 +1,18 @@
-profil,bluff_attempt,bluff_menang,win_rate_bluff_persen,win_rate_turnamen_persen,selisih_vs_baseline_persen
-Batu,445121,239520,53.81,11.98,41.31
-Calling_Station,9489,1956,20.61,37.39,8.11
-Maniak,25672,4318,16.82,0.03,4.32
-Penakut_Bom,60674,18732,30.87,1.35,18.37
-Trapper,83372,9794,11.75,0.53,-0.75
-Pressure_Sensitive,159006,50562,31.8,6.87,19.3
-Copycat,74712,15162,20.29,1.87,7.79
-Kelly_like,11536,918,7.96,0.5,-4.54
-AI_Belajar,13628,6550,48.06,51.97,35.56
+profil,bluff_attempt,bluff_menang,win_rate_bluff_persen,win_rate_turnamen_persen,nilai_bluff_koin,margin_95
+Batu,122518,73522,60.01,8.71,-8.67,0.38
+Calling_Station,281,88,31.32,6.29,-40.58,8.9
+Maniak,23066,9467,41.04,4.52,-16.81,1.6
+Penakut_Bom,29249,13069,44.68,9.56,-22.5,1.06
+Trapper,62298,24039,38.59,12.48,-44.98,0.76
+Pressure_Sensitive,56564,23775,42.03,17.18,-35.24,0.78
+Copycat,26829,11011,41.04,10.27,-37.8,1.04
+Kelly_like,6587,2234,33.92,10.96,-23.27,1.19
+AI_Belajar,82267,22181,26.96,32.69,-56.31,0.67
 
 RINGKASAN_GLOBAL,,,,,
-total_bluff_attempt,883210
-total_bluff_menang,347512
-win_rate_bluff_global_persen,39.35
-baseline_win_rate_ronde_persen,12.5
-bom_joker_negatif_total,1230957
-bom_joker_positif_total (double joker),616640
-"seri_bom_joker_total (pot direfund, tanpa pemenang)",167670
+total_bluff_attempt,409659
+total_bluff_menang,179386
+win_rate_bluff_global_persen,43.79
+bom_joker_negatif_total,202944
+bom_joker_positif_total (double joker),101474
+"seri_bom_joker_total (pot direfund, tanpa pemenang)",70579

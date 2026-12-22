@@ -11,7 +11,7 @@ Analisis mendalam untuk hasil simulasi turnamen kartu "Merah-Biru"
 INSIGHT:
 - Analisis agresivitas AI berdasarkan kekuatan kartu (apakah AI benar-benar
   belajar "kartu kuat -> agresif, kartu lemah -> fold" seperti prinsip poker?)
-- Analisis efek tekanan bankroll ("Aman" vs "Sekarat") terhadap gaya main AI
+- Analisis efek tekanan bankroll (koin "Banyak" vs "Sedikit") terhadap gaya main AI
   di kartu yang SAMA -> apakah AI jadi lebih konservatif atau makin nekat
   saat koinnya menipis?
 - Tingkat keyakinan keputusan (decision margin): state mana yang keputusannya
@@ -78,10 +78,8 @@ if not _agen_ml_ditemukan:
     print("  keperluan unpickling model.\n")
 
 
-# Urutan kategori kartu dari lemah -> kuat, dipakai untuk konsistensi plot.
-# 'Angka_10_Beresiko' sengaja diletakkan dekat 'Joker' karena nilainya besar,
-# meski sebenarnya berisiko tinggi kena kombinasi "Bom Joker".
-URUTAN_KATEGORI_KARTU = ['Rendah', 'Sedang', 'Tinggi_Aman', 'Angka_10_Beresiko', 'Joker']
+# Urutan peluang menang dari lemah -> kuat.
+URUTAN_KATEGORI_KARTU = ['SangatLemah', 'Lemah', 'Sedang', 'Kuat', 'SangatKuat']
 
 # Semua file hasil (PNG & CSV) dari skrip analisis ini disimpan ke dalam
 # sub-folder 'analisis/' di DALAM folder 'hasil/' — folder yang sama yang
@@ -128,23 +126,35 @@ class AnalisatorHasil:
 
         try:
             with open(self.model_path, 'rb') as f:
-                self.agen = pickle.load(f)
+                agen = pickle.load(f)
+            if getattr(agen, 'versi', 1) != 3:
+                print("✗ Model versi lama. Latih ulang dengan simulasi_turnamen.py.")
+                return False
+            self.agen = agen
             print(f"✓ Model loaded: {self.model_path}")
             return True
         except Exception as e:
             print(f"✗ Error loading model: {e}")
             return False
 
-    # -----------------------------------------------------------------
-    # Helper internal: memecah kode state "{kategori_kartu}_{status_koin}"
-    # menjadi (kategori_kartu, status_koin). Menggunakan rsplit supaya
-    # aman walau kategori_kartu sendiri mengandung underscore, misalnya
-    # "Tinggi_Aman_Aman" -> ("Tinggi_Aman", "Aman").
-    # -----------------------------------------------------------------
+    # State: "Peluang_Koin_PotOdds_Lawan", mis. "Kuat_Cukup_Murah_L23".
     @staticmethod
     def _pecah_state(state):
-        kategori, status = state.rsplit('_', 1)
-        return kategori, status
+        kategori, koin = state.split('_')[:2]
+        return kategori, koin
+
+    def _tabel_ringkas(self):
+        """
+        Q-table diringkas ke fold/call/raise (raise = ukuran terbaik).
+        Aksi yang belum pernah dicoba tidak ikut dihitung.
+        """
+        hasil = {}
+        for state, q in self.agen.q_table.items():
+            n = self.agen.keputusan_per_state[state]
+            r = [q[a] for a in ('raise_kecil', 'raise_pot', 'all_in') if n[a]]
+            if n['fold'] and n['call'] and r:
+                hasil[state] = {'fold': q['fold'], 'call': q['call'], 'raise': max(r)}
+        return hasil
 
     def print_q_table(self, sort_by='state', verbose=True):
         """
@@ -166,7 +176,7 @@ class AnalisatorHasil:
         print(f"{'='*80}\n")
 
         states_data = []
-        for state, q_values in self.agen.q_table.items():
+        for state, q_values in self._tabel_ringkas().items():
             best_action = max(q_values, key=q_values.get)
             max_q = max(q_values.values())
             min_q = min(q_values.values())
@@ -216,15 +226,16 @@ class AnalisatorHasil:
             print("⚠ No model loaded")
             return
 
-        states = sorted(self.agen.q_table.keys())
+        tabel = self._tabel_ringkas()
+        states = sorted(tabel)
         actions = ['fold', 'call', 'raise']
 
         q_matrix = np.zeros((len(states), len(actions)))
         for i, state in enumerate(states):
             for j, action in enumerate(actions):
-                q_matrix[i, j] = self.agen.q_table[state][action]
+                q_matrix[i, j] = tabel[state][action]
 
-        fig, ax = plt.subplots(figsize=(10, 8))
+        fig, ax = plt.subplots(figsize=(10, max(8, len(states) * 0.25)))
         im = ax.imshow(q_matrix, cmap='RdYlGn', aspect='auto', vmin=-5, vmax=5)
 
         ax.set_xticks(range(len(actions)))
@@ -261,7 +272,7 @@ class AnalisatorHasil:
         actions = ['fold', 'call', 'raise']
 
         for idx, action in enumerate(actions):
-            q_by_action = [qs[action] for qs in self.agen.q_table.values()]
+            q_by_action = [qs[action] for qs in self._tabel_ringkas().values()]
 
             axes[idx].hist(q_by_action, bins=20, color=colors[idx], alpha=0.7, edgecolor='black')
             axes[idx].set_title(f'{action.upper()} Distribution', fontweight='bold')
@@ -298,7 +309,7 @@ class AnalisatorHasil:
         strong_states = []
         weak_states = []
 
-        for state, q_values in self.agen.q_table.items():
+        for state, q_values in self._tabel_ringkas().items():
             max_q = max(q_values.values())
             best_action = max(q_values, key=q_values.get)
 
@@ -330,7 +341,7 @@ class AnalisatorHasil:
             writer = csv.writer(csvfile)
             writer.writerow(['State', 'Fold_Q', 'Call_Q', 'Raise_Q', 'Best_Action', 'Max_Q'])
 
-            for state, q_values in sorted(self.agen.q_table.items()):
+            for state, q_values in sorted(self._tabel_ringkas().items()):
                 best_action = max(q_values, key=q_values.get)
                 max_q = max(q_values.values())
                 writer.writerow([
@@ -352,7 +363,7 @@ class AnalisatorHasil:
         Menganalisis apakah AI benar-benar belajar prinsip dasar poker:
         "kartu lemah -> fold, kartu kuat -> agresif (call/raise)".
 
-        Untuk setiap kategori kartu (Rendah, Sedang, Tinggi_Aman,
+        Untuk setiap kategori kartu (SangatLemah, Lemah, Sedang,
         Angka_10_Beresiko, Joker), dihitung 'indeks agresivitas' =
         rata-rata Q(raise) - rata-rata Q(fold) digabung dari kedua status
         bankroll. Semakin positif -> AI makin condong raise ketimbang fold
@@ -363,7 +374,7 @@ class AnalisatorHasil:
             return None
 
         data_per_kategori = {}
-        for state, q_values in self.agen.q_table.items():
+        for state, q_values in self._tabel_ringkas().items():
             kategori, status = self._pecah_state(state)
             data_per_kategori.setdefault(kategori, {'fold': [], 'call': [], 'raise': []})
             for aksi in ('fold', 'call', 'raise'):
@@ -434,12 +445,12 @@ class AnalisatorHasil:
         return hasil
 
     # =====================================================================
-    # INSIGHT #2: Efek tekanan bankroll (Aman vs Sekarat)
+    # INSIGHT #2: Efek tekanan bankroll (Banyak vs Sedikit)
     # =====================================================================
     def analyze_bankroll_effect(self, simpan_csv=True):
         """
         Membandingkan gaya main AI pada kartu yang SAMA, tapi kondisi
-        bankroll berbeda ('Aman' > 30 koin vs 'Sekarat' <= 30 koin).
+        bankroll berbeda ('Banyak' > 30 koin vs 'Sedikit' <= 30 koin).
 
         Insight yang dicari: apakah AI menjadi lebih KONSERVATIF (disiplin,
         menghindari risiko) atau justru lebih NEKAT/GAMBLING (mengejar
@@ -450,31 +461,37 @@ class AnalisatorHasil:
             return None
 
         per_kategori_status = {}
-        for state, q_values in self.agen.q_table.items():
+        for state, q_values in self._tabel_ringkas().items():
             kategori, status = self._pecah_state(state)
-            per_kategori_status.setdefault(kategori, {})[status] = q_values
+            per_kategori_status.setdefault(kategori, {}).setdefault(status, []).append(q_values)
+
+        # rata-ratakan harga Murah & Mahal
+        for per_status in per_kategori_status.values():
+            for status, daftar in per_status.items():
+                per_status[status] = {a: np.mean([q[a] for q in daftar])
+                                      for a in ('fold', 'call', 'raise')}
 
         kategori_hadir = [k for k in URUTAN_KATEGORI_KARTU
                           if k in per_kategori_status and
-                          'Aman' in per_kategori_status[k] and 'Sekarat' in per_kategori_status[k]]
+                          'Banyak' in per_kategori_status[k] and 'Sedikit' in per_kategori_status[k]]
 
         if not kategori_hadir:
-            print("⚠ Data belum cukup lengkap (butuh kedua status 'Aman' & 'Sekarat' "
+            print("⚠ Data belum cukup lengkap (butuh kedua status 'Banyak' & 'Sedikit' "
                   "untuk kategori kartu yang sama) untuk analisis ini.")
             return None
 
         print(f"\n{'='*80}")
         print("INSIGHT: EFEK TEKANAN BANKROLL (KOIN 'AMAN' vs 'SEKARAT')")
         print(f"{'='*80}\n")
-        header = f"{'Kategori Kartu':<20}{'Agresi(Aman)':>14}{'Agresi(Sekarat)':>17}{'Delta':>10}{'Interpretasi':>28}"
+        header = f"{'Kategori Kartu':<20}{'Agresi(Banyak)':>14}{'Agresi(Sedikit)':>17}{'Delta':>10}{'Interpretasi':>28}"
         print(header)
         print('-' * len(header))
 
         hasil = {}
         delta_list = []
         for kategori in kategori_hadir:
-            q_aman = per_kategori_status[kategori]['Aman']
-            q_sekarat = per_kategori_status[kategori]['Sekarat']
+            q_aman = per_kategori_status[kategori]['Banyak']
+            q_sekarat = per_kategori_status[kategori]['Sedikit']
 
             agresi_aman = q_aman['raise'] - q_aman['fold']
             agresi_sekarat = q_sekarat['raise'] - q_sekarat['fold']
@@ -495,7 +512,7 @@ class AnalisatorHasil:
             print(f"{kategori:<20}{agresi_aman:>14.3f}{agresi_sekarat:>17.3f}{delta:>10.3f}{interpretasi:>28}")
 
         delta_rata = np.mean(delta_list)
-        print(f"\nRata-rata delta (Sekarat - Aman) di semua kategori: {delta_rata:+.3f}")
+        print(f"\nRata-rata delta (Sedikit - Banyak) di semua kategori: {delta_rata:+.3f}")
         if delta_rata > 0.1:
             print("-> Secara umum, AI menunjukkan pola 'gambler's desperation':")
             print("   makin sedikit koin, makin nekat mengejar comeback dengan raise.")
@@ -513,8 +530,8 @@ class AnalisatorHasil:
         agresi_aman_list = [hasil[k]['agresi_aman'] for k in kategori_hadir]
         agresi_sekarat_list = [hasil[k]['agresi_sekarat'] for k in kategori_hadir]
 
-        ax.bar(x - lebar/2, agresi_aman_list, width=lebar, label='Koin Aman', color='#2E86C1', edgecolor='black')
-        ax.bar(x + lebar/2, agresi_sekarat_list, width=lebar, label='Koin Sekarat', color='#E74C3C', edgecolor='black')
+        ax.bar(x - lebar/2, agresi_aman_list, width=lebar, label='Koin Banyak', color='#2E86C1', edgecolor='black')
+        ax.bar(x + lebar/2, agresi_sekarat_list, width=lebar, label='Koin Sedikit', color='#E74C3C', edgecolor='black')
         ax.axhline(0, color='black', linewidth=1)
         ax.set_xticks(x)
         ax.set_xticklabels(kategori_hadir, rotation=20, ha='right')
@@ -555,7 +572,7 @@ class AnalisatorHasil:
             return None
 
         data = []
-        for state, q_values in self.agen.q_table.items():
+        for state, q_values in self._tabel_ringkas().items():
             terurut = sorted(q_values.values(), reverse=True)
             margin = terurut[0] - terurut[1]
             best_action = max(q_values, key=q_values.get)
@@ -703,7 +720,8 @@ class AnalisatorHasil:
 
         ada_data = False
         for idx, aksi in enumerate(['fold', 'call', 'raise']):
-            rewards = self.agen.reward_per_aksi.get(aksi, [])
+            kunci = ('raise_kecil', 'raise_pot', 'all_in') if aksi == 'raise' else (aksi,)
+            rewards = [x for k in kunci for x in self.agen.reward_per_aksi.get(k, [])]
             ax = axes[idx]
 
             if len(rewards) < 2:
@@ -758,7 +776,7 @@ class AnalisatorHasil:
 
         # 1. Distribusi aksi terbaik di seluruh state
         aksi_terbaik_count = {'fold': 0, 'call': 0, 'raise': 0}
-        for q_values in self.agen.q_table.values():
+        for q_values in self._tabel_ringkas().values():
             aksi_terbaik_count[max(q_values, key=q_values.get)] += 1
         total_state = sum(aksi_terbaik_count.values())
         print("1) Distribusi aksi favorit AI di seluruh state yang dipelajari:")
@@ -767,7 +785,7 @@ class AnalisatorHasil:
             print(f"   - {aksi.upper():5} adalah aksi terbaik di {n}/{total_state} state ({pct:.1f}%)")
 
         # 2. State dengan Q tertinggi & terendah
-        semua_max_q = [(s, max(q.values()), max(q, key=q.get)) for s, q in self.agen.q_table.items()]
+        semua_max_q = [(s, max(q.values()), max(q, key=q.get)) for s, q in self._tabel_ringkas().items()]
         state_terbaik = max(semua_max_q, key=lambda x: x[1])
         state_terburuk = min(semua_max_q, key=lambda x: x[1])
         print(f"\n2) State paling menguntungkan bagi AI: '{state_terbaik[0]}' "
@@ -777,7 +795,7 @@ class AnalisatorHasil:
 
         # 3. Agresivitas berdasar kartu (tanpa plot, hitung ulang ringkas)
         data_per_kategori = {}
-        for state, q_values in self.agen.q_table.items():
+        for state, q_values in self._tabel_ringkas().items():
             kategori, _ = self._pecah_state(state)
             data_per_kategori.setdefault(kategori, []).append(q_values['raise'] - q_values['fold'])
         if data_per_kategori:
@@ -868,7 +886,7 @@ if __name__ == "__main__":
         print("  5.  Compare Strategies")
         print("  6.  Export Q-table to CSV")
         print("  7.  Analisis Agresivitas vs Kekuatan Kartu")
-        print("  8.  Analisis Efek Tekanan Bankroll (Aman vs Sekarat)")
+        print("  8.  Analisis Efek Tekanan Bankroll (Banyak vs Sedikit)")
         print("  9.  Tingkat Keyakinan Keputusan (Decision Margin)")
         print("  10. Keandalan Sampel per-State (Jumlah Kunjungan)")
         print("  11. Kurva Pembelajaran (Learning Curve)")
