@@ -1,27 +1,25 @@
 """
-Mengukur kekuatan AI: rata-rata untung/rugi koin per ronde, dibandingkan
-dengan strategi acuan pada kartu dan lawan yang sama.
-Exploration dan bluff acak milik AI dimatikan.
+Rata-rata untung/rugi koin AI per ronde dibanding strategi acuan.
 
-Pakai: python evaluasi_ai.py [--ronde 100000]
+Pakai: python evaluasi_ai.py [--ronde 100000] [--model ai_model.pkl]
 """
 import argparse
 import random
 
-import simulasi_turnamen as s
+from merah_biru.agen import AgenML
+from merah_biru.konfigurasi import *
+from merah_biru.penyimpanan import muat_model
+from merah_biru.ronde import mainkan_ronde
+from merah_biru.util import bulat_positif
 
-# model disimpan sebagai __main__.AgenML
-import __main__
-__main__.AgenML = s.AgenML
 
-
-class Tetap(s.AgenML):
+class Tetap(AgenML):
     """Acuan: selalu memilih aksi yang sama."""
     def __init__(self, aksi):
         super().__init__(aksi, exploration_rate=0)
         self.aksi = aksi
 
-    def pilih_aksi(self, state, legal=s.AKSI_AI):
+    def pilih_aksi(self, state, legal=AKSI_AI):
         return self.aksi
 
     def belajar(self, *args):
@@ -30,18 +28,20 @@ class Tetap(s.AgenML):
 
 def uji(agen, jumlah_ronde):
     """Mengembalikan daftar untung/rugi AI per ronde."""
-    lawan = [p for p in s.PILIHAN_PROFIL if p != 'AI_Belajar']
+    lawan = [p for p in PILIHAN_PROFIL if p != 'AI_Belajar']
     hasil = []
     for nomor in range(jumlah_ronde):
         random.seed(nomor)                   # meja & kartu sama untuk semua agen
-        profil = [random.choice(lawan) for _ in range(s.JUMLAH_PEMAIN)]
-        kursi = random.randrange(s.JUMLAH_PEMAIN)
+        profil = [random.choice(lawan) for _ in range(JUMLAH_PEMAIN)]
+        kursi = random.randrange(JUMLAH_PEMAIN)
         profil[kursi] = 'AI_Belajar'
-        merah = random.sample(s.DECK_DASAR, s.JUMLAH_PEMAIN)
-        biru = random.sample(s.DECK_DASAR, s.JUMLAH_PEMAIN)
-        r = s.mainkan_ronde(profil, [s.KOIN_AWAL] * s.JUMLAH_PEMAIN,
-                            [True] * s.JUMLAH_PEMAIN, merah, biru, agen,
-                            10, 'neutral')
+        merah = random.sample(DECK_DASAR, JUMLAH_PEMAIN)
+        biru = random.sample(DECK_DASAR, JUMLAH_PEMAIN)
+        sebelum = random.randrange(JUMLAH_PEMAIN)
+        agen.mulai_meja()
+        r = mainkan_ronde(profil, [KOIN_AWAL] * JUMLAH_PEMAIN,
+                            [True] * JUMLAH_PEMAIN, merah, biru, agen,
+                            10, 'neutral', pertama_sebelumnya=sebelum)
         hasil.append(r['laba'][kursi])
     return hasil
 
@@ -55,15 +55,17 @@ def ringkas(x):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--ronde', type=s._bulat_positif, default=100000)
-    n = max(2, parser.parse_args().ronde)
+    parser.add_argument('--ronde', type=bulat_positif, default=100000)
+    parser.add_argument('--model', default=MODEL_AI_PATH)
+    args = parser.parse_args()
+    n = max(2, args.ronde)
 
-    agen = s.AgenML.muat_model()
+    agen = muat_model(args.model)
     if agen is None:
         raise SystemExit(1)
     agen.exploration_rate = 0.0
-    agen.belajar = lambda *a: None           # jangan belajar saat diuji
-    s.PELUANG_BLUFF['AI_Belajar'] = 0.0
+    agen.beku = True                         # jangan belajar saat diuji
+    PELUANG_BLUFF['AI_Belajar'] = 0.0
 
     dasar = uji(agen, n)
     print("AI           : {:+.2f} ± {:.2f} koin/ronde".format(*ringkas(dasar)))
