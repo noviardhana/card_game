@@ -1,0 +1,5 @@
+agen,turnamen_latih,jumlah_seed,laba,margin_95
+q,20000,5,40.28,0.32
+lawan,20000,5,38.78,0.66
+dqn,20000,5,39.84,1.22
+marl,20000,5,38.09,2.11

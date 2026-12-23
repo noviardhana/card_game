@@ -1,0 +1,4 @@
+agen,jumlah_seed,laba,margin_95
+Q-Learning,5,38.75,0.75
+DQN bawaan,5,38.93,1.17
+DQN lr_kecil,5,40.05,0.32

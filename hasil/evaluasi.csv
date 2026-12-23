@@ -1,0 +1,19 @@
+skenario,strategi,koin_per_ronde,margin_95
+"100 koin, ronde 10, tren netral",AI,39.67,2.05
+"100 koin, ronde 10, tren netral",Selalu call,-16.83,2.12
+"100 koin, ronde 10, tren netral",Selalu fold,-5.0,0.0
+25 koin,AI,7.64,0.57
+25 koin,Selalu call,-3.85,0.65
+25 koin,Selalu fold,-5.0,0.0
+50 koin,AI,16.18,0.99
+50 koin,Selalu call,-9.29,1.19
+50 koin,Selalu fold,-5.0,0.0
+Ronde 1-5,AI,39.9,2.06
+Ronde 1-5,Selalu call,-15.09,2.06
+Ronde 1-5,Selalu fold,-5.0,0.0
+Tren agresif,AI,39.34,2.04
+Tren agresif,Selalu call,-18.24,2.24
+Tren agresif,Selalu fold,-5.0,0.0
+Tren pasif,AI,38.62,2.02
+Tren pasif,Selalu call,-18.63,2.19
+Tren pasif,Selalu fold,-5.0,0.0

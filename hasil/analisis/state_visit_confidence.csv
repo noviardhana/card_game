@@ -1,0 +1,121 @@
+state,jumlah_kunjungan,kategori_keandalan
+Lemah_Cukup_Mahal_L4,1,JARANG (kurang reliable)
+Sedang_Cukup_Mahal_L4,1,JARANG (kurang reliable)
+Kuat_Cukup_Mahal_L1,3,JARANG (kurang reliable)
+Kuat_Cukup_Mahal_L4,3,JARANG (kurang reliable)
+SangatKuat_Cukup_Mahal_L4,4,JARANG (kurang reliable)
+Sedang_Cukup_Mahal_L1,7,JARANG (kurang reliable)
+SangatLemah_Cukup_Mahal_L1,11,JARANG (kurang reliable)
+SangatKuat_Cukup_Mahal_L1,12,JARANG (kurang reliable)
+Lemah_Cukup_Mahal_L1,16,JARANG (kurang reliable)
+Kuat_Cukup_Mahal_L23,22,JARANG (kurang reliable)
+Sedang_Cukup_Mahal_L23,24,JARANG (kurang reliable)
+Lemah_Cukup_Mahal_L23,26,JARANG (kurang reliable)
+SangatKuat_Cukup_Mahal_L23,32,CUKUP/SERING
+SangatLemah_Cukup_Mahal_L4,36,CUKUP/SERING
+Kuat_Banyak_Mahal_L4,79,CUKUP/SERING
+SangatLemah_Cukup_Mahal_L23,92,CUKUP/SERING
+Lemah_Banyak_Mahal_L4,100,CUKUP/SERING
+Kuat_Sedikit_Wajar_L4,102,CUKUP/SERING
+Sedang_Banyak_Mahal_L4,112,CUKUP/SERING
+SangatKuat_Banyak_Mahal_L4,118,CUKUP/SERING
+Sedang_Sedikit_Wajar_L4,124,CUKUP/SERING
+SangatKuat_Sedikit_Wajar_L4,149,CUKUP/SERING
+Lemah_Sedikit_Wajar_L4,158,CUKUP/SERING
+Kuat_Cukup_Wajar_L4,542,CUKUP/SERING
+Kuat_Banyak_Mahal_L23,625,CUKUP/SERING
+Lemah_Cukup_Wajar_L4,719,CUKUP/SERING
+Sedang_Cukup_Wajar_L4,745,CUKUP/SERING
+Sedang_Sedikit_Murah_L1,779,CUKUP/SERING
+Kuat_Sedikit_Wajar_L23,788,CUKUP/SERING
+Sedang_Sedikit_Wajar_L23,863,CUKUP/SERING
+Sedang_Banyak_Mahal_L23,869,CUKUP/SERING
+Lemah_Sedikit_Wajar_L23,901,CUKUP/SERING
+SangatKuat_Cukup_Wajar_L4,916,CUKUP/SERING
+Lemah_Sedikit_Murah_L1,945,CUKUP/SERING
+Kuat_Sedikit_Murah_L4,957,CUKUP/SERING
+Sedang_Sedikit_Wajar_L1,974,CUKUP/SERING
+SangatLemah_Sedikit_Murah_L1,980,CUKUP/SERING
+SangatLemah_Sedikit_Wajar_L4,1003,CUKUP/SERING
+Lemah_Banyak_Mahal_L23,1024,CUKUP/SERING
+Kuat_Sedikit_Murah_L1,1026,CUKUP/SERING
+Lemah_Sedikit_Wajar_L1,1030,CUKUP/SERING
+SangatLemah_Sedikit_Wajar_L1,1030,CUKUP/SERING
+SangatLemah_Banyak_Mahal_L4,1067,CUKUP/SERING
+SangatKuat_Banyak_Mahal_L23,1145,CUKUP/SERING
+Kuat_Sedikit_Wajar_L1,1224,CUKUP/SERING
+Sedang_Sedikit_Murah_L4,1237,CUKUP/SERING
+Lemah_Sedikit_Murah_L4,1441,CUKUP/SERING
+Sedang_Cukup_Murah_L1,1480,CUKUP/SERING
+Kuat_Cukup_Murah_L1,1549,CUKUP/SERING
+SangatKuat_Sedikit_Wajar_L23,1614,CUKUP/SERING
+Kuat_Cukup_Murah_L4,1653,CUKUP/SERING
+SangatKuat_Sedikit_Murah_L4,1689,CUKUP/SERING
+Lemah_Cukup_Murah_L1,1768,CUKUP/SERING
+SangatLemah_Cukup_Murah_L1,1871,CUKUP/SERING
+Sedang_Cukup_Murah_L4,2064,CUKUP/SERING
+SangatKuat_Sedikit_Murah_L1,2228,CUKUP/SERING
+Lemah_Cukup_Murah_L4,2257,CUKUP/SERING
+Kuat_Sedikit_Murah_L23,2356,CUKUP/SERING
+Lemah_Sedikit_Murah_L23,2395,CUKUP/SERING
+Sedang_Sedikit_Murah_L23,2552,CUKUP/SERING
+SangatKuat_Cukup_Murah_L4,2762,CUKUP/SERING
+SangatLemah_Sedikit_Wajar_L23,2891,CUKUP/SERING
+Kuat_Banyak_Wajar_L4,3112,CUKUP/SERING
+SangatKuat_Cukup_Murah_L1,3152,CUKUP/SERING
+Sedang_Cukup_Wajar_L1,3278,CUKUP/SERING
+Sedang_Cukup_Wajar_L23,3288,CUKUP/SERING
+Kuat_Cukup_Wajar_L23,3319,CUKUP/SERING
+SangatKuat_Sedikit_Wajar_L1,3345,CUKUP/SERING
+Lemah_Cukup_Wajar_L1,3361,CUKUP/SERING
+SangatLemah_Cukup_Wajar_L1,3382,CUKUP/SERING
+Kuat_Cukup_Wajar_L1,3511,CUKUP/SERING
+Lemah_Cukup_Wajar_L23,3551,CUKUP/SERING
+Kuat_Cukup_Murah_L23,3697,CUKUP/SERING
+SangatLemah_Banyak_Mahal_L23,3711,CUKUP/SERING
+Sedang_Banyak_Wajar_L4,3929,CUKUP/SERING
+Sedang_Cukup_Murah_L23,3993,CUKUP/SERING
+Lemah_Banyak_Wajar_L4,4278,CUKUP/SERING
+Lemah_Cukup_Murah_L23,4304,CUKUP/SERING
+SangatKuat_Sedikit_Murah_L23,4327,CUKUP/SERING
+Kuat_Banyak_Mahal_L1,4328,CUKUP/SERING
+Sedang_Banyak_Murah_L1,4469,CUKUP/SERING
+Kuat_Banyak_Murah_L4,4992,CUKUP/SERING
+Sedang_Banyak_Mahal_L1,5025,CUKUP/SERING
+SangatKuat_Banyak_Mahal_L1,5045,CUKUP/SERING
+Lemah_Banyak_Murah_L1,5164,CUKUP/SERING
+Kuat_Banyak_Murah_L1,5310,CUKUP/SERING
+SangatLemah_Banyak_Murah_L1,5326,CUKUP/SERING
+SangatKuat_Banyak_Wajar_L4,5447,CUKUP/SERING
+SangatLemah_Cukup_Wajar_L4,5518,CUKUP/SERING
+Lemah_Banyak_Murah_L4,6141,CUKUP/SERING
+Sedang_Banyak_Murah_L4,6178,CUKUP/SERING
+SangatKuat_Cukup_Wajar_L23,6549,CUKUP/SERING
+SangatKuat_Cukup_Murah_L23,6858,CUKUP/SERING
+Lemah_Banyak_Mahal_L1,7074,CUKUP/SERING
+SangatLemah_Banyak_Mahal_L1,7962,CUKUP/SERING
+SangatKuat_Banyak_Murah_L4,8437,CUKUP/SERING
+SangatLemah_Sedikit_Murah_L23,8899,CUKUP/SERING
+Kuat_Banyak_Murah_L23,9351,CUKUP/SERING
+SangatKuat_Cukup_Wajar_L1,9966,CUKUP/SERING
+SangatLemah_Sedikit_Murah_L4,10215,CUKUP/SERING
+Sedang_Banyak_Murah_L23,10266,CUKUP/SERING
+Lemah_Banyak_Murah_L23,11191,CUKUP/SERING
+SangatKuat_Banyak_Murah_L1,11474,CUKUP/SERING
+SangatLemah_Cukup_Wajar_L23,11927,CUKUP/SERING
+Kuat_Banyak_Wajar_L23,13124,CUKUP/SERING
+Sedang_Banyak_Wajar_L23,14088,CUKUP/SERING
+Lemah_Banyak_Wajar_L23,15339,CUKUP/SERING
+SangatLemah_Cukup_Murah_L23,15716,CUKUP/SERING
+SangatLemah_Cukup_Murah_L4,16505,CUKUP/SERING
+SangatKuat_Banyak_Murah_L23,18555,CUKUP/SERING
+SangatKuat_Banyak_Wajar_L23,26528,CUKUP/SERING
+SangatLemah_Banyak_Wajar_L4,36134,CUKUP/SERING
+SangatLemah_Banyak_Murah_L23,39693,CUKUP/SERING
+SangatLemah_Banyak_Wajar_L23,48712,CUKUP/SERING
+Sedang_Banyak_Wajar_L1,53083,CUKUP/SERING
+SangatLemah_Banyak_Murah_L4,53467,CUKUP/SERING
+Kuat_Banyak_Wajar_L1,55886,CUKUP/SERING
+Lemah_Banyak_Wajar_L1,58692,CUKUP/SERING
+SangatLemah_Banyak_Wajar_L1,59974,CUKUP/SERING
+SangatKuat_Banyak_Wajar_L1,158323,CUKUP/SERING
