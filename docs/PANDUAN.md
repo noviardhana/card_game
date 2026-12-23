@@ -1,183 +1,209 @@
-[← Kembali ke README](../README.md)
+[← Back to README](../README.md)
 
-# Panduan
+# User Guide
 
-## Aturan Permainan
+## Reading order
 
-Dek berisi 11 kartu: angka `1`–`10` dan satu `Joker`. Setiap pemain memulai dengan **100 koin** dan menerima dua kartu:
+| No. | Section | Contents |
+|:---:|---|---|
+| [1](#1-rules-of-the-game) | Rules of the game | Cards, scoring, betting |
+| [2](#2-player-characters) | Player characters | Nine characters |
+| [3](#3-set-up-and-workflow) | Set-up and workflow | Installation and main commands |
+| [4](#4-advanced-commands) | Advanced commands | Agents, experiments, tuning, repeated training |
+| [5](#5-dashboard) | Dashboard | HTML and Streamlit |
+| [6](#6-god-mode) | God Mode | Watching games |
+| [7](#7-models-and-result-files) | Models and result files | File locations |
+| [8](#8-common-problems) | Common problems | Symptoms and solutions |
+| [9](#9-glossary) | Glossary | List of terms |
 
-- **Kartu Merah:** terbuka dan dapat dilihat lawan.
-- **Kartu Biru:** tertutup dan bersifat rahasia.
+## 1. Rules of the game
 
-Pemain terakhir yang masih memiliki koin menjadi **juara**.
+The deck has 11 cards: the numbers `1`–`10` and one `Joker`. Each player starts with **100 coins** and receives two cards:
 
-### Perhitungan Skor
+- **Red card:** face up and visible to opponents.
+- **Blue card:** face down and secret.
 
-| Kombinasi | Skor | Keterangan |
+The last player with coins is the **champion**.
+
+### Scoring
+
+| Combination | Score | Note |
 |---|---|---|
-| Joker + Joker | +∞ | **Double Joker:** menang mutlak |
-| Joker + 10 | −∞ | **Bom Joker:** kalah mutlak |
-| Joker + kartu lain | Kartu × 2 | Pengganda |
-| Tanpa Joker | Merah + Biru | Skor biasa |
+| Joker + Joker | +∞ | **Double Joker:** wins outright |
+| Joker + 10 | −∞ | **Joker Bomb:** loses outright |
+| Joker + any other card | Card × 2 | Multiplier |
+| No Joker | Red + Blue | Ordinary score |
 
-Jika skor sama, pemenang ditentukan oleh kartu Biru tertinggi (Joker bernilai 11).
+If scores are level, the highest Blue card decides the winner (a Joker counts as 11).
 
-### Alur Satu Ronde
+### Flow of a round
 
 ```mermaid
 flowchart LR
-    A[Pembagian kartu] --> B[Ante 5]
-    B --> C{Fold, Call,<br/>atau Raise}
-    C --> D[Fase respons<br/>jika ada raise]
+    A[Deal] --> B[Ante 5]
+    B --> C{Fold, Call,<br/>or Raise}
+    C --> D[Response phase<br/>if there is a raise]
     D --> E[Showdown]
-    E --> F[Pembagian pot]
-    F --> G[Eliminasi]
-    G -->|2 pemain atau lebih| A
-    G -->|1 pemain tersisa| H[Juara]
+    E --> F[Pot distribution]
+    F --> G[Elimination]
+    G -->|2 or more players| A
+    G -->|1 player left| H[Champion]
 ```
 
-### Aksi Pemain
+### Player actions
 
-| Aksi | Ketentuan |
+| Action | Terms |
 |---|---|
-| **Fold** | Mundur dari ronde. Koin yang sudah dibayar hangus. |
-| **Call** | Menyamai taruhan tertinggi (minimal 5), atau all-in jika koin tidak cukup. |
-| **Raise** | Minimal 10 di atas taruhan tertinggi, maksimal sebesar pot. |
+| **Fold** | Withdraw from the round. Coins already paid are forfeited. |
+| **Call** | Match the highest bet (at least 5), or go all-in if short of coins. |
+| **Raise** | At least 10 above the highest bet, at most the size of the pot. |
 
-### Ketentuan Taruhan
+### Betting rules
 
-- **Giliran berputar:** pemain pertama berpindah ke kursi aktif berikutnya setiap ronde.
-- **Re-raise:** setelah raise pembuka, hanya diperbolehkan 2 re-raise. Selanjutnya pemain hanya dapat call atau fold.
-- **All-in:** boleh melebihi pot jika dipilih secara sengaja (aksi `all_in` milik AI).
-- **Side pot:** pemain hanya dapat memenangkan sebesar kontribusinya dari tiap lawan.
-- **Tinggal satu pemain:** ronde selesai dan ia memenangkan pot tanpa perlu beraksi.
-- **All-in di bawah kenaikan minimal:** pemain yang sudah beraksi hanya dapat call atau fold, dan jatah re-raise tidak berkurang.
-- **Semua pemain yang bertahan di suatu pot terkena Bom Joker:** tidak ada pemenang. Mereka menerima kembali bagiannya, tetapi koin pemain yang fold tidak dikembalikan.
+- **Rotating turns:** the first player moves to the next active seat each round.
+- **Re-raises:** after the opening raise, only 2 re-raises are allowed. After that, players may only call or fold.
+- **All-in:** may exceed the pot if chosen deliberately (the AI’s `all_in` action).
+- **Side pots:** a player can win from each opponent only as much as they have contributed.
+- **One player left:** the round ends and that player takes the pot without needing to act.
+- **All-in below the minimum raise:** players who have already acted may only call or fold, and the re-raise allowance is not reduced.
+- **Every player contesting a pot has a Joker Bomb:** there is no winner. They get their shares back, but coins from folded players are not returned.
 
-### Karakter Pemain
+## 2. Player characters
 
-Pada setiap turnamen, tiap kursi diundi satu karakter. Pemain berbasis aturan mengambil keputusan berdasarkan **kartu Biru** mereka.
+In each tournament, a character is drawn for every seat. Rule-based players decide according to their **Blue card**.
 
-| Karakter | Perilaku | Gaya Raise | Peluang Bluff |
-|---|---|:---:|:---:|
-| `Batu` | Sangat selektif, cenderung fold | Kecil | 4% |
-| `Calling_Station` | Hampir selalu ikut | Kecil | 5% |
-| `Maniak` | Agresif, sering raise | Besar | 30% |
-| `Penakut_Bom` | Menghindar saat melihat Joker atau 10 | Normal | 6% |
-| `Trapper` | Berpura-pura lemah pada 5 ronde awal | Besar | 20% |
-| `Pressure_Sensitive` | Mudah mundur saat ada raise | Normal | 10% |
-| `Copycat` | Meniru suasana ronde sebelumnya | Normal | 10% |
-| `Kelly_like` | Raise sebanding dengan kekuatan kartu | Proporsional | 7% |
-| `AI_Belajar` | Belajar dari pengalaman | Dipilih sendiri | 15% |
+| Character | Dashboard name | Behaviour | Raise style | Bluff chance |
+|---|---|---|:---:|:---:|
+| `Batu` | Rock | Very selective, tends to fold | Small | 4% |
+| `Calling_Station` | Calling Station | Almost always calls | Small | 5% |
+| `Maniak` | Maniac | Aggressive, raises often | Large | 30% |
+| `Penakut_Bom` | Bomb Fearer | Backs away on seeing a Joker or 10 | Normal | 6% |
+| `Trapper` | Trapper | Feigns weakness in the first 5 rounds | Large | 20% |
+| `Pressure_Sensitive` | Pressure Sensitive | Retreats readily when raised | Normal | 10% |
+| `Copycat` | Copycat | Imitates the mood of the previous round | Normal | 10% |
+| `Kelly_like` | Kelly-like | Raises in proportion to hand strength | Proportional | 7% |
+| `AI_Belajar` | Learning AI | Learns from experience | Chooses its own | 15% |
 
 > [!NOTE]
-> **Bluff** adalah niat fold yang secara acak diubah menjadi raise, hanya jika koin cukup untuk raise. Besar raise saat bluff ditentukan secara acak, termasuk untuk AI.
+> A **bluff** is an intention to fold that is randomly turned into a raise, only if there are enough coins to raise. The size of a bluff raise is random, including for the AI.
 
-## Penggunaan
-
-## Urutan kerja
-
-| Langkah | Perintah |
-|---|---|
-| Uji kode | `python -m unittest discover tests` |
-| Latih dari nol atau lanjutkan (dengan menu) | `python main.py latih` |
-| Lanjutkan training tanpa menu | `python main.py latih --turnamen 5000 --lanjut --no-show` |
-| Uji kekuatan AI pada enam skenario | `python main.py evaluasi` |
-| Analisis Q-table | `python main.py analisis` |
-| Tonton turnamen | `python main.py tonton` |
-| Gambar ulang grafik laporan dari CSV | `python -m merah_biru.grafik_laporan` |
-| Latih berulang dan bandingkan | `python ulang_latih.py --kali 3` |
-
-Tidak ada jendela grafik yang muncul. Semua grafik disimpan sebagai PNG.
-
-## Perintah lanjutan
-
-Perintah berikut memakan waktu lama.
+## 3. Set-up and workflow
 
 ```bash
-python main.py agen dqn             # atau: lawan, marl (--agen 2-8)
-python main.py agen banding         # latih semua agen dan bandingkan (--seed 3)
-python main.py eksperimen           # bom, duel, lawan, modal, laju (--cepat untuk uji coba)
-python main.py tala                 # penyetelan DQN (--cepat untuk uji coba)
+pip install -r requirements.txt
 ```
 
-`main.py tala` menyimpan hasil sementara di `hasil/tala_cache.csv`, sehingga bisa dilanjutkan jika terhenti. Hapus berkas itu jika kode diubah.
+| Step | Command |
+|---|---|
+| Test the code | `python -m unittest discover tests` |
+| Train from scratch or continue (with menu) | `python main.py latih` |
+| Continue training without the menu | `python main.py latih --turnamen 5000 --lanjut --no-show` |
+| Test AI strength in six scenarios | `python main.py evaluasi` |
+| Analyse the Q-table | `python main.py analisis` |
+| Watch a tournament | `python main.py tonton` |
+| Redraw report charts from CSV | `python -m merah_biru.grafik_laporan` |
+| Train repeatedly and compare | `python ulang_latih.py --kali 3` |
+
+No chart windows appear. All charts are saved as PNG files.
+
+## 4. Advanced commands
+
+The following commands take a long time.
+
+```bash
+python main.py agen dqn             # or: lawan, marl (--agen 2-8)
+python main.py agen banding         # train and compare all agents (--seed 3)
+python main.py eksperimen           # bom, duel, lawan, modal, laju (--cepat for a trial run)
+python main.py tala                 # DQN tuning (--cepat for a trial run)
+```
+
+`main.py tala` saves interim results in `hasil/tala_cache.csv`, so it can resume if interrupted. Delete that file if the code changes.
 
 | `tala` | Normal | `--cepat` |
 |---|---:|---:|
-| Turnamen per latihan | 20.000 | 500 |
-| Seed tahap uji | 5 | 2 |
-| Sesi uji | 1.000 | 50 |
+| Tournaments per training | 20,000 | 500 |
+| Seeds in the test stage | 5 | 2 |
+| Test sessions | 1,000 | 50 |
 
-Ukuran normal diperkirakan sekitar 2 jam pada satu core. `--cepat` hanya untuk memastikan program berjalan, dan **menimpa** `hasil/tuning_dqn.csv` serta `hasil/banding_seed.csv`. Salin dulu kedua berkas itu.
+A normal run is estimated at about 2 hours on one core. `--cepat` only checks that the program runs, and it **overwrites** `hasil/tuning_dqn.csv` and `hasil/banding_seed.csv`. Copy both files first.
 
-## Latih berulang
+### Repeated training
 
 ```bash
-python ulang_latih.py --kali 3                               # 3 x 80.000 turnamen
-python ulang_latih.py --kali 3 --turnamen 200 --ronde 300    # uji coba
+python ulang_latih.py --kali 3                               # 3 x 80,000 tournaments
+python ulang_latih.py --kali 3 --turnamen 200 --ronde 300    # trial run
 ```
 
-Tiap ulangan melatih dari nol, lalu dievaluasi. Hasilnya ada di `ulangan/<tanggal_jam>/`: `perbandingan.csv`, folder `run_N/` (model, `hasil/`, log), dan `_asli/` (cadangan). `hasil/` dan `model/ai_model.pkl` dikembalikan seperti semula setelah selesai atau saat dihentikan dengan Ctrl+C. Selama berjalan, jangan jalankan perintah lain di proyek ini.
+Each repetition trains from scratch and is then evaluated. Results are in `ulangan/<date_time>/`: `perbandingan.csv`, `run_N/` folders (model, `hasil/`, log) and `_asli/` (backup). `hasil/` and `model/ai_model.pkl` are restored when it finishes or is stopped with Ctrl+C. `hasil/laporan/` is not moved, so the images in `HASIL.md` still appear. While it is running, do not run other commands in this project, and do not delete the `ulangan/` folder.
 
-## Dashboard
+## 5. Dashboard
 
 ```bash
-python main.py dashboard                # membuat hasil/dashboard.html
+python main.py dashboard                # creates hasil/dashboard.html
 python main.py dashboard --serve        # http://127.0.0.1:8000
 
-pip install -r requirements.txt
-streamlit run streamlit_app.py          # versi Inggris
+streamlit run streamlit_app.py          # dark theme, British English
 ```
 
-## Folder model
-
-Semua model dan cadangan `.bak` berada di `model/` pada root proyek. Nama tanpa folder pada `--model` dicari di sana, misalnya `--model ai_model_dqn.pkl`.
-
-- `main.py latih` mencadangkan model lama sebelum menimpanya.
-- Hanya muat berkas `.pkl` yang Anda percaya, karena pickle dapat menjalankan kode.
-
-## Berkas hasil
-
-| Berkas | Isi |
+| Streamlit page | Contents |
 |---|---|
-| `model/ai_model*.pkl` | Model AI |
-| `hasil/*.png`, `hasil/*.csv` | Grafik dan laporan training |
-| `hasil/analisis/` | Hasil analisis Q-table |
-| `hasil/eksperimen/` | Hasil eksperimen |
-| `hasil/laporan/` | Grafik seragam untuk [HASIL.md](HASIL.md) |
-| `ulangan/` | Hasil latih berulang |
-| `simulasi/simulasi_*` | Log dan grafik koin God Mode |
+| Overview | Headline figures, win rate and action mix of each character |
+| Performance | Tabs: Training, Evaluation, Bluffing, Stability |
+| Agents and experiments | Tabs: Comparison, DQN tuning, Experiments |
+| Q-table | Best action by hand strength, with filters |
+| Games | God Mode coin chart and log |
 
-## God Mode
+The main charts and tables are accompanied by a short interpretation, calculated from the current data. The theme is set in `.streamlit/config.toml`. God Mode logs and chart images are shown as recorded, in Indonesian.
 
-God Mode menampilkan **seluruh kartu**, termasuk kartu rahasia, dan menyajikan jalannya permainan ronde demi ronde. Log disimpan otomatis, dan hasil antarturnamen dapat dibandingkan.
+## 6. God Mode
 
-| Pengaturan | Training | God Mode |
+God Mode shows **every card**, including secret ones, and presents the game round by round. Logs are saved automatically, and results can be compared across tournaments.
+
+| Setting | Training | God Mode |
 |---|:---:|:---:|
-| Jumlah pemain | 8 | 4–10 (default 8) |
-| Koin awal | 100 | Bebas (default 25) |
-| Batas ronde | Tanpa batas | Default 100 |
-| Eksplorasi AI | Aktif | Nonaktif |
+| Number of players | 8 | 4–10 (default 8) |
+| Starting coins | 100 | Any (default 25) |
+| Round limit | None | Default 100 |
+| AI exploration | On | Off |
 
+## 7. Models and result files
 
-## Masalah umum
+### Model folder
 
-| Gejala | Solusi |
+All models and `.bak` backups are in `model/` at the project root. A file name without a folder given to `--model` is looked for there, for example `--model ai_model_dqn.pkl`.
+
+- `main.py latih` backs up the old model before overwriting it.
+- Load only `.pkl` files you trust, because pickle can run code.
+
+### Result files
+
+| File | Contents |
 |---|---|
-| `File model tidak ditemukan` | Latih dulu, atau pindahkan model ke `model/` |
-| `Model dari versi lama` | Model sebelum v5 harus dilatih ulang |
-| `No module named merah_biru` | Jalankan skrip dari folder utama proyek |
-| Dashboard kosong | Jalankan training lebih dulu agar `hasil/` terisi |
-| Gambar di `HASIL.md` rusak | Jalankan `python -m merah_biru.grafik_laporan` dari root proyek |
-| Muncul `... dilewati, belum ada` | CSV sumber grafik itu belum dibuat. Jalankan perintah penghasilnya |
+| `model/ai_model*.pkl` | AI models |
+| `hasil/*.png`, `hasil/*.csv` | Training charts and reports |
+| `hasil/analisis/` | Q-table analysis results |
+| `hasil/eksperimen/` | Experiment results |
+| `hasil/laporan/` | Uniform charts for [HASIL.md](HASIL.md) |
+| `ulangan/` | Repeated training results |
+| `simulasi/simulasi_*` | God Mode logs and coin charts |
 
-## Istilah
+## 8. Common problems
 
-| Istilah | Arti |
+| Symptom | Solution |
 |---|---|
-| Ante | Taruhan wajib di awal ronde |
-| Side pot | Pot tambahan saat ada pemain all-in dengan koin lebih sedikit |
-| State | Ringkasan situasi yang dilihat AI |
-| Q-table | Tabel nilai tiap aksi pada tiap state |
-| Selang 95% | Rentang ketidakpastian suatu rata-rata |
+| `File model tidak ditemukan` (model file not found) | Train first, or move the model to `model/` |
+| `Model dari versi lama` (model from an old version) | Models older than v5 must be retrained |
+| `No module named merah_biru` | Run scripts from the project’s root folder |
+| Empty dashboard | Run training first so that `hasil/` is populated |
+| Broken images in `HASIL.md` | Run `python -m merah_biru.grafik_laporan` from the project root |
+| `... dilewati, belum ada` (skipped, not yet present) appears | The source CSV for that chart has not been created. Run the command that produces it |
+
+## 9. Glossary
+
+| Term | Meaning |
+|---|---|
+| Ante | Compulsory bet at the start of a round |
+| Side pot | Extra pot created when a player goes all-in with fewer coins |
+| State | The summary of the situation that the AI sees |
+| Q-table | Table of values for each action in each state |
+| 95% interval | Range of uncertainty around an average |

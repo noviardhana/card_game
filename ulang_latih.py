@@ -115,13 +115,16 @@ def main():
             folder.mkdir()
             mulai = time.time()
             print(f'[{i}/{a.kali}] training {a.turnamen:,} turnamen...', flush=True)
-            shutil.rmtree(HASIL, ignore_errors=True)   # agar tidak ada berkas lama ikut tersalin
-            HASIL.mkdir()
+            # kosongkan agar berkas lama tidak ikut tersalin; gambar HASIL.md tetap ada
+            HASIL.mkdir(exist_ok=True)
+            for isi in HASIL.iterdir():
+                if isi.name != 'laporan':
+                    shutil.rmtree(isi) if isi.is_dir() else isi.unlink()
             jalankan(folder / 'latih.log', 'latih', '--turnamen', str(a.turnamen), '--no-show')
             print(f'[{i}/{a.kali}] evaluasi...', flush=True)
             teks = jalankan(folder / 'evaluasi.log', 'evaluasi', '--ronde', str(a.ronde))
             shutil.copy2(MODEL, folder / 'ai_model.pkl')
-            shutil.copytree(HASIL, folder / 'hasil')
+            shutil.copytree(HASIL, folder / 'hasil', ignore=shutil.ignore_patterns('laporan'))
             semua.append(ukuran(folder, teks))
             print(f'[{i}/{a.kali}] selesai dalam {(time.time() - mulai) / 60:.1f} menit', flush=True)
     finally:

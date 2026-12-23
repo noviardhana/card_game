@@ -1,7 +1,32 @@
+# Python
 __pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Secrets and local settings
+.env
+.streamlit/secrets.toml
+
+# Trained models and backups
 *.pkl
 *.bak
+
+# Local runs and generated files
 ulangan/
 simulasi/
+hasil/tala_cache.csv
+hasil/dashboard.html
+*.log
 
-venv/
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

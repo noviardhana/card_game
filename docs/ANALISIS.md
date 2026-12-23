@@ -1,87 +1,140 @@
-[← Kembali ke README](../README.md) · [Angka dan grafik →](HASIL.md)
+[← Back to README](../README.md) · [Figures and charts →](HASIL.md)
 
-# Analisis, Temuan, dan Keterbatasan
+# Analysis, Findings and Limitations
 
-## 1. Temuan utama
+## Reading order
 
-**AI jelas lebih kuat daripada lawan berbasis aturan.** Win rate training sekitar 2,7 kali peluang acak, laba per ronde sekitar 3 kali peringkat kedua (+40,3 lawan +12,9), dan AI unggul di semua duel.
+| Stage | Question answered | Figures in HASIL.md |
+|:---:|---|:---:|
+| [1](#1-conclusions) | What is the conclusion? | 1 |
+| [2](#2-testing-sequence) | How was the AI tested? | all |
+| [3](#3-strength-of-the-ai) | How strong is the AI? | 2–4 |
+| [4](#4-stability-of-results) | Can the results be repeated? | 5 |
+| [5](#5-how-the-ai-makes-decisions) | How does the AI decide? | 6 |
+| [6](#6-effect-of-bluffing) | Does bluffing pay? | 7 |
+| [7](#7-effect-of-game-conditions) | How do game conditions matter? | 8 |
+| [8](#8-advanced-agents) | Are other agents better? | 9–10 |
+| [9](#9-limits-of-the-conclusions) | What cannot yet be concluded? | |
+| [10](#10-status-and-next-steps) | What comes next? | |
 
-**Win rate turnamen dan koin per ronde mengukur hal berbeda.** `Kelly_like` juara 14,27% tetapi rata-rata rugi 4,5 koin per ronde. `Batu` untung 7,7 koin per ronde tetapi hanya juara 1,83%. Keduanya berasal dari pengujian dengan kondisi berbeda, jadi ini indikasi, bukan bukti sebab-akibat.
+## 1. Conclusions
 
-**Bertahan lama bukan berarti menang.** AI rata-rata bertahan 16 ronde, sedangkan `Batu` 83 ronde.
+- **The AI is clearly stronger than the rule-based opponents**, and the result is consistent across 3 separate trainings.
+- **Its decisions follow hand strength:** the stronger the cards, the higher the value of calling and raising.
+- **Random bluffing is harmful** to every character.
+- **The advanced agents do not yet outperform Q-Learning** under the settings tested.
 
-**Keputusan AI mengikuti kekuatan kartu.** Nilai Q call dan raise naik terus dari SangatLemah ke SangatKuat.
+## 2. Testing sequence
 
-**Harga mahal melawan satu lawan cenderung dihindari.** Pada koin Banyak, AI fold di `Mahal_L1` untuk semua kekuatan kartu, termasuk SangatKuat. Dugaan: taruhan besar dari satu lawan menandakan kartu kuat. Dugaan ini belum diuji.
+| Order | Step | Command | Purpose |
+|:---:|---|---|---|
+| 1 | Training for 80,000 tournaments | `python main.py latih` | Build the model and statistics |
+| 2 | Evaluation in six scenarios | `python main.py evaluasi` | Measure the AI without exploration or bluffing |
+| 3 | Q-table analysis | `python main.py analisis` | See how the AI decides |
+| 4 | Experiments | `python main.py eksperimen` | Test the effect of game conditions |
+| 5 | DQN tuning | `python main.py tala` | Find a DQN configuration |
+| 6 | Agent comparison | `python main.py agen banding --seed 5` | Compare four types of agent |
+| 7 | Repeated training | `python ulang_latih.py --kali 3` | Measure variation between trainings |
 
-**Bluff acak merugikan semua karakter.** Persentase menang saat bluff bisa tinggi (Maniak 51,7%), tetapi nilainya tetap negatif. Kesimpulan ini hanya berlaku untuk bluff yang diundi tanpa melihat situasi.
+This order arranges the analysis as a narrative; it is not the order in which the work was done.
 
-- Semua raise `Batu` adalah bluff (137.444 raise, 137.444 bluff).
-- Sekitar 21% raise AI saat training adalah bluff acak.
-- Raise jujur AI jauh lebih besar daripada bluff-nya (267,3 lawan 45,3 koin). Lawan adaptif bisa membaca pola ini.
+## 3. Strength of the AI
 
-## 2. Hasil eksperimen
+**The AI is clearly stronger than the rule-based opponents.** Its training win rate is about 2.7 times chance level, its profit per round is about 3 times that of the runner-up (+40.3 against +12.9), and it comes out ahead in every duel.
 
-| Eksperimen | Bacaan |
+**Tournament win rate and coins per round measure different things.** `Kelly_like` won 14.27% of tournaments but lost 4.5 coins per round on average. `Batu` gained 7.7 coins per round but won only 1.83%. The two figures come from tests under different conditions, so this is an indication rather than proof of cause and effect.
+
+**Surviving longer is not the same as winning.** The AI survives 16 rounds on average, whereas `Batu` survives 83.
+
+## 4. Stability of results
+
+**The training results can be repeated.** Over 3 separate trainings, the win rate was 33.79–33.90% and the 100-coin evaluation 39.44–40.03 coins per round. The 50-coin scenario varied most (16.23–18.19). The conclusion about the AI’s strength does not depend on one lucky run.
+
+**Training begins to level off.** After about 50,000 tournaments, the win rate per batch no longer rises clearly.
+
+## 5. How the AI makes decisions
+
+**The AI’s decisions follow hand strength.** The Q-values of call and raise rise steadily from SangatLemah (very weak) to SangatKuat (very strong).
+
+**A high price against a single opponent tends to be avoided.** With plenty of coins (Banyak), the AI folds in `Mahal_L1` (expensive, one opponent) at every hand strength, including SangatKuat. The suspected reason is that a large bet from a lone opponent signals strong cards. This has not been tested.
+
+## 6. Effect of bluffing
+
+**Random bluffing is harmful to every character.** The percentage of bluffs won can be high (Maniak 51.7%), yet their value remains negative. This conclusion applies only to bluffs drawn at random, without regard to the situation.
+
+- Every raise by `Batu` is a bluff (137,444 raises, 137,444 bluffs).
+- About 21% of the AI’s raises during training are random bluffs.
+- The AI’s honest raises are far larger than its bluffs (267.3 against 45.3 coins). An adaptive opponent could read this pattern.
+
+## 7. Effect of game conditions
+
+| Experiment | Reading |
 |---|---|
-| Modal awal | Win rate naik dari 34,1% ke 59,4% antara 25 dan 100 koin, lalu hampir mendatar di 200 koin |
-| Learning rate | 0,001 dan 0,01 setara. Nilai 0,05 dan 0,2 jelas lebih buruk |
-| Lawan baru | Laba lebih dipengaruhi lawan saat uji (agresif lebih menguntungkan) daripada lawan saat latih |
-| Bom Joker | Laba hampir sama. Dengan Bom, AI lebih sering call dan, pada kartu rawan, lebih jarang raise |
-| Duel | Lawan tersulit bagi AI: `Pressure_Sensitive` (AI menang 71,6%), lalu `Batu` (77,9%) |
+| Starting stack | Win rate rises from 34.1% to 59.4% between 25 and 100 coins, then almost levels off at 200 coins |
+| Learning rate | 0.001 and 0.01 are equivalent. 0.05 and 0.2 are clearly worse |
+| New opponents | Profit depends more on the opponents at test time (aggressive ones are more lucrative) than on those in training |
+| Joker Bomb | Profit is almost the same. With the Bomb, the AI calls more often and, with risky cards, raises less often |
+| Duels | Hardest opponents for the AI: `Pressure_Sensitive` (AI wins 71.6%), then `Batu` (77.9%) |
 
-**DQN `lr_kecil` menjanjikan, tetapi selisihnya kecil.** Rata-ratanya tertinggi (+40,05), namun selangnya masih bersinggungan dengan DQN bawaan. Pada tahap validasi, `neuron_32` hampir sama baiknya (40,08 lawan 40,12).
+## 8. Advanced agents
 
-**Agen lanjutan belum mengungguli Q-Learning.** Pada 5 seed, DQN tidak bisa dibedakan dari Q-Learning. Opponent modeling lebih rendah di kelima seed (rata-rata −1,50). Multi-agent juga lebih rendah rata-ratanya (−2,19), tetapi buktinya lemah karena hasilnya bervariasi antar-seed. Penyebabnya belum diuji. Angka lengkap ada di [HASIL.md](HASIL.md).
+**The advanced agents do not yet outperform Q-Learning.** Over 5 seeds, DQN is indistinguishable from Q-Learning. Opponent modelling was lower on all five seeds (−1.50 on average). Multi-agent also has a lower average (−2.19), but the evidence is weak because results vary between seeds. The causes have not been tested. Full figures are in [HASIL.md](HASIL.md).
 
-**Training mulai mendatar.** Setelah sekitar 50.000 turnamen, win rate per batch tidak lagi naik jelas.
+**The `lr_kecil` (low learning rate) DQN is promising, but the margin is small.** It has the highest average (+40.05), although its interval still overlaps that of the default DQN. At the validation stage, `neuron_32` was almost as good (40.08 against 40.12).
 
-## 3. Peringatan saat membaca keluaran `analisis`
+## 9. Limits of the conclusions
 
-**Klaim "gambler's desperation" tidak didukung datanya.** Rata-rata delta +1,3 didapat dari angka yang saling berlawanan: +56,7 pada SangatLemah dan −95,9 pada SangatKuat. Selain itu, indeks agresi adalah nilai Q dalam koin, bukan frekuensi raise. Dengan koin sedikit, kerugian dan keuntungan maksimal otomatis mengecil, sehingga nilai mendekati nol belum berarti AI makin nekat.
+### Testing limitations
 
-**"State paling merugikan" tidak bermakna.** Nilai terbaiknya 0, yaitu fold, dan banyak state lain juga bernilai 0.
+- The rule-based opponents do not learn. These results do not yet show strength against people or adaptive opponents.
+- Variation between trainings has been measured with only 3 runs, and only for the summary and evaluation. The Q-table, duels and experiments still come from a single training.
+- The win rate of the first run (33.26%) lies outside the range of the 3 repeat runs. Possible differences in code or settings between runs have not been examined.
+- The experiment log records neither the number of training tournaments nor the seed.
+- The DQN tuning file was created before the 80,000-tournament training (06:02 against 08:35) and does not record the training size.
+- There is only one table per tournament.
+- The redesigned Streamlit dashboard has not yet been checked visually. Its narrative logic was tested only with stand-in libraries and sample data.
 
-**"ALL_IN paling profitable" bukan berarti all-in selalu terbaik.** AI memilih all-in terutama saat situasinya sudah menguntungkan.
+### Cautions when reading the `analisis` output
 
-**Jumlah state 115, bukan 120.** Lima state tidak punya data raise, sehingga tampaknya tidak ikut dihitung di ringkasan.
+**The “gambler’s desperation” claim is not supported by the data.** The average delta of +1.3 comes from opposing figures: +56.7 for SangatLemah and −95.9 for SangatKuat. In addition, the aggression index is a Q-value in coins, not a raise frequency. With few coins, maximum gains and losses shrink automatically, so a value near zero does not mean the AI is becoming more reckless.
 
-**Sebagian state bersampel sedikit.** Ada 12 state di bawah 30 kunjungan, semuanya `Cukup_Mahal`. Totalnya 130 kunjungan atau sekitar 0,013% keputusan training. Contoh: `Sedang_Cukup_Mahal_L4` hanya pernah mencoba call (−75, 1 sampel).
+**The “most damaging state” is meaningless.** Its best value is 0, namely fold, and many other states are also 0.
 
-## 4. Keterbatasan
+**“ALL_IN is most profitable” does not mean that going all-in is always best.** The AI chooses all-in mainly when the situation is already favourable.
 
-- Lawan berbasis aturan tidak belajar. Hasil ini belum menunjukkan kekuatan melawan manusia atau lawan adaptif.
-- Log hanya memuat satu kali training, tanpa variasi seed. Selang ± tidak mencakup perbedaan antar-training. `ulang_latih.py` sudah tersedia untuk mengukurnya, tetapi hasil run penuhnya belum ada.
-- Log eksperimen tidak mencetak jumlah turnamen training maupun seed.
-- Berkas penyetelan DQN dibuat sebelum training 80.000 (pukul 06.02 lawan 08.35) dan tidak mencatat ukuran training.
-- Hanya satu meja per turnamen.
-- Dashboard Streamlit belum diperiksa visual (menurut dokumen sebelumnya).
+**There are 115 states, not 120.** Five states have no raise data and so appear to be left out of the summary.
 
-## 5. Status perbaikan
+**Some states have small samples.** There are 12 states with fewer than 30 visits, all `Cukup_Mahal` (medium coins, expensive). They total 130 visits, about 0.013% of training decisions. For example, `Sedang_Cukup_Mahal_L4` has only ever tried call (−75, 1 sample).
 
-Bagian ini dirangkum dari dokumen sebelumnya, bukan dari log.
+## 10. Status and next steps
 
-| Status | Isi |
+### Status of fixes
+
+This section summarises earlier documents, not logs.
+
+| Status | Contents |
 |---|---|
-| Selesai | Aturan pemain terakhir dan all-in kecil, perhitungan reward, peluang menang dihitung tepat, model dibekukan di God Mode, evaluasi enam skenario, mesin ronde disatukan, perbaikan grafik dan analisis, ukuran berkas DQN, 14 uji otomatis |
-| Ditinjau | State bersampel sedikit. Penggabungan state serumpun pernah dicoba, tidak memberi perbaikan, lalu dibatalkan |
-| Sebagian | Pemeriksaan visual dashboard |
+| Done | Last-player and small all-in rules, reward calculation, exact win probability, frozen model in God Mode, six-scenario evaluation, unified round engine, chart and analysis fixes, DQN file size, 14 automated tests |
+| Reviewed | States with small samples. Merging related states was tried, brought no improvement and was reverted |
+| Done (final stage) | Measurement of variation between trainings (3 runs) and the redesigned Streamlit dashboard |
 
-Sesudah itu ditambahkan grafik laporan seragam (termasuk perbaikan label grafik bluff), mode tanpa jendela grafik, dan `ulang_latih.py`.
+Uniform report charts (including a fix to the bluff chart labels), a mode without chart windows and `ulang_latih.py` were added afterwards.
 
-Uji A/B bluff, yang sebelumnya belum diulang untuk v5.0, sekarang sudah ada di log training.
+The bluff A/B test, previously not repeated for v5.0, is now in the training log.
 
-## 6. Data tambahan untuk dijalankan berikutnya
+### Remaining work
 
-Perbandingan agen (`agen banding --seed 5`) sudah dijalankan. Sisanya, urut dari yang paling penting:
+The change history is in [TEKNIS.md](TEKNIS.md#3-changelog). In order of importance:
 
-| Perintah | Kegunaan |
-|---|---|
-| `python ulang_latih.py --kali 3` | Mengukur variasi antar-training AI utama. Hasilnya di `ulangan/<tanggal_jam>/perbandingan.csv` |
-| `python main.py tala` | Menguji learning rate 0,0003 pada training 20.000 turnamen (penyetelan sebelumnya 6.000). Perkiraan sekitar 2 jam pada satu core |
-| `python -m unittest discover tests` | Memastikan jumlah dan status uji |
+| No. | Task | How |
+|:---:|---|---|
+| 1 | Explain the gap between the 33.26% and 33.85% win rates | Compare the old run’s code and settings with the current ones, then regenerate the charts and tables of sections 2–4 and 6–8 from a single run |
+| 2 | Test a DQN learning rate of 0.0003 with 20,000 training tournaments | `python main.py tala` (about 2 hours on one core; the earlier tuning used 6,000 tournaments) |
+| 3 | Confirm that the automated tests still pass on your computer | `python -m unittest discover tests` |
+| 4 | Repeat the experiments with several seeds | Requires a seed option for `eksperimen` |
+| 5 | Test the AI against adaptive opponents or people | No tool exists yet |
 
-- [x] Bandingkan Q-Learning, opponent modeling, DQN, dan multi-agent.
-- [ ] Pertimbangkan learning rate DQN 0,0003 sebagai bawaan, setelah diuji ulang.
-- [ ] Periksa dashboard Streamlit secara visual.
-- [ ] Ulangi eksperimen dengan beberapa seed (perintah `eksperimen` di versi yang saya pegang belum punya opsi seed).
+- [x] Compare Q-Learning, opponent modelling, DQN and multi-agent.
+- [x] Measure variation between trainings of the main AI.
+- [ ] Check the appearance of the redesigned Streamlit dashboard.
+- [ ] Complete tasks 1–5 above.

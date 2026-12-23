@@ -1,106 +1,113 @@
-[← Kembali ke README](../README.md)
+[← Back to README](../README.md)
 
-# Dokumen Teknis
+# Technical Document
 
-## Model AI
+## Reading order
 
-AI menggunakan *tabular Q-Learning* dan hanya mengakses informasi yang sah, yaitu kartunya sendiri dan kartu Merah lawan.
+| No. | Section | Contents |
+|:---:|---|---|
+| [1](#1-ai-model) | AI model | State, actions, learning, advanced agents |
+| [2](#2-architecture) | Architecture | Code structure and flow |
+| [3](#3-changelog) | Changelog | Version history |
+| [4](#4-references) | References | Reading |
 
-### Representasi State (135 State)
+## 1. AI model
 
-Contoh state: `Kuat_Cukup_Murah_L23`
+The AI uses *tabular Q-Learning* and accesses only legitimate information, namely its own cards and opponents’ Red cards.
 
-| Fitur | Kategori |
+### State representation (135 states)
+
+Example state: `Kuat_Cukup_Murah_L23`
+
+| Feature | Categories |
 |---|---|
-| Peluang menang | `SangatLemah` (<10%), `Lemah` (<25%), `Sedang` (<45%), `Kuat` (<70%), `SangatKuat` (sisanya) |
-| Sisa koin | `Sedikit` (≤30), `Cukup` (≤80), `Banyak` (>80) |
-| Pot odds: call / (pot + call) | `Murah` (≤0,2), `Wajar` (≤0,4), `Mahal` (sisanya) |
-| Lawan bertahan | `L1`, `L23`, `L4` (4 atau lebih) |
+| Win probability | `SangatLemah`, very weak (<10%); `Lemah`, weak (<25%); `Sedang`, medium (<45%); `Kuat`, strong (<70%); `SangatKuat`, very strong (the rest) |
+| Remaining coins | `Sedikit`, low (≤30); `Cukup`, medium (≤80); `Banyak`, high (>80) |
+| Pot odds: call / (pot + call) | `Murah`, cheap (≤0.2); `Wajar`, fair (≤0.4); `Mahal`, expensive (the rest) |
+| Opponents remaining | `L1`, `L23`, `L4` (4 or more) |
 
-### Ruang Aksi
+### Action space
 
-| Aksi | Keterangan |
+| Action | Description |
 |---|---|
-| `fold` | Mundur dari ronde |
-| `call` | Menyamai taruhan |
-| `raise_kecil` | Raise +10 |
-| `raise_pot` | Raise sebesar pot |
-| `all_in` | Mempertaruhkan seluruh koin, boleh melebihi pot |
+| `fold` | Withdraw from the round |
+| `call` | Match the bet |
+| `raise_kecil` | Small raise of +10 |
+| `raise_pot` | Raise by the size of the pot |
+| `all_in` | Wager all coins; may exceed the pot |
 
-Jika batas re-raise tercapai atau koin tidak cukup, hanya `fold` dan `call` yang tersedia.
+If the re-raise limit is reached or coins are insufficient, only `fold` and `call` are available.
 
-### Proses Pembelajaran
+### Learning process
 
-- **Reward:** perubahan koin sejak titik keputusan, sehingga fold selalu bernilai 0.
-- **Eksplorasi:** peluangnya dimulai dari 0,3 dan meluruh dengan faktor `0.999995` hingga minimal 0,05. Saat bereksplorasi, AI memilih aksi yang sampelnya paling sedikit.
-- **Bluff acak:** tidak dipelajari karena bukan keputusan AI.
+- **Reward:** the change in coins since the decision point, so fold is always 0.
+- **Exploration:** its probability starts at 0.3 and decays by a factor of `0.999995` to a minimum of 0.05. When exploring, the AI picks the action with the fewest samples.
+- **Random bluffs:** not learnt from, because they are not the AI’s decisions.
 
-### Alur training
+### Training flow
 
 ```mermaid
 flowchart TD
-    A[Siapkan agen] --> B[Turnamen baru: undi karakter 8 kursi]
-    B --> C[Mainkan satu ronde]
-    C --> D[AI memperbarui nilai aksinya]
-    D -->|masih 2+ pemain| C
-    D -->|tinggal juara| E[Catat statistik]
-    E -->|belum selesai| B
-    E --> F[Simpan model, laporan, grafik, CSV]
+    A[Prepare agent] --> B[New tournament: draw characters for 8 seats]
+    B --> C[Play one round]
+    C --> D[AI updates its action values]
+    D -->|2+ players remain| C
+    D -->|only the champion left| E[Record statistics]
+    E -->|not finished| B
+    E --> F[Save model, reports, charts, CSV]
 ```
 
-Beberapa kursi AI di satu meja memakai dan memperbarui Q-table yang sama.
+Several AI seats at one table use and update the same Q-table.
 
-### Agen lanjutan
+### Advanced agents
 
-| Agen | Cara kerja |
+| Agent | How it works |
 |---|---|
-| DQN | Jaringan saraf NumPy (9-64-64-5) dengan replay buffer dan target network |
-| Opponent modeling | Q-Learning dengan state tambahan berupa frekuensi raise lawan |
-| Multi-agent RL | Beberapa agen Q independen belajar serentak di satu meja |
+| DQN | NumPy neural network (9-64-64-5) with a replay buffer and target network |
+| Opponent modelling | Q-Learning with an extra state feature for opponents’ raise frequency |
+| Multi-agent RL | Several independent Q agents learning simultaneously at one table |
 
+## 2. Architecture
 
-
-## Arsitektur
-
-Dokumen ini menjelaskan susunan kode.
-
-### Struktur folder
+### Folder structure
 
 ```
 simulasi_turnamen_kartu/
-├── main.py                  Semua perintah
-├── streamlit_app.py         Dashboard Streamlit (Inggris)
-├── ulang_latih.py           Latih berulang dan bandingkan
-├── requirements.txt         Dependensi
+├── main.py                  All commands
+├── streamlit_app.py         Streamlit dashboard (British English)
+├── ulang_latih.py           Repeated training and comparison
+├── requirements.txt         Dependencies
+├── .streamlit/config.toml   Dashboard theme (dark)
 ├── merah_biru/
-│   ├── konfigurasi.py       Konstanta, path, fungsi bantu
-│   ├── kartu.py             Skor dan peluang menang
-│   ├── profil.py            Raise, bluff, pemain berbasis aturan
-│   ├── ronde.py             Satu ronde, side pot, putaran turnamen
+│   ├── konfigurasi.py       Constants, paths, helper functions
+│   ├── kartu.py             Scoring and win probability
+│   ├── profil.py            Raising, bluffing, rule-based players
+│   ├── ronde.py             One round, side pots, tournament loop
 │   ├── turnamen.py          latih
-│   ├── latihan.py           Fungsi latih dan uji
+│   ├── latihan.py           Training and testing functions
 │   ├── evaluasi.py          evaluasi
 │   ├── lanjutan.py          agen, tala
 │   ├── eksperimen.py        eksperimen
 │   ├── analisis.py          analisis
 │   ├── god_mode.py          tonton
 │   ├── dashboard.py         dashboard
-│   ├── laporan.py           Metrik, teks, grafik, CSV
-│   ├── grafik_laporan.py    Grafik seragam dari CSV
-│   ├── penyimpanan.py       Muat dan cadangkan model
+│   ├── laporan.py           Metrics, text, charts, CSV
+│   ├── grafik_laporan.py    Uniform charts from CSV
+│   ├── penyimpanan.py       Load and back up models
 │   └── agen/                q_learning, dqn, model_lawan
-├── model/                   Model AI (.pkl)
-├── docs/                    Dokumentasi
-├── hasil/laporan/           Gambar untuk HASIL.md
-└── tests/                   Uji otomatis
+├── model/                   AI models (.pkl)
+├── docs/                    Documentation
+├── hasil/laporan/           Images for HASIL.md
+├── ulangan/                 Repeated training results
+└── tests/                   Automated tests
 ```
 
-### Lapisan
+### Layers
 
 ```mermaid
 flowchart TD
-    M[main.py] --> A[Perintah: turnamen, evaluasi, lanjutan, eksperimen, god_mode]
-    M --> O[Keluaran: analisis, dashboard]
+    M[main.py] --> A[Commands: turnamen, evaluasi, lanjutan, eksperimen, god_mode]
+    M --> O[Output: analisis, dashboard]
     A --> R[ronde]
     R --> K[kartu, profil]
     R --> G[agen]
@@ -108,118 +115,125 @@ flowchart TD
     K --> C[konfigurasi]
 ```
 
-### Satu ronde
+### One round
 
 ```mermaid
 sequenceDiagram
-    participant T as Alur
+    participant T as Flow
     participant R as ronde
     participant P as profil
     participant G as agen
     T->>R: mainkan_ronde(profil, koin, kartu, agen)
-    loop tiap giliran
-        alt kursi AI
+    loop each turn
+        alt AI seat
             R->>G: dapatkan_state, pilih_aksi
-        else pemain aturan
+        else rule-based player
             R->>P: tentukan_aksi_non_ai
         end
         R->>G: amati(kursi, aksi)
     end
     R->>R: bagi_pot
     R->>G: akhiri_ronde(keputusan, reward)
-    R-->>T: pot, pemenang, laba, tren
+    R-->>T: pot, winner, profit, trend
 ```
 
-### Grafik laporan
+### Agent contract
 
-`grafik_laporan.buat()` hanya membaca CSV di `hasil/`, sehingga bisa dijalankan tanpa model atau training ulang. Menu laporan penuh pada `analisis` memanggilnya secara otomatis. `merah_biru/__init__.py` memakai backend `Agg`, sehingga tidak ada jendela grafik.
+A new agent need only inherit from `AgenML` and override the methods required.
 
-`ulang_latih.py` berada di luar paket. Ia memanggil `main.py latih` dan `main.py evaluasi` sebagai proses terpisah.
-
-### Kontrak agen
-
-Agen baru cukup mewarisi `AgenML` dan mengganti metode yang perlu.
-
-| Metode | Dipanggil saat |
+| Method | Called when |
 |---|---|
-| `mulai_meja()` | Duduk di meja baru |
-| `dapatkan_state(...)` | Giliran AI, sebelum memilih |
-| `pilih_aksi(state, legal)` | Memilih di antara aksi legal |
-| `amati(kursi, aksi)` | Ada aksi publik di meja |
-| `akhiri_ronde(keputusan)` | Ronde selesai |
+| `mulai_meja()` | Sitting down at a new table |
+| `dapatkan_state(...)` | On the AI’s turn, before choosing |
+| `pilih_aksi(state, legal)` | Choosing among legal actions |
+| `amati(kursi, aksi)` | A public action occurs at the table |
+| `akhiri_ronde(keputusan)` | The round ends |
 
-Atribut `beku = True` mematikan pembelajaran saat pengujian. Parameter `agen` pada `mainkan_ronde` boleh satu agen atau `{kursi: agen}`.
+The attribute `beku = True` switches off learning during testing. The `agen` parameter of `mainkan_ronde` may be a single agent or `{seat: agent}`.
 
-### Keputusan rancangan
+### Report charts
 
-- **Satu mesin ronde** dipakai training, evaluasi, dan God Mode, sehingga aturannya sama.
-- **Hanya informasi sah** yang masuk ke state: kartu sendiri, kartu Merah lawan, dan aksi publik.
-- **Model lama tetap terbaca:** `penyimpanan` mengarahkan kelas `AgenML` dari struktur lama ke lokasi baru.
+`grafik_laporan.buat()` only reads CSV files in `hasil/`, so it can run without a model or retraining. The full report menu in `analisis` calls it automatically. `merah_biru/__init__.py` uses the `Agg` backend, so no chart windows appear.
 
-### Hal yang perlu diperhatikan saat mengubah kode
+`ulang_latih.py` sits outside the package. It calls `main.py latih` and `main.py evaluasi` as separate processes.
 
-- Eliminasi dan putaran turnamen hanya ada di `ronde.putar_meja`, dipakai training, latihan, dan God Mode.
-- Eksperimen `bom` dan mode uji mengubah nilai global sementara, sehingga jangan dijalankan paralel dalam satu proses.
-- Jika arti state atau reward berubah, naikkan `VERSI_MODEL`.
-- Setelah mengubah kode, jalankan `python -m unittest discover tests`.
+### Streamlit dashboard
 
-## Changelog
+`streamlit_app.py` only reads `hasil/`, `model/`, `simulasi/` and `ulangan/`. It no longer displays the files in `docs/`. Charts are drawn with Altair on a dark theme defined in `.streamlit/config.toml`. Indonesian column names and values are translated at load time, and interpretations are generated from the loaded data.
 
-#### v5.0 (Desember 2026)
+### Design decisions
 
-> `ai_model*.pkl` versi sebelumnya **tidak kompatibel**. Latih ulang dari nol.
+- **A single round engine** serves training, evaluation and God Mode, so the rules are identical.
+- **Only legitimate information** enters the state: own cards, opponents’ Red cards and public actions.
+- **Old models remain readable:** `penyimpanan` redirects `AgenML` classes from the old structure to their new location.
 
-- Aturan: pemain terakhir langsung menang, dan all-in kecil tidak membuka taruhan lagi.
-- AI: reward dihitung sejak titik keputusan, dan peluang menang dihitung tepat.
-- Fitur: DQN, opponent modeling, multi-agent, eksperimen, penyetelan DQN, dan dashboard.
-- Struktur: paket `merah_biru/`, folder `model/`, dan uji otomatis.
-- Laporan: grafik seragam di `hasil/laporan/`, tanpa jendela grafik.
-- Alat: `ulang_latih.py` untuk mengukur variasi antar-training.
+### Points to watch when changing the code
 
-#### v4.0 (Desember 2026): Aturan taruhan baru
+- Elimination and the tournament loop exist only in `ronde.putar_meja`, used by training, practice runs and God Mode.
+- The `bom` experiment and test modes change global values temporarily, so do not run them in parallel within one process.
+- If the meaning of the state or reward changes, increase `VERSI_MODEL`.
+- After changing the code, run `python -m unittest discover tests`.
 
-- Giliran pertama berputar setiap ronde.
-- Raise dibatasi sebesar pot, kecuali all-in yang dipilih secara sengaja.
-- Maksimal 2 re-raise per ronde.
+## 3. Changelog
 
-#### v3.0 (Desember 2026): Peningkatan AI
+### v5.0 (December 2026)
 
-- State baru berdasarkan peluang menang, pot odds, jumlah lawan, dan koin (135 state).
-- AI memilih sendiri ukuran raise (5 aksi).
-- Bluff diukur dengan uji A/B dan selang kepercayaan 95%. Baseline peluang acak dihapus.
-- Penambahan skrip `evaluasi_ai.py`.
+> `ai_model*.pkl` files from earlier versions are **incompatible**. Retrain from scratch.
 
-#### v2.0 (Desember 2026): Perbaikan bug
+- Rules: the last remaining player wins immediately, and a small all-in no longer reopens betting.
+- AI: reward is calculated from the decision point, and win probability is calculated exactly.
+- Features: DQN, opponent modelling, multi-agent, experiments, DQN tuning and a dashboard.
+- Structure: `merah_biru/` package, `model/` folder and automated tests.
+- Reports: uniform charts in `hasil/laporan/`, with no chart windows.
+- Tools: `ulang_latih.py` to measure variation between trainings.
+- Streamlit dashboard: dark theme, British English, five pages, tidier charts and data-based interpretations. The documentation pages have been removed.
+- `ulang_latih.py` no longer moves `hasil/laporan/` during training.
+- Results: the four-agent comparison (5 seeds) and variation between trainings (3 runs) added to `HASIL.md`.
+
+### v4.0 (December 2026): New betting rules
+
+- The first turn rotates each round.
+- Raises are limited to the size of the pot, except for a deliberately chosen all-in.
+- At most 2 re-raises per round.
+
+### v3.0 (December 2026): AI improvements
+
+- New state based on win probability, pot odds, number of opponents and coins (135 states).
+- The AI chooses its own raise size (5 actions).
+- Bluffing measured with an A/B test and 95% confidence intervals. The chance-level baseline was removed.
+- Added the `evaluasi_ai.py` script.
+
+### v2.0 (December 2026): Bug fixes
 
 <details>
-<summary>Lihat detail</summary>
+<summary>Show details</summary>
 
-**Perbaikan**
+**Fixes**
 
-- Tanda reward AI pada ante yang terbalik.
-- Pot hangus di God Mode saat semua pemain fold.
-- Pemain tereliminasi ikut dihitung fold pada tren `Copycat`.
-- `--lanjut` dan `--no-show` diabaikan jika tanpa `--turnamen`.
-- Salah ketik di menu dianggap sebagai training baru.
-- `--turnamen 0` atau input bukan angka menimbulkan traceback.
-- Juara tidak terbaca jika turnamen berhenti di batas ronde.
-- Jumlah ronde bertahan kelebihan 1.
-- Versi minimal `matplotlib` menjadi 3.6.
+- Inverted sign of the AI’s reward for the ante.
+- Pot lost in God Mode when every player folded.
+- Eliminated players counted as folds in the `Copycat` trend.
+- `--lanjut` and `--no-show` ignored without `--turnamen`.
+- A typing error in the menu treated as a request for new training.
+- `--turnamen 0` or non-numeric input caused a traceback.
+- Champion not detected if a tournament stopped at the round limit.
+- Rounds survived overstated by 1.
+- Minimum `matplotlib` version raised to 3.6.
 
-**Perubahan**
+**Changes**
 
-- Call menyamai taruhan tertinggi, disertai fase respons dan side pot.
-- State AI menggunakan kedua kartu.
-- Training dan God Mode menggunakan satu fungsi ronde.
-- Model lama dicadangkan (`.bak`).
+- Call matches the highest bet, with a response phase and side pots.
+- The AI state uses both cards.
+- Training and God Mode use one round function.
+- Old models are backed up (`.bak`).
 
 </details>
 
-#### v1.0 (Mei 2026)
+### v1.0 (May 2026)
 
-- Versi awal dengan 8 pemain.
+- Initial version with 8 players.
 
-## Referensi
+## 4. References
 
 - Sutton & Barto, *Reinforcement Learning: An Introduction*
 - David Silver, *RL Course* (UCL)

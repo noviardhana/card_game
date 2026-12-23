@@ -1,5 +1,8 @@
+# Core: training, evaluation and charts
 numpy
 matplotlib>=3.6
-# untuk dashboard Streamlit
-streamlit>=1.39
+
+# Streamlit dashboard (needs Python 3.10 or later)
+streamlit>=1.51
+altair>=5
 pandas
