@@ -16,7 +16,7 @@ A simulation of a card tournament built on bluffing and probability, with an AI 
 
 ## The game in brief
 
-Each player starts with 100 coins and receives one face-up Red card and one secret Blue card from a deck of `1`–`10` plus a Joker. Players fold, call or raise, and the last player with coins wins. See the [full rules](docs/PANDUAN.md#1-rules-of-the-game).
+Each player starts with 100 coins and receives one face-up Red card and one secret Blue card from a deck of `1`–`10` plus a Joker. Players fold, call or raise, and the last player with coins wins. See the [full rules](docs/GUIDE.md#1-rules-of-the-game).
 
 ## Requirements
 
@@ -62,7 +62,7 @@ Command names are in Indonesian.
 | Coins per round, 100-coin evaluation | +39.67 ± 2.05 |
 | One-to-one duels won | 71.6–90.1% |
 
-These results are against rule-based opponents only; see the [limitations](docs/ANALISIS.md#9-limits-of-the-conclusions).
+These results are against rule-based opponents only; see the [limitations](docs/ANALYSIS.md#9-limits-of-the-conclusions).
 
 ## Project layout
 
@@ -80,10 +80,10 @@ tests/             Automated tests
 
 | Document | Contents |
 |---|---|
-| [User guide](docs/PANDUAN.md) | Rules, characters, commands, dashboard, common problems |
-| [Technical](docs/TEKNIS.md) | AI model, architecture, version history, references |
-| [Results](docs/HASIL.md) | Test figures and charts |
-| [Analysis](docs/ANALISIS.md) | Findings, cautions, limitations, plans |
+| [User guide](docs/GUIDE.md) | Rules, characters, commands, dashboard, common problems |
+| [Technical](docs/TECHNICAL.md) | AI model, architecture, version history, references |
+| [Results](docs/RESULTS.md) | Test figures and charts |
+| [Analysis](docs/ANALYSIS.md) | Findings, cautions, limitations, plans |
 
 ## Licence
 

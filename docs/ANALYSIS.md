@@ -1,10 +1,10 @@
-[← Back to README](../README.md) · [Figures and charts →](HASIL.md)
+[← Back to README](../README.md) · [Figures and charts →](RESULTS.md)
 
 # Analysis, Findings and Limitations
 
 ## Reading order
 
-| Stage | Question answered | Figures in HASIL.md |
+| Stage | Question answered | Figures in RESULTS.md |
 |:---:|---|:---:|
 | [1](#1-conclusions) | What is the conclusion? | 1 |
 | [2](#2-testing-sequence) | How was the AI tested? | all |
@@ -78,7 +78,7 @@ This order arranges the analysis as a narrative; it is not the order in which th
 
 ## 8. Advanced agents
 
-**The advanced agents do not yet outperform Q-Learning.** Over 5 seeds, DQN is indistinguishable from Q-Learning. Opponent modelling was lower on all five seeds (−1.50 on average). Multi-agent also has a lower average (−2.19), but the evidence is weak because results vary between seeds. The causes have not been tested. Full figures are in [HASIL.md](HASIL.md).
+**The advanced agents do not yet outperform Q-Learning.** Over 5 seeds, DQN is indistinguishable from Q-Learning. Opponent modelling was lower on all five seeds (−1.50 on average). Multi-agent also has a lower average (−2.19), but the evidence is weak because results vary between seeds. The causes have not been tested. Full figures are in [RESULTS.md](RESULTS.md).
 
 **The `lr_kecil` (low learning rate) DQN is promising, but the margin is small.** It has the highest average (+40.05), although its interval still overlaps that of the default DQN. At the validation stage, `neuron_32` was almost as good (40.08 against 40.12).
 
@@ -124,7 +124,7 @@ The bluff A/B test, previously not repeated for v5.0, is now in the training log
 
 ### Remaining work
 
-The change history is in [TEKNIS.md](TEKNIS.md#3-changelog). In order of importance:
+The change history is in [TECHNICAL.md](TECHNICAL.md#3-changelog). In order of importance:
 
 | No. | Task | How |
 |:---:|---|---|

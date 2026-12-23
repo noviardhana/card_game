@@ -134,7 +134,7 @@ python ulang_latih.py --kali 3                               # 3 x 80,000 tourna
 python ulang_latih.py --kali 3 --turnamen 200 --ronde 300    # trial run
 ```
 
-Each repetition trains from scratch and is then evaluated. Results are in `ulangan/<date_time>/`: `perbandingan.csv`, `run_N/` folders (model, `hasil/`, log) and `_asli/` (backup). `hasil/` and `model/ai_model.pkl` are restored when it finishes or is stopped with Ctrl+C. `hasil/laporan/` is not moved, so the images in `HASIL.md` still appear. While it is running, do not run other commands in this project, and do not delete the `ulangan/` folder.
+Each repetition trains from scratch and is then evaluated. Results are in `ulangan/<date_time>/`: `perbandingan.csv`, `run_N/` folders (model, `hasil/`, log) and `_asli/` (backup). `hasil/` and `model/ai_model.pkl` are restored when it finishes or is stopped with Ctrl+C. `hasil/laporan/` is not moved, so the images in `RESULTS.md` still appear. While it is running, do not run other commands in this project, and do not delete the `ulangan/` folder.
 
 ## 5. Dashboard
 
@@ -183,7 +183,7 @@ All models and `.bak` backups are in `model/` at the project root. A file name w
 | `hasil/*.png`, `hasil/*.csv` | Training charts and reports |
 | `hasil/analisis/` | Q-table analysis results |
 | `hasil/eksperimen/` | Experiment results |
-| `hasil/laporan/` | Uniform charts for [HASIL.md](HASIL.md) |
+| `hasil/laporan/` | Uniform charts for [RESULTS.md](RESULTS.md) |
 | `ulangan/` | Repeated training results |
 | `simulasi/simulasi_*` | God Mode logs and coin charts |
 
@@ -195,7 +195,7 @@ All models and `.bak` backups are in `model/` at the project root. A file name w
 | `Model dari versi lama` (model from an old version) | Models older than v5 must be retrained |
 | `No module named merah_biru` | Run scripts from the project’s root folder |
 | Empty dashboard | Run training first so that `hasil/` is populated |
-| Broken images in `HASIL.md` | Run `python -m merah_biru.grafik_laporan` from the project root |
+| Broken images in `RESULTS.md` | Run `python -m merah_biru.grafik_laporan` from the project root |
 | `... dilewati, belum ada` (skipped, not yet present) appears | The source CSV for that chart has not been created. Run the command that produces it |
 
 ## 9. Glossary

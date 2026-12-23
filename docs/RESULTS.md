@@ -1,8 +1,8 @@
-[← Back to README](../README.md) · [Analysis, findings and limitations →](ANALISIS.md)
+[← Back to README](../README.md) · [Analysis, findings and limitations →](ANALYSIS.md)
 
 # v5.0 Test Results
 
-The figures on this page come from the log `result_v5.txt` (`latih` with 80,000 tournaments, `evaluasi`, `analisis`, `eksperimen`), the `agen banding --seed 5` run, the `ulang_latih.py --kali 3` run and the files in `hasil/`. All images are in `hasil/laporan/` and are produced with `python -m merah_biru.grafik_laporan`. Their interpretation is in [ANALISIS.md](ANALISIS.md).
+The figures on this page come from the log `result_v5.txt` (`latih` with 80,000 tournaments, `evaluasi`, `analisis`, `eksperimen`), the `agen banding --seed 5` run, the `ulang_latih.py --kali 3` run and the files in `hasil/`. All images are in `hasil/laporan/` and are produced with `python -m merah_biru.grafik_laporan`. Their interpretation is in [ANALYSIS.md](ANALYSIS.md).
 
 ## Reading order
 
@@ -139,7 +139,7 @@ The Q-table stores the estimated coins from each action in each situation (state
 | Kuat (strong) | +1.5 | +29.3 |
 | SangatKuat (very strong) | +80.2 | +99.4 |
 
-The gap between the Q-values of raise and fold grows with hand strength. With few coins the values are closer to zero, which does not yet mean the AI is more reckless (see [ANALISIS.md](ANALISIS.md)).
+The gap between the Q-values of raise and fold grows with hand strength. With few coins the values are closer to zero, which does not yet mean the AI is more reckless (see [ANALYSIS.md](ANALYSIS.md)).
 
 ![Decisiveness and amount of data per state](../hasil/laporan/07_keandalan.png)
 

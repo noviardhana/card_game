@@ -97,7 +97,7 @@ simulasi_turnamen_kartu/
 │   └── agen/                q_learning, dqn, model_lawan
 ├── model/                   AI models (.pkl)
 ├── docs/                    Documentation
-├── hasil/laporan/           Images for HASIL.md
+├── hasil/laporan/           Images for RESULTS.md
 ├── ulangan/                 Repeated training results
 └── tests/                   Automated tests
 ```
@@ -188,7 +188,7 @@ The attribute `beku = True` switches off learning during testing. The `agen` par
 - Tools: `ulang_latih.py` to measure variation between trainings.
 - Streamlit dashboard: dark theme, British English, five pages, tidier charts and data-based interpretations. The documentation pages have been removed.
 - `ulang_latih.py` no longer moves `hasil/laporan/` during training.
-- Results: the four-agent comparison (5 seeds) and variation between trainings (3 runs) added to `HASIL.md`.
+- Results: the four-agent comparison (5 seeds) and variation between trainings (3 runs) added to `RESULTS.md`.
 
 ### v4.0 (December 2026): New betting rules
 
