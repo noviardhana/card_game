@@ -85,19 +85,40 @@ Pada setiap turnamen, tiap kursi diundi satu karakter. Pemain berbasis aturan me
 | Uji kekuatan AI pada enam skenario | `python main.py evaluasi` |
 | Analisis Q-table | `python main.py analisis` |
 | Tonton turnamen | `python main.py tonton` |
+| Gambar ulang grafik laporan dari CSV | `python -m merah_biru.grafik_laporan` |
+| Latih berulang dan bandingkan | `python ulang_latih.py --kali 3` |
+
+Tidak ada jendela grafik yang muncul. Semua grafik disimpan sebagai PNG.
 
 ## Perintah lanjutan
 
 Perintah berikut memakan waktu lama.
 
 ```bash
-python main.py agen dqn       # atau: lawan, marl (--agen 2-8)
-python main.py agen banding   # latih semua agen dan bandingkan (--seed 3)
-python main.py eksperimen               # bom, duel, lawan, modal, laju (--cepat untuk uji coba)
+python main.py agen dqn             # atau: lawan, marl (--agen 2-8)
+python main.py agen banding         # latih semua agen dan bandingkan (--seed 3)
+python main.py eksperimen           # bom, duel, lawan, modal, laju (--cepat untuk uji coba)
 python main.py tala                 # penyetelan DQN (--cepat untuk uji coba)
 ```
 
-`main.py tala` menyimpan hasil sementara di `hasil/tala_cache.csv`. Hapus berkas itu jika kode diubah.
+`main.py tala` menyimpan hasil sementara di `hasil/tala_cache.csv`, sehingga bisa dilanjutkan jika terhenti. Hapus berkas itu jika kode diubah.
+
+| `tala` | Normal | `--cepat` |
+|---|---:|---:|
+| Turnamen per latihan | 20.000 | 500 |
+| Seed tahap uji | 5 | 2 |
+| Sesi uji | 1.000 | 50 |
+
+Ukuran normal diperkirakan sekitar 2 jam pada satu core. `--cepat` hanya untuk memastikan program berjalan, dan **menimpa** `hasil/tuning_dqn.csv` serta `hasil/banding_seed.csv`. Salin dulu kedua berkas itu.
+
+## Latih berulang
+
+```bash
+python ulang_latih.py --kali 3                               # 3 x 80.000 turnamen
+python ulang_latih.py --kali 3 --turnamen 200 --ronde 300    # uji coba
+```
+
+Tiap ulangan melatih dari nol, lalu dievaluasi. Hasilnya ada di `ulangan/<tanggal_jam>/`: `perbandingan.csv`, folder `run_N/` (model, `hasil/`, log), dan `_asli/` (cadangan). `hasil/` dan `model/ai_model.pkl` dikembalikan seperti semula setelah selesai atau saat dihentikan dengan Ctrl+C. Selama berjalan, jangan jalankan perintah lain di proyek ini.
 
 ## Dashboard
 
@@ -106,7 +127,7 @@ python main.py dashboard                # membuat hasil/dashboard.html
 python main.py dashboard --serve        # http://127.0.0.1:8000
 
 pip install -r requirements.txt
-streamlit run streamlit_app.py     # versi Inggris
+streamlit run streamlit_app.py          # versi Inggris
 ```
 
 ## Folder model
@@ -124,6 +145,8 @@ Semua model dan cadangan `.bak` berada di `model/` pada root proyek. Nama tanpa 
 | `hasil/*.png`, `hasil/*.csv` | Grafik dan laporan training |
 | `hasil/analisis/` | Hasil analisis Q-table |
 | `hasil/eksperimen/` | Hasil eksperimen |
+| `hasil/laporan/` | Grafik seragam untuk [HASIL.md](HASIL.md) |
+| `ulangan/` | Hasil latih berulang |
 | `simulasi/simulasi_*` | Log dan grafik koin God Mode |
 
 ## God Mode
@@ -146,6 +169,8 @@ God Mode menampilkan **seluruh kartu**, termasuk kartu rahasia, dan menyajikan j
 | `Model dari versi lama` | Model sebelum v5 harus dilatih ulang |
 | `No module named merah_biru` | Jalankan skrip dari folder utama proyek |
 | Dashboard kosong | Jalankan training lebih dulu agar `hasil/` terisi |
+| Gambar di `HASIL.md` rusak | Jalankan `python -m merah_biru.grafik_laporan` dari root proyek |
+| Muncul `... dilewati, belum ada` | CSV sumber grafik itu belum dibuat. Jalankan perintah penghasilnya |
 
 ## Istilah
 

@@ -1,0 +1,46 @@
+✓ Model AI dimuat dari: D:\data\card_game\model\ai_model.pkl
+
+=== 100 koin, ronde 10, tren netral ===
+AI           : +39.44 ± 2.03 koin/ronde
+Selalu call  : -16.83 ± 2.12 koin/ronde
+  AI - acuan : +56.26 ± 1.21
+Selalu fold  : -5.00 ± 0.00 koin/ronde
+  AI - acuan : +44.44 ± 2.03
+
+=== 25 koin ===
+AI           : +7.66 ± 0.56 koin/ronde
+Selalu call  : -3.85 ± 0.65 koin/ronde
+  AI - acuan : +11.51 ± 0.27
+Selalu fold  : -5.00 ± 0.00 koin/ronde
+  AI - acuan : +12.66 ± 0.56
+
+=== 50 koin ===
+AI           : +17.90 ± 1.04 koin/ronde
+Selalu call  : -9.29 ± 1.19 koin/ronde
+  AI - acuan : +27.19 ± 0.61
+Selalu fold  : -5.00 ± 0.00 koin/ronde
+  AI - acuan : +22.90 ± 1.04
+
+=== Ronde 1-5 ===
+AI           : +39.66 ± 2.04 koin/ronde
+Selalu call  : -15.09 ± 2.06 koin/ronde
+  AI - acuan : +54.76 ± 1.23
+Selalu fold  : -5.00 ± 0.00 koin/ronde
+  AI - acuan : +44.66 ± 2.04
+
+=== Tren agresif ===
+AI           : +39.24 ± 2.02 koin/ronde
+Selalu call  : -18.24 ± 2.24 koin/ronde
+  AI - acuan : +57.47 ± 1.17
+Selalu fold  : -5.00 ± 0.00 koin/ronde
+  AI - acuan : +44.24 ± 2.02
+
+=== Tren pasif ===
+AI           : +38.45 ± 1.99 koin/ronde
+Selalu call  : -18.63 ± 2.19 koin/ronde
+  AI - acuan : +57.08 ± 1.16
+Selalu fold  : -5.00 ± 0.00 koin/ronde
+  AI - acuan : +43.45 ± 1.99
+
+✓ Grafik disimpan ke: hasil\evaluasi.png
+✓ CSV disimpan ke: hasil\evaluasi.csv

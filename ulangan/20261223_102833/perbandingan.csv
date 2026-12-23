@@ -1,0 +1,13 @@
+ukuran,run_1,run_2,run_3,rata_rata,simpangan_baku,margin_95
+Win rate training (%),33.85,33.79,33.9,33.85,0.06,0.14
+Ronde bertahan,15.44,15.64,15.86,15.65,0.21,0.52
+Fold (%),54.07,54.46,54.37,54.3,0.2,0.51
+Call (%),7.47,6.84,6.95,7.09,0.34,0.84
+Raise (%),38.46,38.7,38.68,38.61,0.13,0.33
+Win rate 10 batch terakhir (%),37.48676484885848,37.92336399172871,36.92508097928423,37.45,0.5,1.24
+"Evaluasi: 100 koin, ronde 10, tren netral (koin/ronde)",40.03,39.44,39.89,39.79,0.31,0.77
+Evaluasi: 25 koin (koin/ronde),7.51,7.66,7.79,7.65,0.14,0.35
+Evaluasi: 50 koin (koin/ronde),18.19,17.9,16.23,17.44,1.06,2.63
+Evaluasi: Ronde 1-5 (koin/ronde),40.12,39.66,39.95,39.91,0.23,0.58
+Evaluasi: Tren agresif (koin/ronde),39.56,39.24,39.38,39.39,0.16,0.4
+Evaluasi: Tren pasif (koin/ronde),38.83,38.45,38.74,38.67,0.2,0.49

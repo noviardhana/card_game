@@ -1,160 +1,239 @@
-[← Kembali ke README](../README.md)
+[← Kembali ke README](../README.md) · [Analisis, temuan, dan keterbatasan →](ANALISIS.md)
 
-# Hasil dan Temuan
+# Hasil Pengujian v5.0
 
-Semua angka proyek dikumpulkan di sini. Bagian 1 berlaku untuk aturan **v5.0**. Bagian 2 adalah catatan **historis v4.0**, jadi jangan dibandingkan langsung.
+Angka di halaman ini berasal dari log `result_v5.txt` (`latih` 80.000 turnamen, `evaluasi`, `analisis`, `eksperimen`), run `agen banding --seed 5`, dan berkas di folder `hasil/`. Semua gambar ada di `hasil/laporan/` dan dibuat dengan `python -m merah_biru.grafik_laporan`. Tafsirannya ada di [ANALISIS.md](ANALISIS.md).
 
-# 1. Aturan v5.0
+## 1. Ringkasan
 
-## Perbandingan agen
+Pengujian ini menjawab dua pertanyaan: seberapa kuat AI melawan delapan karakter berbasis aturan, dan bagaimana ia mengambil keputusan. Secara ringkas, AI paling sering juara saat training, mencetak laba di semua skenario evaluasi, dan unggul di semua duel.
 
-Pengaturan: 5.000 turnamen training, 3 seed, 1.000 sesi x 30 ronde.
-
-| Agen | Koin per ronde (selang 95% antar-seed) |
+| Ukuran | Nilai |
 |---|---:|
-| DQN | +41,0 ± 0,3 |
-| Q-Learning | +40,2 ± 0,1 |
-| Multi-agent | +39,6 ± 3,1 |
-| Opponent modeling | +36,0 ± 12,2 |
+| Win rate AI saat training | 33,26% (peluang acak per kursi 12,5%) |
+| Koin per ronde, evaluasi 100 koin | +39,67 ± 2,05 |
+| Menang duel 1 lawan 1 | 71,6–90,1% |
+| Keputusan yang dipelajari | 983.660 |
+| State yang pernah dialami | 120 dari 135 |
+| Agen terbaik pada uji 5 seed (20.000 turnamen) | Q-Learning, +40,28 ± 0,32 (DQN tidak bisa dibedakan) |
 
-DQN unggul tipis atas Q-Learning. Opponent modeling sangat bervariasi antar-seed (30,3 sampai 38,9), sehingga belum bisa disimpulkan. Dengan 3 seed, perbandingan ini masih indikatif.
+Hasil AI utama berasal dari satu kali training. Variasi antar-training belum diukur.
 
-## Penyetelan DQN
+## 2. Training 80.000 turnamen
 
-Pengaturan: 6.000 turnamen training, 5 seed.
+Tiap turnamen diisi 8 pemain yang karakternya diundi. AI belajar sambil bermain.
 
-| Agen | Koin per ronde (selang 95% antar-seed) |
+![Win rate, ketahanan, dan proporsi aksi tiap karakter](../hasil/laporan/01_karakter.png)
+
+*Gambar 1. Win rate, ketahanan, dan proporsi aksi tiap karakter.*
+
+| Karakter | Win rate | Ronde bertahan | Fold / Call / Raise (%) |
+|---|---:|---:|---|
+| AI_Belajar | 33,26% | 16,20 | 54,4 / 7,4 / 38,1 |
+| Trapper | 16,85% | 32,08 | 34,6 / 25,4 / 40,0 |
+| Pressure_Sensitive | 14,60% | 116,29 | 33,5 / 49,8 / 16,7 |
+| Kelly_like | 14,27% | 21,38 | 16,5 / 49,3 / 34,2 |
+| Copycat | 11,91% | 39,04 | 26,4 / 52,1 / 21,4 |
+| Penakut_Bom | 9,53% | 44,91 | 48,1 / 22,5 / 29,4 |
+| Calling_Station | 5,45% | 39,35 | 0,9 / 95,6 / 3,5 |
+| Maniak | 4,82% | 12,05 | 18,3 / 20,2 / 61,5 |
+| Batu | 1,83% | 82,78 | 67,2 / 30,1 / 2,7 |
+
+AI paling sering juara (33,26%, disusul `Trapper` 16,85%) walau rata-rata hanya bertahan 16,20 ronde. `Pressure_Sensitive` bertahan paling lama (116,29 ronde).
+
+![Perkembangan win rate AI dan peluang eksplorasi](../hasil/laporan/02_training.png)
+
+*Gambar 2. Perkembangan win rate AI dan peluang eksplorasi.*
+
+Win rate AI naik dari 21,2% pada batch pertama menjadi rata-rata 36,4% pada 10 batch terakhir. Eksplorasi mencapai batas 0,05 sekitar turnamen ke-33.600. Bom Joker tercatat 474.836 kali dan Double Joker 237.375 kali.
+
+Angka ini diukur selama training, saat eksplorasi dan bluff masih aktif.
+
+## 3. Evaluasi enam skenario
+
+Model diuji pada kondisi berbeda dan dibandingkan dengan dua strategi acuan: selalu call dan selalu fold.
+
+![AI dibandingkan dua strategi acuan](../hasil/laporan/03_evaluasi.png)
+
+*Gambar 3. AI dibandingkan dua strategi acuan.*
+
+| Skenario | AI | Selalu call | Selalu fold |
+|---|---:|---:|---:|
+| 100 koin, ronde 10, tren netral | +39,67 ± 2,05 | −16,83 ± 2,12 | −5,00 |
+| 25 koin | +7,64 ± 0,57 | −3,85 ± 0,65 | −5,00 |
+| 50 koin | +16,18 ± 0,99 | −9,29 ± 1,19 | −5,00 |
+| Ronde 1–5 | +39,90 ± 2,06 | −15,09 ± 2,06 | −5,00 |
+| Tren agresif | +39,34 ± 2,04 | −18,24 ± 2,24 | −5,00 |
+| Tren pasif | +38,62 ± 2,02 | −18,63 ± 2,19 | −5,00 |
+
+Satuan: koin per ronde.
+
+AI untung di keenam skenario, sedangkan kedua acuan selalu rugi. Perubahan tren meja dan fase awal permainan hampir tidak berpengaruh (38,62 sampai 39,90). Yang paling berpengaruh adalah modal: laba turun menjadi 16,18 pada 50 koin dan 7,64 pada 25 koin, karena nilai yang bisa dipertaruhkan lebih kecil. Kerugian selalu fold tetap −5, sebesar ante.
+
+## 4. Perbandingan strategi (20.000 ronde, 100 koin)
+
+Bagian ini mengukur rata-rata koin yang didapat tiap karakter per ronde. AI memperoleh +40,29, sekitar tiga kali `Pressure_Sensitive` di peringkat kedua (+12,93). AI fold di 77,6% keputusan, call 3,0%, dan raise 19,4%. `Calling_Station` dan `Maniak` paling merugi, masing-masing −25,75 dan −25,11.
+
+![Rata-rata koin per ronde tiap karakter](../hasil/laporan/04_koin_per_ronde.png)
+
+*Gambar 4. Rata-rata koin per ronde tiap karakter.*
+
+## 5. Isi Q-table
+
+Q-table menyimpan perkiraan koin dari tiap aksi pada tiap situasi (state). Fold selalu bernilai 0.
+
+![Aksi terbaik dan nilai Q per state](../hasil/laporan/05_q_table.png)
+
+*Gambar 5. Aksi terbaik dan nilai Q per state.*
+
+![Nilai Q menurut kekuatan kartu dan sisa koin](../hasil/laporan/06_kekuatan_kartu.png)
+
+*Gambar 6. Nilai Q menurut kekuatan kartu dan sisa koin.*
+
+| Kekuatan kartu | Q rata-rata call | Q rata-rata raise |
+|---|---:|---:|
+| SangatLemah | −61,5 | −38,2 |
+| Lemah | −45,1 | −20,5 |
+| Sedang | −23,7 | −4,9 |
+| Kuat | +1,5 | +29,3 |
+| SangatKuat | +80,2 | +99,4 |
+
+Selisih Q raise dan fold naik seiring kekuatan kartu. Dengan koin sedikit nilainya lebih dekat ke nol, yang belum berarti AI lebih nekat (lihat [ANALISIS.md](ANALISIS.md)).
+
+![Ketegasan keputusan dan jumlah data per state](../hasil/laporan/07_keandalan.png)
+
+*Gambar 7. Ketegasan keputusan dan jumlah data per state.*
+
+State tersering dikunjungi 158.323 kali, sedangkan 12 state kurang dari 30 kali sehingga nilainya kurang dapat diandalkan.
+
+Dari 115 state pada ringkasan otomatis, aksi terbaiknya fold di 66 (57,4%), call di 14 (12,2%), dan raise di 35 (30,4%). Porsi raise lebih rendah saat harga mahal (24,0%, dibanding 31,1% saat murah) dan saat hanya ada satu lawan (25,6%, dibanding 33,3% pada empat lawan atau lebih).
+
+## 6. Eksperimen
+
+Eksperimen mengubah satu kondisi untuk melihat pengaruhnya terhadap hasil AI.
+
+### Duel 1 lawan 1
+
+Angka menunjukkan persentase menang karakter baris atas karakter kolom, dari 2.000 duel.
+
+AI menang 71,6–90,1% di semua pertemuan. `Pressure_Sensitive` menjadi lawan tersulit. Di antara karakter berbasis aturan, `Kelly_like` mengungguli semua karakter aturan lain, sedangkan `Batu` hampir selalu kalah.
+
+![Hasil duel 1 lawan 1](../hasil/laporan/08_duel.png)
+
+*Gambar 8. Hasil duel 1 lawan 1.*
+
+### Modal awal, learning rate, Bom Joker, dan lawan baru
+
+![Ringkasan empat eksperimen](../hasil/laporan/09_eksperimen.png)
+
+*Gambar 9. Ringkasan empat eksperimen.*
+
+#### Modal awal dan learning rate
+
+Win rate AI naik tajam dari 25 ke 100 koin, lalu hanya bertambah sedikit pada 200 koin. Laba per ronde terus naik kira-kira sebanding dengan modal. Untuk learning rate, 0,001 dan 0,01 memberi hasil setara, sedangkan nilai lebih besar menurunkan laba.
+
+| Koin awal | Laba per ronde | Win rate turnamen |
+|---:|---:|---:|
+| 25 | 8,61 ± 0,38 | 34,1% |
+| 50 | 18,79 ± 0,67 | 49,5% |
+| 100 | 40,95 ± 1,34 | 59,4% |
+| 200 | 81,98 ± 2,54 | 61,6% |
+
+| Learning rate | Laba per ronde |
+|---:|---:|
+| 0,001 | 41,04 ± 1,35 |
+| 0,01 | 40,95 ± 1,34 |
+| 0,05 | 35,96 ± 1,23 |
+| 0,2 | 27,55 ± 1,05 |
+
+#### Bom Joker
+
+Eksperimen ini membandingkan permainan dengan dan tanpa aturan Bom Joker. "Kartu rawan" berarti kartu Biru berupa Joker atau 10. Laba kedua kondisi hampir sama. Perbedaannya pada gaya bermain: pada kartu rawan, adanya Bom membuat AI lebih sering call (10,9% lawan 6,0%) dan lebih jarang raise (38,8% lawan 45,9%).
+
+| Aturan | Laba semua ronde | Fold / Call / Raise, semua (%) | Fold / Call / Raise, kartu rawan (%) |
+|---|---:|---|---|
+| Dengan Bom | 40,95 ± 1,34 | 72,3 / 8,0 / 19,7 | 50,3 / 10,9 / 38,8 |
+| Tanpa Bom | 41,07 ± 1,31 | 77,6 / 3,1 / 19,3 | 48,1 / 6,0 / 45,9 |
+
+#### Lawan baru
+
+AI dilatih melawan satu jenis lawan lalu diuji melawan jenis yang sama atau berbeda. Semua kombinasi tetap untung. Hasil terendah terjadi saat dilatih melawan lawan agresif dan diuji melawan lawan pasif (30,08).
+
+| Dilatih melawan | Diuji melawan | Laba per ronde |
+|---|---|---:|
+| Pasif | Pasif | 35,09 ± 1,16 |
+| Pasif | Agresif | 44,83 ± 1,45 |
+| Agresif | Pasif | 30,08 ± 1,05 |
+| Agresif | Agresif | 43,03 ± 1,40 |
+
+## 7. Pengaruh bluff
+
+Di simulasi ini, bluff adalah niat fold yang secara acak diubah menjadi raise. Nilainya diukur dengan membandingkan hasil bluff dan hasil tetap fold.
+
+Semua karakter bernilai negatif, artinya fold lebih baik daripada bluff acak. Kerugian terkecil ada pada `Maniak` (−2,03) dan terbesar pada AI (−25,47). Persentase menang saat bluff yang tinggi tidak menjamin untung.
+
+![Nilai bluff dan besar raise](../hasil/laporan/10_bluff.png)
+
+*Gambar 10. Nilai bluff dan besar raise.*
+
+| Karakter | Jumlah bluff | Menang saat bluff | Raise jujur / bluff (koin) | Nilai bluff |
+|---|---:|---:|---|---:|
+| Maniak | 55.930 | 51,70% | 40,6 / 39,4 | −2,03 ± 0,62 |
+| Batu | 137.444 | 43,76% | 0,0 / 22,3 | −4,36 ± 0,18 |
+| Penakut_Bom | 87.358 | 47,43% | 33,6 / 25,8 | −5,13 ± 0,22 |
+| Copycat | 78.070 | 37,93% | 33,9 / 26,2 | −10,20 ± 0,21 |
+| Kelly_like | 17.173 | 36,85% | 42,2 / 25,5 | −10,73 ± 0,42 |
+| Trapper | 173.266 | 41,25% | 37,7 / 29,3 | −10,92 ± 0,16 |
+| Pressure_Sensitive | 282.091 | 32,09% | 18,9 / 38,3 | −17,53 ± 0,16 |
+| Calling_Station | 1.271 | 31,16% | 26,2 / 26,7 | −20,94 ± 2,69 |
+| AI_Belajar | 87.911 | 26,90% | 267,3 / 45,3 | −25,47 ± 0,43 |
+
+Nilai bluff = rata-rata hasil "jadi bluff" dikurangi "tetap fold" (selang 95%). Ada 167.229 ronde "seri Bom Joker" yang potnya dikembalikan.
+
+## 8. Penyetelan DQN
+
+DQN adalah versi AI yang memakai jaringan saraf sebagai pengganti tabel. Penyetelan dilakukan dua tahap: memilih konfigurasi lewat laba validasi, lalu membandingkan yang terpilih pada 5 seed.
+
+![Penyetelan dan uji multi-seed DQN](../hasil/laporan/11_dqn.png)
+
+*Gambar 11. Penyetelan dan uji multi-seed DQN.*
+
+Dari `hasil/tuning_dqn.csv` (laba validasi per konfigurasi):
+
+| Konfigurasi | Laba validasi |
 |---|---:|
-| DQN `lr_kecil` (learning rate 0,0003) | +40,05 ± 0,32 |
+| lr_kecil | 40,12 |
+| neuron_32 | 40,08 |
+| bawaan | 39,72 |
+| sering_latih | 39,69 |
+| neuron_128 | 39,20 |
+| eksplorasi_cepat_turun | 38,65 |
+| batch_256 | 38,40 |
+| lr_besar | 38,02 |
+
+Dari `hasil/banding_seed.csv` (5 seed, selang 95%):
+
+| Agen | Koin per ronde |
+|---|---:|
+| DQN lr_kecil | +40,05 ± 0,32 |
 | DQN bawaan | +38,93 ± 1,17 |
 | Q-Learning | +38,75 ± 0,75 |
 
-Selisih berpasangan per seed: `lr_kecil` unggul 1,12 ± 0,88 atas DQN bawaan dan 1,30 ± 0,52 atas Q-Learning. Bawaan DQN di kode belum diubah.
+Pada tahap validasi, `lr_kecil` tertinggi, hampir sama dengan `neuron_32`. Pada 5 seed, `lr_kecil` tetap tertinggi dan paling stabil (selang ±0,32), tetapi selangnya masih bersinggungan dengan DQN bawaan.
 
-Kedua tabel memakai ukuran training dan jumlah seed berbeda, sehingga angkanya tidak sebanding antartabel. Keunggulan tipis DQN bawaan atas Q-Learning pada tabel pertama tidak terlihat jelas pada tabel kedua.
+## 9. Perbandingan agen
 
-## Eksperimen
+Empat jenis agen dilatih masing-masing 20.000 turnamen dengan 5 seed, lalu diuji melawan pemain berbasis aturan (`python main.py agen banding --seed 5`).
 
-Satu seed, 8.000 turnamen training per kondisi, 30.000 ronde uji.
+![Perbandingan agen](../hasil/laporan/12_agen.png)
 
-| Eksperimen | Temuan |
-|---|---|
-| Bom Joker | Saat memegang Joker atau 10, dengan Bom: fold 53%, call 20%, raise 28%. Tanpa Bom: fold 50%, call 4%, raise 46% |
-| 1 lawan 1 | AI menang 73–90% melawan semua karakter |
-| Lawan baru | +24,7 sampai +44,7 koin per ronde. Terendah: dilatih lawan agresif, diuji lawan pasif |
-| Modal awal (25, 50, 100, 200) | Win rate 39%, 50%, 59%, 63% |
-| `learning_rate` | 0,001–0,05: +38,8 sampai +40,8. Nilai 0,2: +34,4 |
+*Gambar 12. Koin per ronde tiap jenis agen.*
 
-# 2. Historis v4.0: training 80.000 turnamen
+| Agen | Koin per ronde | Selisih berpasangan terhadap Q-Learning |
+|---|---:|---:|
+| Q-Learning | +40,28 ± 0,32 | (acuan) |
+| DQN | +39,84 ± 1,22 | −0,44 ± 1,24 |
+| Opponent modeling | +38,78 ± 0,66 | −1,50 ± 0,60 |
+| Multi-agent | +38,09 ± 2,11 | −2,19 ± 2,12 |
 
-Sejak v5.0, pemain terakhir tidak bisa fold, fold bernilai 0, dan peluang menang dihitung tepat. Bagian ini berasal dari satu kali training pada aturan lama.
-
-### Hasil turnamen
-
-Peluang acak per kursi adalah 12,5%.
-
-| Karakter | Win rate | Rata-rata ronde bertahan | Fold / Call / Raise |
-|---|---:|---:|---|
-| AI_Belajar | **35,13%** | 18,0 | 42 / 8 / 51 |
-| Trapper | 16,70% | 31,4 | 34 / 25 / 41 |
-| Kelly_like | 14,26% | 21,5 | 16 / 49 / 35 |
-| Pressure_Sensitive | 14,21% | 112,8 | 32 / 51 / 17 |
-| Copycat | 11,75% | 38,7 | 26 / 51 / 22 |
-| Penakut_Bom | 9,17% | 42,9 | 48 / 22 / 30 |
-| Calling_Station | 5,34% | 39,3 | 1 / 96 / 4 |
-| Maniak | 4,68% | 11,8 | 18 / 19 / 63 |
-| Batu | 1,43% | 76,0 | 67 / 30 / 3 |
-
-**Maknanya:**
-- AI menang hampir 3 kali peluang acak.
-- Bertahan lama tidak sama dengan menang. `Batu` bertahan 76 ronde tetapi hampir tidak pernah juara.
-- AI bertahan relatif singkat: ia bermain berisiko, sehingga cepat menang atau cepat habis.
-
-### Membaca "Isi Otak AI"
-
-Tiap baris berisi state, aksi bernilai tertinggi, dan nilai Q kelima aksi (perkiraan koin per ronde).
-
-**Pola yang terlihat:**
-- Kartu lemah dengan harga mahal: fold, dengan nilai sekitar −5 (kehilangan ante).
-- Kartu sangat kuat: umumnya all-in atau call.
-- `SangatKuat_Banyak_Mahal_L1` justru fold. Dugaan: satu lawan yang bertaruh besar cenderung memegang kartu kuat. Dugaan ini belum diuji.
-
-**Hati-hati dengan nilai 0.0.** Itu umumnya aksi yang belum pernah dicoba. Contoh `Sedang_Cukup_Mahal_L4` tercetak `RAISE_KECIL` karena 0 lebih besar dari nilai negatif. Saat bermain tanpa eksplorasi, AI hanya memilih aksi yang pernah dicoba, sehingga di state itu ia sebenarnya fold.
-
-Sebanyak 120 dari 135 state pernah dialami.
-
-### Statistik AI
-
-| Angka | Arti |
-|---|---|
-| Total keputusan 1.304.991 | Jumlah keputusan AI yang dipelajari |
-| Rata-rata reward 11,3 | Rata-rata per **keputusan**, bukan per ronde |
-| Reward per aksi (`all_in` +44,1) | Rata-rata dari maksimal 20.000 kejadian terakhir tiap aksi |
-
-Reward per aksi **tidak berarti all-in selalu terbaik**. AI memilih all-in terutama saat situasinya menguntungkan.
-
-### Pengaruh bluff
-
-Bluff adalah niat fold yang diundi program menjadi raise. **Nilai bluff** membandingkan rata-rata hasil "jadi bluff" dengan "tetap fold".
-
-| Karakter | Nilai bluff (koin, selang 95%) |
-|---|---:|
-| Maniak | −1,77 ± 0,55 |
-| Batu | −4,31 ± 0,16 |
-| Penakut_Bom | −4,64 ± 0,20 |
-| Copycat | −9,31 ± 0,19 |
-| Trapper | −9,75 ± 0,15 |
-| Kelly_like | −9,87 ± 0,39 |
-| Pressure_Sensitive | −16,01 ± 0,15 |
-| Calling_Station | −17,25 ± 2,58 |
-| AI_Belajar | **−31,61 ± 0,49** |
-
-**Maknanya:** bluff acak merugikan semua karakter. Ini tidak membuktikan bahwa semua bentuk bluff buruk, karena yang diuji hanya bluff tanpa pertimbangan situasi.
-
-- **WinRate Bluff** yang tinggi (Batu 51%) belum berarti untung. Kemenangan kecil bisa kalah oleh kerugian besar.
-- `Batu` punya rata-rata raise jujur 0, artinya semua raise-nya adalah bluff.
-- Raise jujur AI rata-rata 225,7 koin, sedangkan raise bluff 51,3. Perbedaan ini mungkin terbaca sebagai pola, tetapi lawan berbasis aturan tidak membaca besar raise secara khusus.
-
-### Bom Joker
-
-Tercatat 148.519 ronde dengan minimal satu pot tanpa pemenang, karena semua yang berhak atas pot itu terkena Bom Joker. Bagian pot tersebut dikembalikan.
-
-### Batasan kesimpulan
-
-- Win rate di atas diukur **selama training**, saat AI masih bereksplorasi dan bluff aktif.
-- Lawan berbasis aturan tidak belajar. AI kuat melawan mereka, belum tentu melawan manusia atau lawan adaptif.
-- Untuk mengukur kekuatan AI tanpa eksplorasi dan bluff, jalankan `python main.py evaluasi`.
-
-# 3. Temuan dan Keterbatasan
-
-| No. | Temuan | Status | Tindakan |
-|:---:|---|---|---|
-| 1 | Pemain terakhir bisa fold | Selesai | Ronde berakhir saat tinggal satu pemain |
-| 2 | All-in kecil membuka taruhan lagi | Selesai | Pemain yang sudah beraksi hanya call atau fold |
-| 3 | Reward memuat koin yang sudah dipertaruhkan | Selesai | Reward dihitung sejak titik keputusan |
-| 4 | Cetakan aksi memakai nilai yang belum dicoba | Selesai | Hanya aksi yang dicoba, disertai jumlah sampel |
-| 5 | State dan aksi bersampel sedikit | Ditinjau | Saat bermain hanya 0,6% keputusan (training 5.000) dan 0,0% (20.000) memakai pasangan di bawah 30 sampel. Penggabungan state serumpun dicoba, tidak memberi perbaikan, lalu dibatalkan |
-| 6 | Evaluasi hanya satu kondisi | Selesai | Enam skenario |
-| 7 | AI belajar saat ditonton | Selesai | Model dibekukan di God Mode |
-| 8 | Peluang menang hanya pendekatan | Selesai | Dihitung tepat tanpa pengembalian kartu |
-| 9 | Satu seed dan training kecil | Selesai | Agen, eksperimen, dan penyetelan DQN diulang di v5.0. Eksperimen tetap satu seed |
-| 10 | Tiga putaran turnamen terpisah | Selesai | Disatukan di `ronde.py` |
-| 11 | `bluff_laba` tidak pernah diisi | Selesai | Dihapus |
-| 12 | Gaya grafik dipasang setelah figur dibuat | Selesai | Urutan dibetulkan |
-| 13 | Analisis mengabaikan harga dan lawan | Selesai | Grafik `harga_dan_lawan.png` |
-| 14 | Perbandingan strategi tanpa data pemain aturan | Selesai | Memakai simulasi ronde nyata |
-| 15 | Berkas model DQN besar | Selesai | Replay buffer tidak disimpan |
-| 16 | Uji otomatis sedikit | Selesai | 14 uji, termasuk alur laporan, God Mode, analisis, dan dashboard |
-| 17 | Dashboard belum diperiksa visual | **Sebagian** | `dashboard.py` diperiksa di desktop dan ponsel. Dashboard Streamlit belum diperiksa |
-
-### Keterbatasan saat ini
-
-- Hanya satu meja per turnamen.
-- Pemain berbasis aturan tidak belajar.
-- Eksperimen baru diuji dengan satu seed.
-- Uji A/B bluff belum diulang pada aturan v5.0.
-
-### Rencana berikutnya
-
-- [ ] Periksa dashboard Streamlit secara visual.
-- [ ] Pertimbangkan learning rate DQN 0,0003 sebagai bawaan.
+Selang 95% dihitung antar-seed. Untuk multi-agent, yang diuji adalah agen dengan juara terbanyak di tiap seed. Training di sini 20.000 turnamen, jadi angkanya tidak sebanding langsung dengan AI 80.000 turnamen di bagian lain.

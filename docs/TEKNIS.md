@@ -70,6 +70,7 @@ Dokumen ini menjelaskan susunan kode.
 simulasi_turnamen_kartu/
 ├── main.py                  Semua perintah
 ├── streamlit_app.py         Dashboard Streamlit (Inggris)
+├── ulang_latih.py           Latih berulang dan bandingkan
 ├── requirements.txt         Dependensi
 ├── merah_biru/
 │   ├── konfigurasi.py       Konstanta, path, fungsi bantu
@@ -85,10 +86,12 @@ simulasi_turnamen_kartu/
 │   ├── god_mode.py          tonton
 │   ├── dashboard.py         dashboard
 │   ├── laporan.py           Metrik, teks, grafik, CSV
+│   ├── grafik_laporan.py    Grafik seragam dari CSV
 │   ├── penyimpanan.py       Muat dan cadangkan model
 │   └── agen/                q_learning, dqn, model_lawan
 ├── model/                   Model AI (.pkl)
 ├── docs/                    Dokumentasi
+├── hasil/laporan/           Gambar untuk HASIL.md
 └── tests/                   Uji otomatis
 ```
 
@@ -127,6 +130,12 @@ sequenceDiagram
     R-->>T: pot, pemenang, laba, tren
 ```
 
+### Grafik laporan
+
+`grafik_laporan.buat()` hanya membaca CSV di `hasil/`, sehingga bisa dijalankan tanpa model atau training ulang. Menu laporan penuh pada `analisis` memanggilnya secara otomatis. `merah_biru/__init__.py` memakai backend `Agg`, sehingga tidak ada jendela grafik.
+
+`ulang_latih.py` berada di luar paket. Ia memanggil `main.py latih` dan `main.py evaluasi` sebagai proses terpisah.
+
 ### Kontrak agen
 
 Agen baru cukup mewarisi `AgenML` dan mengganti metode yang perlu.
@@ -164,6 +173,8 @@ Atribut `beku = True` mematikan pembelajaran saat pengujian. Parameter `agen` pa
 - AI: reward dihitung sejak titik keputusan, dan peluang menang dihitung tepat.
 - Fitur: DQN, opponent modeling, multi-agent, eksperimen, penyetelan DQN, dan dashboard.
 - Struktur: paket `merah_biru/`, folder `model/`, dan uji otomatis.
+- Laporan: grafik seragam di `hasil/laporan/`, tanpa jendela grafik.
+- Alat: `ulang_latih.py` untuk mengukur variasi antar-training.
 
 #### v4.0 (Desember 2026): Aturan taruhan baru
 

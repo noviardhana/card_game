@@ -3,7 +3,9 @@ import csv
 import random
 from pathlib import Path
 import matplotlib.pyplot as plt
+from matplotlib.colors import ListedColormap
 import numpy as np
+from . import grafik_laporan
 from .konfigurasi import *
 from .latihan import mode_uji
 from .penyimpanan import muat_model
@@ -11,6 +13,10 @@ from .ronde import mainkan_ronde
 
 # Urutan peluang menang dari lemah -> kuat.
 URUTAN_KATEGORI_KARTU = ['SangatLemah', 'Lemah', 'Sedang', 'Kuat', 'SangatKuat']
+# Warna dan gaya yang sama untuk semua grafik.
+WARNA_AKSI = {'fold': '#A8B0B8', 'call': '#2C6FBB', 'raise': '#C0392B'}
+plt.rcParams.update({'axes.spines.top': False, 'axes.spines.right': False,
+                     'axes.titleweight': 'bold', 'font.size': 10})
 # Semua file hasil (PNG & CSV) dari skrip analisis ini disimpan ke dalam
 # sub-folder 'analisis/' di DALAM folder 'hasil/' — folder yang sama yang
 # dipakai skrip simulasi untuk menyimpan laporan & grafiknya. Dengan begitu
@@ -158,38 +164,41 @@ class AnalisatorHasil:
             return
 
         tabel = self._tabel_ringkas()
-        states = sorted(tabel)
-        actions = ['fold', 'call', 'raise']
+        kunjungan = {s: sum(n.values()) for s, n in self.agen.keputusan_per_state.items()}
+        harga, lawan = ['Murah', 'Wajar', 'Mahal'], ['L1', 'L23', 'L4']
+        kolom = [(h, l) for h in harga for l in lawan]
+        aksi = list(WARNA_AKSI)
+        cmap = ListedColormap(['#E3E6E9', '#A9C8EC', '#F2AFA8'])
+        cmap.set_bad('white')
 
-        q_matrix = np.zeros((len(states), len(actions)))
-        for i, state in enumerate(states):
-            for j, action in enumerate(actions):
-                q_matrix[i, j] = tabel[state][action]
-
-        fig, ax = plt.subplots(figsize=(10, max(8, len(states) * 0.25)))
-        im = ax.imshow(q_matrix, cmap='RdYlGn', aspect='auto', vmin=-5, vmax=5)
-
-        ax.set_xticks(range(len(actions)))
-        ax.set_yticks(range(len(states)))
-        ax.set_xticklabels(actions, fontsize=11, fontweight='bold')
-        ax.set_yticklabels(states, fontsize=10)
-
-        cbar = plt.colorbar(im, ax=ax)
-        cbar.set_label('Q-Value', fontsize=11, fontweight='bold')
-
-        for i in range(len(states)):
-            for j in range(len(actions)):
-                ax.text(j, i, f'{q_matrix[i, j]:.2f}',
-                        ha="center", va="center", color="black", fontsize=9)
-
-        ax.set_title('Q-Value Heatmap: State × Action', fontsize=13, fontweight='bold')
-        ax.set_xlabel('Action', fontsize=12, fontweight='bold')
-        ax.set_ylabel('State (Card × Bankroll)', fontsize=12, fontweight='bold')
-
-        plt.tight_layout()
+        fig, axes = plt.subplots(3, 1, figsize=(11, 9.5), sharex=True)
+        for ax, koin in zip(axes, ['Banyak', 'Cukup', 'Sedikit']):
+            grid = np.full((len(URUTAN_KATEGORI_KARTU), len(kolom)), np.nan)
+            for i, kartu in enumerate(URUTAN_KATEGORI_KARTU):
+                for j, (h, l) in enumerate(kolom):
+                    state = f'{kartu}_{koin}_{h}_{l}'
+                    if state not in tabel:
+                        ax.text(j, i, '–', ha='center', va='center', color='#888888')
+                        continue
+                    terbaik = max(tabel[state], key=tabel[state].get)
+                    grid[i, j] = aksi.index(terbaik)
+                    tanda = '*' if kunjungan.get(state, 0) < 30 else ''
+                    ax.text(j, i, f'{terbaik} {tabel[state][terbaik]:.0f}{tanda}',
+                            ha='center', va='center', fontsize=8.5)
+            ax.imshow(np.ma.masked_invalid(grid), cmap=cmap, vmin=0, vmax=2, aspect='auto')
+            ax.set_title(f'Koin {koin}')
+            ax.set_yticks(range(len(URUTAN_KATEGORI_KARTU)))
+            ax.set_yticklabels(URUTAN_KATEGORI_KARTU)
+            for batas in (2.5, 5.5):
+                ax.axvline(batas, color='black', linewidth=1)
+        axes[-1].set_xticks(range(len(kolom)))
+        axes[-1].set_xticklabels([f'{h}\n{l}' for h, l in kolom])
+        fig.suptitle('Aksi Terbaik dan Nilai Q per State', fontsize=13, fontweight='bold')
+        fig.text(0.5, 0.005, '– = data belum lengkap   * = kurang dari 30 kunjungan',
+                 ha='center', fontsize=9)
+        plt.tight_layout(rect=[0, 0.02, 1, 0.98])
         plt.savefig(self._p('q_value_heatmap.png'), dpi=150, bbox_inches='tight')
         print(f"✓ Heatmap saved to: {self._p('q_value_heatmap.png')}")
-        plt.show()
         plt.close(fig)
 
     def plot_q_value_distribution(self):
@@ -198,28 +207,20 @@ class AnalisatorHasil:
             print("⚠ No model loaded")
             return
 
-        fig, axes = plt.subplots(1, 3, figsize=(15, 4))
-        colors = ['#9E9E9E', '#4CAF50', '#F44336']
-        actions = ['fold', 'call', 'raise']
-
-        for idx, action in enumerate(actions):
-            q_by_action = [qs[action] for qs in self._tabel_ringkas().values()]
-
-            axes[idx].hist(q_by_action, bins=20, color=colors[idx], alpha=0.7, edgecolor='black')
-            axes[idx].set_title(f'{action.upper()} Distribution', fontweight='bold')
-            axes[idx].set_xlabel('Q-Value', fontweight='bold')
-            axes[idx].set_ylabel('Frequency', fontweight='bold')
-            axes[idx].grid(True, alpha=0.3)
-
-            mean_q = np.mean(q_by_action)
-            axes[idx].axvline(mean_q, color='red', linestyle='--', linewidth=2, label=f'μ={mean_q:.2f}')
-            axes[idx].legend()
-
-        plt.suptitle('Q-Value Distribution by Action', fontsize=14, fontweight='bold')
+        tabel = self._tabel_ringkas().values()
+        nilai = {a: [q[a] for q in tabel] for a in ('call', 'raise')}
+        batas = np.histogram_bin_edges(nilai['call'] + nilai['raise'], bins=24)
+        fig, axes = plt.subplots(2, 1, figsize=(9, 5.5), sharex=True, sharey=True)
+        for ax, (aksi, q) in zip(axes, nilai.items()):
+            ax.hist(q, bins=batas, color=WARNA_AKSI[aksi], edgecolor='white')
+            ax.axvline(0, color='black', linewidth=0.8)
+            ax.axvline(np.mean(q), color='black', linestyle='--', label=f'rata-rata {np.mean(q):.1f}')
+            ax.set(title=aksi.upper(), ylabel='jumlah state')
+            ax.legend(frameon=False)
+        axes[-1].set_xlabel('Nilai Q (koin), fold = 0')
         plt.tight_layout()
         plt.savefig(self._p('q_distribution.png'), dpi=150, bbox_inches='tight')
         print(f"✓ Distribution plot saved to: {self._p('q_distribution.png')}")
-        plt.show()
         plt.close(fig)
 
     def compare_profile_strategies(self, ronde=20000):
@@ -262,6 +263,22 @@ class AnalisatorHasil:
             w.writerow(['profil', 'fold_%', 'call_%', 'raise_%', 'koin_per_ronde'])
             w.writerows(baris)
 
+        # Grafik koin per ronde tiap profil.
+        nama = [b[0] for b in baris]
+        nilai = [b[4] for b in baris]
+        fig, ax = plt.subplots(figsize=(8, 4.5))
+        batang = ax.barh(nama, nilai,
+                         color=['#C0392B' if n == 'AI_Belajar' else '#A8B0B8' for n in nama])
+        ax.bar_label(batang, labels=[f'{v:+.1f}' for v in nilai], padding=4)
+        ax.invert_yaxis()
+        ax.axvline(0, color='black', linewidth=0.8)
+        ax.margins(x=0.15)
+        ax.set(title=f'Koin per Ronde ({ronde:,} ronde)', xlabel='koin/ronde')
+        plt.tight_layout()
+        plt.savefig(self._p('koin_per_ronde.png'), dpi=150)
+        print(f"✓ Grafik disimpan ke: {self._p('koin_per_ronde.png')}")
+        plt.close(fig)
+
     def analyze_price_and_opponents(self):
         """Porsi state yang aksi terbaiknya raise, menurut harga, lawan, dan gaya lawan."""
         if self.agen is None:
@@ -281,7 +298,9 @@ class AnalisatorHasil:
                 print(f"  {judul:<14}{nilai:<9} raise terbaik di {porsi[-1]:5.1f}% "
                       f"dari {len(terbaik)} state")
             ax.bar(label, porsi)
-            ax.set(title=judul, ylim=(0, 100), ylabel='State dengan raise terbaik (%)')
+            ax.bar_label(ax.containers[0], fmt='%.1f%%', padding=3)
+            ax.set(title=judul, ylim=(0, 50 if max(porsi) < 45 else 110),
+                   ylabel='State dengan raise terbaik (%)')
         plt.tight_layout()
         plt.savefig(self._p('harga_dan_lawan.png'), dpi=150)
         plt.close(fig)
@@ -371,21 +390,16 @@ class AnalisatorHasil:
         print(f"{'='*80}\n")
 
         # Plot
-        fig, ax = plt.subplots(figsize=(9, 5.5))
-        warna = ['#C0392B' if v < 0 else '#28B463' for v in nilai_indeks]
-        ax.bar(kategori_hadir, nilai_indeks, color=warna, edgecolor='black')
-        ax.axhline(0, color='black', linewidth=1)
-        ax.set_title('Indeks Agresivitas AI per Kekuatan Kartu\n(Avg Q-Raise − Avg Q-Fold)',
-                     fontsize=13, fontweight='bold')
-        ax.set_ylabel('Indeks Agresivitas')
-        ax.set_xlabel('Kategori Kartu (lemah → kuat)')
-        for i, v in enumerate(nilai_indeks):
-            ax.text(i, v + (0.05 if v >= 0 else -0.15), f"{v:.2f}", ha='center', fontweight='bold')
-        plt.xticks(rotation=20, ha='right')
+        fig, ax = plt.subplots(figsize=(9, 4.5))
+        warna = [WARNA_AKSI['fold'] if v < 0 else WARNA_AKSI['raise'] for v in nilai_indeks]
+        batang = ax.bar(kategori_hadir, nilai_indeks, color=warna)
+        ax.bar_label(batang, fmt='%+.1f', padding=3)
+        ax.axhline(0, color='black', linewidth=0.8)
+        ax.margins(y=0.12)
+        ax.set(title='Indeks Agresivitas per Kekuatan Kartu', ylabel='Q raise − Q fold (koin)')
         plt.tight_layout()
         plt.savefig(self._p('analisis_agresivitas_kartu.png'), dpi=150, bbox_inches='tight')
         print(f"✓ Grafik disimpan ke: {self._p('analisis_agresivitas_kartu.png')}")
-        plt.show()
         plt.close(fig)
 
         if simpan_csv:
@@ -482,24 +496,22 @@ class AnalisatorHasil:
         print(f"{'='*80}\n")
 
         # Plot grouped bar
-        fig, ax = plt.subplots(figsize=(9.5, 5.5))
+        fig, ax = plt.subplots(figsize=(9, 4.5))
         x = np.arange(len(kategori_hadir))
-        lebar = 0.35
-        agresi_aman_list = [hasil[k]['agresi_aman'] for k in kategori_hadir]
-        agresi_sekarat_list = [hasil[k]['agresi_sekarat'] for k in kategori_hadir]
-
-        ax.bar(x - lebar/2, agresi_aman_list, width=lebar, label='Koin Banyak', color='#2E86C1', edgecolor='black')
-        ax.bar(x + lebar/2, agresi_sekarat_list, width=lebar, label='Koin Sedikit', color='#E74C3C', edgecolor='black')
-        ax.axhline(0, color='black', linewidth=1)
+        for geser, kunci, label, w in ((-0.2, 'agresi_aman', 'Koin Banyak', WARNA_AKSI['call']),
+                                       (0.2, 'agresi_sekarat', 'Koin Sedikit', WARNA_AKSI['raise'])):
+            batang = ax.bar(x + geser, [hasil[k][kunci] for k in kategori_hadir], 0.4,
+                            label=label, color=w)
+            ax.bar_label(batang, fmt='%+.0f', padding=3, fontsize=9)
+        ax.axhline(0, color='black', linewidth=0.8)
         ax.set_xticks(x)
-        ax.set_xticklabels(kategori_hadir, rotation=20, ha='right')
-        ax.set_ylabel('Indeks Agresivitas (Q-Raise − Q-Fold)')
-        ax.set_title('Efek Tekanan Bankroll terhadap Gaya Main AI', fontsize=13, fontweight='bold')
-        ax.legend()
+        ax.set_xticklabels(kategori_hadir)
+        ax.margins(y=0.12)
+        ax.set(title='Indeks Agresivitas menurut Sisa Koin', ylabel='Q raise − Q fold (koin)')
+        ax.legend(frameon=False)
         plt.tight_layout()
         plt.savefig(self._p('analisis_efek_bankroll.png'), dpi=150, bbox_inches='tight')
         print(f"✓ Grafik disimpan ke: {self._p('analisis_efek_bankroll.png')}")
-        plt.show()
         plt.close(fig)
 
         if simpan_csv:
@@ -550,20 +562,20 @@ class AnalisatorHasil:
             print(f"  {state:25} → {aksi.upper():5} (margin={margin:.3f})")
         print(f"\n{'='*80}\n")
 
-        # Plot horizontal bar semua state, diurutkan dari margin terkecil
-        fig, ax = plt.subplots(figsize=(9, max(4, len(data) * 0.35)))
-        states_sorted = [d[0] for d in data]
-        margins_sorted = [d[2] for d in data]
-        warna = ['#C0392B' if m < np.percentile(margins_sorted, 25) else '#2E86C1' for m in margins_sorted]
-
-        ax.barh(states_sorted, margins_sorted, color=warna, edgecolor='black')
-        ax.set_xlabel('Margin Q-Value (Aksi Terbaik − Aksi Kedua Terbaik)')
-        ax.set_title('Tingkat Keyakinan Keputusan AI per State\n(merah = 25% paling ambigu)',
-                     fontsize=12, fontweight='bold')
+        # Hanya state di kedua ujung agar label terbaca; data lengkap ada di CSV.
+        fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+        for ax, judul, pilih in ((axes[0], 'Paling Ambigu', data[:top_n]),
+                                 (axes[1], 'Paling Tegas', data[-top_n:][::-1])):
+            batang = ax.barh([d[0] for d in pilih], [d[2] for d in pilih],
+                             color=[WARNA_AKSI[d[1]] for d in pilih])
+            ax.bar_label(batang, labels=[f'{d[1]} {d[2]:.2f}' for d in pilih], padding=3, fontsize=8)
+            ax.invert_yaxis()
+            ax.margins(x=0.25)
+            ax.set(title=judul, xlabel='margin Q (terbaik − kedua)')
+        fig.suptitle('Keyakinan Keputusan AI', fontsize=13, fontweight='bold')
         plt.tight_layout()
         plt.savefig(self._p('decision_margin.png'), dpi=150, bbox_inches='tight')
         print(f"✓ Grafik disimpan ke: {self._p('decision_margin.png')}")
-        plt.show()
         plt.close(fig)
 
         if simpan_csv:
@@ -623,22 +635,20 @@ class AnalisatorHasil:
         print(f"\nTotal keputusan tercatat di seluruh state: {total_semua:,}")
         print(f"{'='*80}\n")
 
-        fig, ax = plt.subplots(figsize=(9, max(4, len(data) * 0.35)))
-        states_sorted = [d[0] for d in data]
-        kunjungan_sorted = [d[1] for d in data]
-        warna = ['#C0392B' if n < ambang_jarang else '#28B463' for n in kunjungan_sorted]
-
-        ax.barh(states_sorted, kunjungan_sorted, color=warna, edgecolor='black')
-        ax.axvline(ambang_jarang, color='black', linestyle='--', linewidth=1.5,
-                   label=f'Ambang jarang (<{ambang_jarang}x)')
-        ax.set_xlabel('Jumlah Kunjungan (Total Keputusan)')
-        ax.set_title('Keandalan Sampel per State\n(merah = jarang dikunjungi, kurang reliable)',
-                     fontsize=12, fontweight='bold')
-        ax.legend()
+        fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+        for ax, judul, pilih in ((axes[0], 'Paling Jarang', data[:10]),
+                                 (axes[1], 'Paling Sering', data[-10:][::-1])):
+            batang = ax.barh([d[0] for d in pilih], [d[1] for d in pilih],
+                             color=['#C0392B' if d[1] < ambang_jarang else '#2C6FBB' for d in pilih])
+            ax.bar_label(batang, labels=[f'{d[1]:,}' for d in pilih], padding=3, fontsize=8)
+            ax.invert_yaxis()
+            ax.margins(x=0.18)
+            ax.set(title=judul, xlabel='jumlah kunjungan')
+        fig.suptitle(f'Kunjungan per State (merah: kurang dari {ambang_jarang})',
+                     fontsize=13, fontweight='bold')
         plt.tight_layout()
         plt.savefig(self._p('state_visit_confidence.png'), dpi=150, bbox_inches='tight')
         print(f"✓ Grafik disimpan ke: {self._p('state_visit_confidence.png')}")
-        plt.show()
         plt.close(fig)
 
         if simpan_csv:
@@ -677,43 +687,47 @@ class AnalisatorHasil:
         warna = {'fold': '#9E9E9E', 'call': '#4CAF50', 'raise': '#F44336'}
 
         ada_data = False
+        gaya = {'fold': '#9E9E9E', 'call': '#4CAF50', 'raise_kecil': '#FF9800',
+                'raise_pot': '#F44336', 'all_in': '#7B1FA2'}
         for idx, aksi in enumerate(['fold', 'call', 'raise']):
             kunci = ('raise_kecil', 'raise_pot', 'all_in') if aksi == 'raise' else (aksi,)
-            rewards = [x for k in kunci for x in self.agen.reward_per_aksi.get(k, [])]
             ax = axes[idx]
+            jendela = []
 
-            if len(rewards) < 2:
+            # Tiap aksi digambar sendiri agar urutannya tidak tercampur.
+            for k in kunci:
+                rewards = list(self.agen.reward_per_aksi.get(k, []))
+                if len(rewards) < 2:
+                    continue
+                w = min(window, max(2, len(rewards) // 5))
+                rolling = np.convolve(rewards, np.ones(w) / w, mode='valid')
+                n = max(1, len(rewards) // 10)
+                label = f"{k}: awal {np.mean(rewards[:n]):.1f}, akhir {np.mean(rewards[-n:]):.1f}"
+                ax.plot(rolling, color=gaya[k], linewidth=1.2, label=label)
+                jendela.append(w)
+
+            if not jendela:
                 ax.set_title(f'{aksi.upper()} (data tidak cukup)', fontweight='bold')
                 continue
 
             ada_data = True
-            w = min(window, max(2, len(rewards) // 5))
-            rolling = np.convolve(rewards, np.ones(w) / w, mode='valid')
-
-            ax.plot(rolling, color=warna[aksi], linewidth=1.8)
             ax.axhline(0, color='black', linewidth=1, linestyle='--', alpha=0.6)
-            ax.set_title(f'Rolling Avg Reward: {aksi.upper()}\n(window={w})', fontweight='bold')
+            ax.set_title(f'Rolling Avg Reward: {aksi.upper()}\n(window={max(jendela)})', fontweight='bold')
             ax.set_xlabel('Urutan Kemunculan Aksi Ini')
             ax.set_ylabel('Reward Rata-rata Bergerak')
             ax.grid(True, alpha=0.3)
-
-            awal = np.mean(rewards[:max(1, len(rewards)//10)])
-            akhir = np.mean(rewards[-max(1, len(rewards)//10):])
-            ax.text(0.02, 0.95, f"Awal: {awal:.2f}\nAkhir: {akhir:.2f}",
-                    transform=ax.transAxes, va='top', fontsize=9,
-                    bbox=dict(boxstyle='round', facecolor='white', alpha=0.8))
+            ax.legend(fontsize=8, loc='upper left')
 
         if not ada_data:
             print("⚠ Belum cukup data reward untuk membuat learning curve.")
             plt.close(fig)
             return
 
-        plt.suptitle('Kurva Pembelajaran AI (Bukti Konvergensi Q-Learning)',
+        plt.suptitle('Reward per Aksi (Rata-rata Bergerak)',
                      fontsize=14, fontweight='bold')
         plt.tight_layout(rect=[0, 0, 1, 0.94])
         plt.savefig(self._p('learning_curve.png'), dpi=150, bbox_inches='tight')
         print(f"✓ Grafik disimpan ke: {self._p('learning_curve.png')}")
-        plt.show()
         plt.close(fig)
 
     # =====================================================================
@@ -816,6 +830,9 @@ class AnalisatorHasil:
 
         # 7. Export CSV
         self.export_q_table_csv()
+
+        # 8. Grafik laporan dari semua CSV yang sudah ada
+        grafik_laporan.buat()
 
         print("\n" + "="*80)
         print("✓ ANALYSIS COMPLETE")

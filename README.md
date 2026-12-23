@@ -22,7 +22,8 @@ Daftar semua perintah: `python main.py`
 |---|---|
 | [Panduan](docs/PANDUAN.md) | Aturan, karakter, perintah, dashboard, masalah umum |
 | [Teknis](docs/TEKNIS.md) | Model AI, arsitektur, riwayat versi, referensi |
-| [Hasil](docs/HASIL.md) | Angka pengujian, temuan, keterbatasan |
+| [Hasil](docs/HASIL.md) | Angka dan grafik pengujian |
+| [Analisis](docs/ANALISIS.md) | Temuan, peringatan pembacaan, keterbatasan, rencana |
 
 ## Lisensi
 

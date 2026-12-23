@@ -302,7 +302,7 @@ def tampilkan_plot_insight_tambahan(statistik, tampilkan=True):
     1. Frekuensi kemunculan 'Bom Joker' (kalah mutlak) vs 'Double Joker' (menang mutlak).
     2. Rata-rata besar raise keseluruhan (gabungan jujur+bluff) per profil,
        untuk melihat gaya agresi taruhan tiap profil.
-    3. Scatter: frekuensi bluff (%) vs win-rate turnamen, untuk melihat apakah
+    3. Scatter: jumlah bluff per 100 kemunculan vs win-rate turnamen, untuk melihat apakah
        profil yang lebih sering bluffing benar-benar menang lebih banyak.
     """
     metrik = hitung_metrik_bluffing(statistik)
@@ -362,7 +362,7 @@ def tampilkan_plot_insight_tambahan(statistik, tampilkan=True):
 
     axes[2].set_title(f'Frekuensi Bluff vs Win-Rate Turnamen\n(korelasi r = {koef:.2f})',
                       fontsize=12, fontweight='bold')
-    axes[2].set_xlabel('Frekuensi Bluff (% dari kemunculan)')
+    axes[2].set_xlabel('Jumlah Bluff per 100 Kemunculan')
     axes[2].set_ylabel('Win-Rate Turnamen (%)')
 
     plt.suptitle('Insight Tambahan: Bom Joker, Gaya Agresi Raise, & Korelasi Bluffing',
