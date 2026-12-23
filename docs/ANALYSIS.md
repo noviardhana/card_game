@@ -94,7 +94,7 @@ This order arranges the analysis as a narrative; it is not the order in which th
 - There is only one table per tournament.
 - The redesigned Streamlit dashboard has not yet been checked visually. Its narrative logic was tested only with stand-in libraries and sample data.
 
-### Cautions when reading the `analisis` output
+### Cautions when reading the `ANALYSIS` output
 
 **The “gambler’s desperation” claim is not supported by the data.** The average delta of +1.3 comes from opposing figures: +56.7 for SangatLemah and −95.9 for SangatKuat. In addition, the aggression index is a Q-value in coins, not a raise frequency. With few coins, maximum gains and losses shrink automatically, so a value near zero does not mean the AI is becoming more reckless.
 
