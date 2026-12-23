@@ -145,9 +145,10 @@ def kekuatan_kartu(d):
     ax[0].barh(y - 0.2, a.avg_q_call, 0.4, color=BIRU, label='call')
     ax[0].barh(y + 0.2, a.avg_q_raise, 0.4, color=MERAH, label='raise')
     ax[0].set(title='Nilai Q rata-rata (fold = 0)', yticks=y, yticklabels=a.kategori_kartu)
-    ax[1].barh(y - 0.2, b.agresi_aman, 0.4, color=HIJAU, label='koin banyak')
-    ax[1].barh(y + 0.2, b.agresi_sekarat, 0.4, color='#D98C2B', label='koin sedikit')
-    ax[1].set(title='Q raise − Q fold menurut sisa koin', yticks=y, yticklabels=b.kategori_kartu)
+    yb = np.arange(len(b))  # b can have fewer rows than a when data is scarce
+    ax[1].barh(yb - 0.2, b.agresi_aman, 0.4, color=HIJAU, label='koin banyak')
+    ax[1].barh(yb + 0.2, b.agresi_sekarat, 0.4, color='#D98C2B', label='koin sedikit')
+    ax[1].set(title='Q raise − Q fold menurut sisa koin', yticks=yb, yticklabels=b.kategori_kartu)
     for x in ax:
         x.invert_yaxis()
         x.axvline(0, color='black', lw=0.8)
