@@ -1,5 +1,0 @@
-rules,blue_card,profit_all_rounds,margin_95,fold_%,call_%,raise_%
-With Bomb,all,40.79,1.32,79.0,1.7,19.3
-With Bomb,risky,40.79,1.32,57.0,3.5,39.5
-Without Bomb,all,41.07,1.31,77.6,3.1,19.3
-Without Bomb,risky,41.07,1.31,48.1,6.0,45.9

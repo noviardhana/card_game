@@ -12,7 +12,7 @@ A simulation of a card tournament built on bluffing and probability, with an AI 
 - DQN, opponent modelling and multi-agent variants for comparison.
 - Evaluation scenarios, experiments, Q-table analysis and repeated training.
 - God Mode to watch games with every card visible.
-- A dark-themed Streamlit dashboard with charts and short interpretations.
+- A dark-themed Streamlit dashboard with headline figures, interactive charts, game replays and short interpretations.
 
 ## The game in brief
 

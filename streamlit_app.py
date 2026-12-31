@@ -1,10 +1,11 @@
 """
-Streamlit dashboard.
+Streamlit dashboard (British English, dark theme).
 
     pip install -r requirements.txt
     streamlit run streamlit_app.py
 """
 import re
+from datetime import datetime
 from pathlib import Path
 
 import altair as alt
@@ -17,8 +18,9 @@ from red_blue.storage import load_model_file
 
 ROOT = Path(__file__).parent
 RESULTS = ROOT / 'results'
-SIMULATE = 'python main.py train --tournaments 80000 --no-show'
-ACCENT, MUTED, TEXT, GRID = '#E5615A', '#6F8BA8', '#E7ECF2', '#2B3749'
+SIMULATE = 'python main.py train --tournaments 100000 --no-show'
+# The game's own two colours: red for the learning agent, blue for everyone else.
+ACCENT, MUTED, TEXT, GRID = '#E5615A', '#5B8DD6', '#E7ECF2', '#2B3749'
 AI = 'Learning AI'
 
 COLUMNS = {
@@ -104,11 +106,13 @@ def bars(df, label, value):
     pad = (high - low) * 0.14 or 1
     domain = [low - (pad if low < 0 else 0), high + pad]
     base = alt.Chart(df).encode(
-        y=alt.Y(field=label, type='nominal', sort=alt.EncodingSortField(value, order='descending'), title=None),
+        y=alt.Y(field=label, type='nominal', sort=list(df.sort_values(value, ascending=False)[label]), title=None),
         x=alt.X(field=value, type='quantitative', title=value, scale=alt.Scale(domain=domain)))
-    colour = alt.condition(alt.FieldOneOfPredicate(field=label, oneOf=[AI, 'Q-Learning']),
+    mine = [v for v in df[label] if str(v).endswith((AI, 'Q-Learning'))]
+    colour = alt.condition(alt.FieldOneOfPredicate(field=label, oneOf=mine or [AI]),
                            alt.value(ACCENT), alt.value(MUTED))
-    text = alt.Text(field=value, type='quantitative', format='.2f')
+    decimals = '.0f' if value == 'Coins won' else '.2f'
+    text = alt.Text(field=value, type='quantitative', format=decimals)
     positive = base.transform_filter(alt.FieldGTEPredicate(field=value, gte=0)).mark_text(
         align='left', dx=5, color=TEXT).encode(text=text)
     negative = base.transform_filter(alt.FieldLTPredicate(field=value, lt=0)).mark_text(
@@ -137,29 +141,72 @@ def data_table(df, label='View data'):
         st.dataframe(df, hide_index=True, width='stretch')
 
 
+def panel(title, note=None):
+    """A bordered box with a heading; every chart sits in one."""
+    box = st.container(border=True, height='stretch')
+    box.subheader(title)
+    if note:
+        box.caption(note)
+    return box
+
+
+def cards(*items):
+    """A row of headline figures: (label, value, help text)."""
+    for column, (label, value, hint) in zip(st.columns(len(items)), items):
+        column.metric(label, value, help=hint, border=True)
+
+
 def header(title, subtitle):
-    st.title(title)
-    st.caption(subtitle)
+    st.markdown(f'<div class="hero"><div><h1>{title}</h1><p>{subtitle}</p></div>'
+                '<div class="hand" aria-hidden="true"><span class="red">10<i>♦</i></span>'
+                '<span class="blue">?<i>♠</i></span></div></div>', unsafe_allow_html=True)
+
+
+def scatter(df, x, y):
+    """One labelled point per profile."""
+    base = alt.Chart(df).encode(
+        x=alt.X(field=x, type='quantitative', title=x, scale=alt.Scale(zero=False, padding=45)),
+        y=alt.Y(field=y, type='quantitative', title=y, scale=alt.Scale(zero=False, padding=20)),
+        tooltip=['Profile', alt.Tooltip(field=x, type='quantitative'), alt.Tooltip(field=y, type='quantitative')])
+    colour = alt.condition(alt.datum.Profile == AI, alt.value(ACCENT), alt.value(MUTED))
+    show(alt.layer(base.mark_circle(size=160, opacity=1).encode(color=colour),
+                   base.mark_text(dy=-14, color=TEXT, fontSize=12).encode(text='Profile:N'))
+         .properties(height=320))
+
+
+def heatmap(long, x, y, value, title, x_sort=None, y_sort=None, height=44):
+    base = alt.Chart(long).encode(x=alt.X(field=x, type='nominal', sort=x_sort, title=None,
+                                          axis=alt.Axis(labelAngle=-30)),
+                                  y=alt.Y(field=y, type='nominal', sort=y_sort, title=None))
+    show(alt.layer(
+        base.mark_rect(cornerRadius=3).encode(
+            color=alt.Color(field=value, type='quantitative', title=title,
+                            scale=alt.Scale(range=['#1F2C40', MUTED, ACCENT]))),
+        base.mark_text(color='white', fontSize=12).encode(
+            text=alt.Text(field=value, type='quantitative', format='.0f'))
+    ).properties(height=alt.Step(height)))
 
 
 # --- Overview ---
 def overview():
     header('Red-Blue Card Tournament',
-           'A bluffing card game in which a Q-Learning agent plays against rule-based opponents.')
+           'A bluffing card game in which a Q-Learning agent plays against eight rule-based opponents.')
     df = load('profile_report.csv')
     if df is None:
         return missing(SIMULATE)
     ai = df[df['Profile'] == AI].iloc[0]
     best = df[df['Profile'] != AI].sort_values('Win rate (%)', ascending=False).iloc[0]
-    a, b, c, d = st.columns(4)
-    a.metric('AI win rate', f"{ai['Win rate (%)']:.1f}%", border=True)
-    b.metric(f"Next best: {best['Profile']}", f"{best['Win rate (%)']:.1f}%", border=True)
-    c.metric('Chance level per seat', '12.5%', border=True)
-    d.metric('AI rounds survived', f"{ai['Avg rounds survived']:.1f}", border=True)
+    cards(('AI win rate', f"{ai['Win rate (%)']:.1f}%", 'Tournaments won during training'),
+          (f"Next best: {best['Profile']}", f"{best['Win rate (%)']:.1f}%", 'Strongest rule-based profile'),
+          ('Chance level per seat', '12.5%', 'One seat in eight'),
+          ('AI rounds survived', f"{ai['Avg rounds survived']:.1f}", 'Average per tournament'))
+    cards(('Tournament wins', f"{ai['Wins']:,.0f}", 'Won by the AI'),
+          ('AI fold share', f"{ai['Fold (%)']:.1f}%", 'Share of its decisions'),
+          ('AI raise share', f"{ai['Raise (%)']:.1f}%", 'Share of its decisions'),
+          ('Profiles at play', f'{len(df)}', 'The AI and its opponents'))
 
     left, right = st.columns(2, gap='large')
-    with left:
-        st.subheader('Win rate by profile')
+    with left, panel('Win rate by profile'):
         bars(df, 'Profile', 'Win rate (%)')
         explain(lambda: (
             f"The learning AI wins {ai['Win rate (%)']:.1f}% of its tournaments, "
@@ -167,8 +214,7 @@ def overview():
             f"{ai['Win rate (%)'] - best['Win rate (%)']:+.1f} points against {best['Profile']}, "
             "the strongest other profile. These figures come from training, "
             "with exploration and bluffing switched on."))
-    with right:
-        st.subheader('How each profile acts')
+    with right, panel('How each profile acts'):
         acts = df.melt('Profile', ['Fold (%)', 'Call (%)', 'Raise (%)'], 'Action', 'Share')
         acts['Action'] = acts['Action'].str.replace(' (%)', '', regex=False)
         show(alt.Chart(acts).mark_bar().encode(
@@ -182,6 +228,11 @@ def overview():
             f"{ai['Raise (%)']:.0f}%. It tends either to leave a hand or to press it. "
             f"{df.loc[df['Avg rounds survived'].idxmax(), 'Profile']} survives longest "
             f"({df['Avg rounds survived'].max():.0f} rounds), so lasting longer is not the same as winning."))
+    left, right = st.columns(2, gap='large')
+    with left, panel('Survival against winning', 'Lasting longer does not guarantee more wins.'):
+        scatter(df, 'Avg rounds survived', 'Win rate (%)')
+    with right, panel('Aggression against winning', 'How often each profile raises.'):
+        scatter(df, 'Raise (%)', 'Win rate (%)')
     data_table(df, 'View full profile table')
 
 
@@ -190,16 +241,19 @@ def training_tab():
     df = load('training_history.csv')
     if df is None:
         return missing(SIMULATE)
+    rate = df['Win rate (%)']
+    cards(('First batch', f'{rate.iloc[0]:.1f}%', 'AI win rate at the start'),
+          ('Last 10 batches', f'{rate.tail(10).mean():.1f}%', 'Average win rate'),
+          ('Best batch', f'{rate.max():.1f}%', 'Highest single batch'),
+          ('Tournaments', f"{df['Tournament'].max():,.0f}", 'Trained in this run'))
     left, right = st.columns(2, gap='large')
-    with left:
-        st.subheader('AI win rate per batch')
+    with left, panel('AI win rate per batch'):
         lines(df, 'Tournament', 'Win rate (%)')
         explain(lambda: (
             f"The win rate moves from {df['Win rate (%)'].iloc[0]:.1f}% in the first batch to an average of "
             f"{df['Win rate (%)'].tail(10).mean():.1f}% over the last {len(df.tail(10))}. "
             "Batch-to-batch swings are normal, so read the overall trend rather than single points."))
-    with right:
-        st.subheader('Exploration rate')
+    with right, panel('Exploration rate'):
         lines(df, 'Tournament', 'Exploration rate', MUTED)
         explain(lambda: (
             f"Exploration falls from {df['Exploration rate'].iloc[0]:.2f} to "
@@ -212,6 +266,10 @@ def evaluation_tab():
     df = load('evaluation.csv')
     if df is None:
         return missing('python main.py evaluate')
+    mine = df[~df['Strategy'].str.startswith('Always')]
+    cards(('Best scenario', f"{mine['Coins per round'].max():+.2f}", 'AI coins per round'),
+          ('Weakest scenario', f"{mine['Coins per round'].min():+.2f}", 'AI coins per round'),
+          ('Scenarios tested', f"{df['Scenario'].nunique()}", 'Each against two baselines'))
     st.subheader('Coins per round across scenarios')
     show(alt.Chart(df).mark_bar().encode(
         y=alt.Y('Scenario:N', title=None, sort=None),
@@ -237,8 +295,15 @@ def bluffing_tab():
     df = load('bluff_report.csv')
     if df is None:
         return missing(SIMULATE)
-    st.subheader('Value of a bluff by profile')
-    bars(df, 'Profile', 'Bluff value (coins)')
+    cards(('Bluffs made', f"{df['Bluffs'].sum():,.0f}", 'All profiles'),
+          ('Bluffs won', f"{df['Bluffs won'].sum() / df['Bluffs'].sum():.1%}", 'Share that won the pot'),
+          ('Profiles gaining from bluffs', f"{(df['Bluff value (coins)'] > 0).sum()} of {len(df)}",
+           'Value above folding'))
+    left, right = st.columns(2, gap='large')
+    with left, panel('Value of a bluff by profile', 'Compared with folding.'):
+        bars(df, 'Profile', 'Bluff value (coins)')
+    with right, panel('Bluffs won against tournaments won'):
+        scatter(df, 'Bluff win rate (%)', 'Tournament win rate (%)')
 
     def text():
         value = df['Bluff value (coins)']
@@ -294,11 +359,11 @@ def performance():
 
 # --- Agents and experiments ---
 def ranked(title, name, command, label, value, caveat):
-    st.subheader(title)
     df = load(name)
     if df is None:
         return missing(command)
-    bars(df, label, value)
+    with panel(title):
+        bars(df, label, value)
 
     def text():
         order = df.sort_values(value, ascending=False)
@@ -307,6 +372,18 @@ def ranked(title, name, command, label, value, caveat):
                 f"{first[value] - second[value]:.2f} ahead of {second[label]}. {caveat}")
     explain(text)
     data_table(df)
+
+
+def margins(df, label, value):
+    """The mean with its 95% interval."""
+    data = df.assign(Low=df[value] - df['95% margin'], High=df[value] + df['95% margin'])
+    base = alt.Chart(data).encode(y=alt.Y(field=label, type='nominal', title=None,
+                                          sort=alt.EncodingSortField(value, order='descending')))
+    x = alt.X('Low:Q', title=value, scale=alt.Scale(zero=False, padding=20))
+    show(alt.layer(base.mark_rule(strokeWidth=3, color=MUTED).encode(x=x, x2='High:Q'),
+                   base.mark_circle(size=130, color=ACCENT, opacity=1).encode(
+                       x=alt.X(field=value, type='quantitative'), tooltip=[label, value, '95% margin']))
+         .properties(height=alt.Step(36)))
 
 
 def duel_summary(df):
@@ -323,7 +400,7 @@ def experiment_tab():
                'New opponents': ('new_opponents', 'opponent')}
     pick = st.radio('Experiment', list(choices), horizontal=True)
     name, key = choices[pick]
-    df = load(f'eksperimen/{name}.csv')
+    df = load(f'experiments/{name}.csv')
     if df is None:
         return missing(f'python main.py experiment {key}')
     value = 'Coins per round'
@@ -332,8 +409,12 @@ def experiment_tab():
         return df.loc[df[value].idxmax()], df.loc[df[value].idxmin()]
 
     if pick == 'Head-to-head':
-        st.dataframe(df, hide_index=True, width='stretch')
-        return explain(lambda: duel_summary(df))
+        order = [c for c in df.columns[1:]]
+        long = df.melt(df.columns[0], order, 'Opponent', 'Win (%)').dropna()
+        with panel('Duel win rates', 'Row profile against column opponent.'):
+            heatmap(long, 'Opponent', df.columns[0], 'Win (%)', 'Win (%)', order, order)
+        explain(lambda: duel_summary(df))
+        return data_table(df)
 
     def text():
         best, worst = extreme()
@@ -350,8 +431,25 @@ def experiment_tab():
         return (f"The best pairing is trained against {best['Trained against']} and tested against "
                 f"{best['Tested against']} ({best[value]:.2f}); the weakest is trained against "
                 f"{worst['Trained against']} and tested against {worst['Tested against']} ({worst[value]:.2f}).")
+    with panel(f'{pick}: coins per round'):
+        if pick == 'Joker Bomb':
+            data = df.melt(['Rules', 'Blue card'], ['Fold (%)', 'Call (%)', 'Raise (%)'], 'Action', 'Share')
+            data['Case'] = data['Rules'] + ', ' + data['Blue card']
+            show(alt.Chart(data).mark_bar().encode(
+                y=alt.Y('Case:N', title=None), x=alt.X('Share:Q', stack='normalize', title='Share of decisions',
+                                                       axis=alt.Axis(format='%')),
+                color=alt.Color('Action:N', title=None, scale=alt.Scale(range=[MUTED, ACCENT, '#4A5B70'])),
+                tooltip=['Case', 'Action', 'Share']).properties(height=alt.Step(36)))
+        else:
+            label = {'Starting coins': 'Starting coins', 'Learning rate': 'Learning rate'}.get(pick)
+            data = df.copy()
+            if label is None:
+                data['Pairing'] = data['Trained against'] + ' → ' + data['Tested against']
+                label = 'Pairing'
+            data[label] = data[label].astype(str)
+            bars(data, label, value)
     explain(text)
-    st.dataframe(df, hide_index=True, width='stretch')
+    data_table(df)
 
 
 def agents():
@@ -361,6 +459,10 @@ def agents():
         ranked('Coins per round by agent', 'agent_comparison.csv', 'python main.py agent compare --seed 5',
                'Agent', 'Coins per round',
                'A gap smaller than the 95% margins should not be read as a real difference.')
+        compared = load('agent_comparison.csv')
+        if compared is not None:
+            with panel('Spread between seeds', 'Dot: mean. Line: 95% interval.'):
+                margins(compared, 'Agent', 'Coins per round')
     with tuning:
         left, right = st.columns(2, gap='large')
         with left:
@@ -402,6 +504,15 @@ def q_table():
             table = table[table[name].isin(chosen)]
     if table.empty:
         return st.info('No state matches these filters.')
+    raising = ~table['Best action'].isin(['Fold', 'Call'])
+    cards(('States shown', f'{len(table)}', 'After filtering'),
+          ('Fold rated best', f"{(table['Best action'] == 'Fold').mean():.0%}", 'Share of states'),
+          ('Raise rated best', f'{raising.mean():.0%}', 'Any raise size'),
+          ('Decisions recorded', f"{table['Samples'].sum():,}", 'Samples behind these states'))
+    grid = (table.assign(Raise=raising * 100).groupby(['Strength', 'Price'], as_index=False)['Raise'].mean()
+            .rename(columns={'Raise': 'Raise best (%)'}))
+    with panel('Where the AI raises', 'Share of states where a raise is rated best.'):
+        heatmap(grid, 'Price', 'Strength', 'Raise best (%)', '%', ['Cheap', 'Fair', 'Expensive'], STRENGTHS)
     st.subheader('Best action by hand strength')
     show(alt.Chart(table).mark_bar().encode(
         y=alt.Y('Strength:N', sort=STRENGTHS, title=None),
@@ -418,34 +529,101 @@ def q_table():
 
 
 # --- Games ---
+def read_log(text):
+    """The line-up, champion and per-seat results of one God Mode log."""
+    seats = {int(i): english(p) for i, p in re.findall(r'^   Seat (\d+): (\w+)', text, re.M)}
+    stats = {i: {'Seat': i, 'Profile': p, 'Pots won': 0, 'Coins from pots': 0, 'Bluffs': 0, 'Out in round': None}
+             for i, p in seats.items()}
+    round_no = 0
+    for line in text.splitlines():
+        if found := re.search(r'ROUND (\d+) STARTED', line):
+            round_no = int(found[1])
+        elif found := re.search(r'pot.*\((\d+)\): Player (\d+)', line):
+            stats[int(found[2])]['Pots won'] += 1
+            stats[int(found[2])]['Coins from pots'] += int(found[1])
+        elif found := re.search(r'Player (\d+) .*ELIMINATED', line):
+            stats[int(found[1])]['Out in round'] = round_no
+        elif '[BLUFF]' in line and (found := re.search(r'Player (\d+)', line)):
+            stats[int(found[1])]['Bluffs'] += 1
+    champion = re.search(r'THE CHAMPION IS PLAYER (\d+)|CHAMPION \(most coins\): PLAYER (\d+)', text)
+    champion = int(champion[1] or champion[2]) if champion else None
+    return seats, pd.DataFrame(stats.values()), champion, round_no
+
+
 def games():
-    header('Games', 'Replays recorded in God Mode.')
+    header('Games', 'Replays recorded in God Mode, with every card visible.')
     logs = sorted((ROOT / 'simulations').glob('simulation_*.txt'), reverse=True)
     if not logs:
         return missing('python main.py watch')
     log = st.selectbox('Game', logs, format_func=lambda p: p.stem)
-    image = log.with_suffix('.png')
-    if image.exists():
-        _, middle, _ = st.columns([1, 6, 1])
-        middle.image(str(image), width='stretch')
-        st.markdown('The chart traces each player’s coins round by round. A rising line means pots won; '
-                    'a line reaching zero means the player has been eliminated.')
+    text = log.read_text(encoding='utf-8')
+    seats, table, champion, rounds = read_log(text)
+    if not table.empty:
+        cards(('Champion', seats.get(champion, 'Tie'), None if champion is None else f'Seat {champion}'),
+              ('Rounds played', f'{rounds}', 'Until the tournament ended'),
+              ('Players', f'{len(seats)}', 'Seats at the table'),
+              ('Bluffs', f"{table['Bluffs'].sum()}", 'Raises made instead of folding'))
+
+    history = log.with_suffix('.csv')
+    with panel('Coins round by round', 'A line reaching zero means the player has been eliminated.'):
+        if history.exists():
+            data = pd.read_csv(history).melt('Round', var_name='Player', value_name='Coins')
+            picked = alt.selection_point(fields=['Player'], bind='legend')
+            show(alt.Chart(data).mark_line(strokeWidth=2.5).encode(
+                x=alt.X('Round:Q', title='Round'), y=alt.Y('Coins:Q', title='Coins'),
+                color=alt.Color('Player:N', title=None, scale=alt.Scale(scheme='tableau10')),
+                opacity=alt.condition(picked, alt.value(1), alt.value(0.12)),
+                tooltip=['Player', 'Round', 'Coins']).add_params(picked).properties(height=360))
+            st.caption('Select a name in the legend to highlight that player.')
+        elif log.with_suffix('.png').exists():
+            st.image(str(log.with_suffix('.png')), width='stretch')
+            st.caption('This game was recorded before interactive charts. Record a new one to get them.')
+
+    if not table.empty:
+        left, right = st.columns(2, gap='large')
+        with left, panel('Coins won from pots'):
+            data = table.assign(Player=table['Seat'].astype(str) + ': ' + table['Profile'])
+            bars(data.rename(columns={'Coins from pots': 'Coins won'}), 'Player', 'Coins won')
+        with right, panel('Player results', 'An empty last column means the player survived.'):
+            st.dataframe(table, hide_index=True, width='stretch')
     with st.expander('Game log'):
-        st.code(log.read_text(encoding='utf-8'), language=None, height=500)
+        st.code(text, language=None, height=500)
 
 
 st.set_page_config(page_title='Red-Blue Card Tournament', page_icon='🃏', layout='wide')
 st.markdown('''<style>
-.block-container {max-width: 1200px; padding-top: 3.5rem}
-h1 {font-size: 1.9rem !important}
-h3 {font-size: 1.15rem !important}
+.block-container {max-width: 1360px; padding-top: 3.5rem}
+h1 {font-size: 2.1rem !important; padding: 0 !important}
+h3 {font-size: 1.1rem !important}
+.hero {display:flex; justify-content:space-between; align-items:center; gap:1.5rem; padding:1.4rem 1.8rem;
+  border-radius:14px; margin-bottom:.6rem; border:1px solid #2B3749;
+  background:linear-gradient(100deg, rgba(229,97,90,.22), #1A2330 45%, rgba(91,141,214,.24))}
+.hero p {margin:.4rem 0 0; color:#B8C4D2}
+.hand {display:flex}
+.hand span {width:54px; height:76px; border-radius:8px; border:2px solid #E7ECF2; display:flex; color:white;
+  flex-direction:column; align-items:center; justify-content:center; font-size:1.35rem; font-weight:700}
+.hand i {font-style:normal; font-size:1rem}
+.hand .red {background:#C4423C; transform:rotate(-8deg)}
+.hand .blue {background:#2F5FA8; transform:rotate(8deg); margin-left:-10px}
+@media (max-width: 640px) {.hand {display:none}}
+[data-testid="stMetric"] {background:#1A2330; border-top:3px solid #5B8DD6 !important}
+[data-testid="stMetricValue"] {font-size: 1.7rem}
 [data-testid="stMarkdownContainer"] p {max-width: 75ch; line-height: 1.6}
-[data-testid="stMetricValue"] {font-size: 1.6rem}
 </style>''', unsafe_allow_html=True)
-st.navigation([
-    st.Page(overview, title='Overview', default=True),
-    st.Page(performance, title='Performance', url_path='performance'),
-    st.Page(agents, title='Agents and experiments', url_path='agents'),
-    st.Page(q_table, title='Q-table', url_path='q-table'),
-    st.Page(games, title='Games', url_path='games'),
-]).run()
+page = st.navigation([
+    st.Page(overview, title='Overview', icon=':material/dashboard:', default=True),
+    st.Page(performance, title='Performance', icon=':material/trending_up:', url_path='performance'),
+    st.Page(agents, title='Agents and experiments', icon=':material/science:', url_path='agents'),
+    st.Page(q_table, title='Q-table', icon=':material/grid_on:', url_path='q-table'),
+    st.Page(games, title='Games', icon=':material/playing_cards:', url_path='games'),
+])
+with st.sidebar:
+    with st.container(border=True):
+        st.markdown('**Rules at a glance**')
+        st.caption('One open Red card and one secret Blue card each. Fold, call or raise. '
+                   'Two Jokers win outright; a Joker with a 10 is the Joker Bomb and loses.')
+    model_file = Path(AI_MODEL_PATH)
+    if model_file.exists():
+        saved = datetime.fromtimestamp(model_file.stat().st_mtime)
+        st.caption(f'Model saved {saved:%d %b %Y, %H:%M}')
+page.run()

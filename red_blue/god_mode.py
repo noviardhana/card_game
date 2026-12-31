@@ -261,7 +261,11 @@ def watch_one_tournament(trained_agent, player_profiles=None,
 
 
 def save_coin_chart(result, path):
-    """Saves a chart of each player's coins as a PNG."""
+    """Saves each player's coins as a PNG chart and a CSV file."""
+    with open(os.path.splitext(path)[0] + '.csv', 'w', encoding='utf-8') as f:
+        f.write(','.join(['Round'] + [f'{i}: {p}' for i, p in enumerate(result['player_profiles'])]) + '\n')
+        for round_no, coins in enumerate(result['coin_history']):
+            f.write(','.join(map(str, [round_no, *coins])) + '\n')
     # A Figure without pyplot: no window opens
     from matplotlib.figure import Figure
     fig = Figure(figsize=(12, 6))

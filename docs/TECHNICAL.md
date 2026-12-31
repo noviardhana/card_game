@@ -160,7 +160,7 @@ The attribute `frozen = True` switches off learning during testing. The `agent` 
 
 ### Streamlit dashboard
 
-`streamlit_app.py` only reads `results/`, `model/`, `simulations/` and `retraining/`. It no longer displays the files in `docs/`. Charts are drawn with Altair on a dark theme defined in `.streamlit/config.toml`. Column names and values are turned into display labels at load time, and interpretations are generated from the loaded data.
+`streamlit_app.py` only reads `results/`, `model/`, `simulations/` and `retraining/`. It no longer displays the files in `docs/`. Charts are drawn with Altair on a dark theme defined in `.streamlit/config.toml`. Column names and values are turned into display labels at load time, and interpretations are generated from the loaded data. Each chart sits in a bordered panel under a red-and-blue page banner. The Games page reads totals from the God Mode log and draws coins from the CSV file saved beside it.
 
 ### Design decisions
 
@@ -187,7 +187,7 @@ The attribute `frozen = True` switches off learning during testing. The `agent` 
 - Structure: `red_blue/` package, `model/` folder and automated tests.
 - Reports: uniform charts in `results/reports/`, with no chart windows.
 - Tools: `retrain.py` to measure variation between trainings.
-- Streamlit dashboard: dark theme, British English, five pages, tidier charts and data-based interpretations. The documentation pages have been removed.
+- Streamlit dashboard: dark theme, British English, five pages, tidier charts and data-based interpretations. The documentation pages have been removed. Each page now has headline figures, more charts and a themed banner.
 - `retrain.py` no longer moves `results/reports/` during training.
 - Results: the four-agent comparison (5 seeds) and variation between trainings (3 runs) added to `RESULTS.md`.
 

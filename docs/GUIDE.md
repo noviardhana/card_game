@@ -147,13 +147,14 @@ streamlit run streamlit_app.py          # dark theme, British English
 
 | Streamlit page | Contents |
 |---|---|
-| Overview | Headline figures, win rate and action mix of each character |
-| Performance | Tabs: Training, Evaluation, Bluffing, Stability |
-| Agents and experiments | Tabs: Comparison, DQN tuning, Experiments |
-| Q-table | Best action by hand strength, with filters |
-| Games | God Mode coin chart and log |
+| Overview | Headline figures, win rate and actions by profile, survival and aggression against winning |
+| Performance | Training, six-scenario evaluation, bluffing and stability between trainings |
+| Agents and experiments | Agent comparison with 95% intervals, DQN tuning and the five experiments, including a duel heatmap |
+| Q-table | Filters, where the AI raises, best action by hand strength and the state table |
+| Games | Champion and totals, coins round by round, pots won, player results and the game log |
 
-The main charts and tables are accompanied by a short interpretation, calculated from the current data. The theme is set in `.streamlit/config.toml`. God Mode logs and chart images are shown as recorded, in Indonesian.
+The main charts and tables are accompanied by a short interpretation, calculated from the current data. The theme is set in `.streamlit/config.toml`. The interactive coin chart needs the `.csv` file that `watch` now saves with each log; older recordings show their PNG image instead.
+
 
 ## 6. God Mode
 

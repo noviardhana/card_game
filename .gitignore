@@ -14,16 +14,19 @@ env/
 .env
 .streamlit/secrets.toml
 
-# Trained models and backups
+# Trained models and backups (model/.gitkeep stays tracked)
 *.pkl
 *.bak
 
 # Local runs and generated files
-ulangan/
-simulasi/
-hasil/tala_cache.csv
-hasil/dashboard.html
+# The rest of results/ is tracked: RESULTS.md shows the images in results/reports/
+retraining/
+simulations/
+logs/
+results/tuning_cache.csv
+results/dashboard.html
 *.log
+*.zip
 
 # Editors and operating systems
 .vscode/

@@ -1,9 +1,0 @@
-configuration,validation_profit
-default,39.7
-low_lr,38.74
-high_lr,39.28
-neuron_32,38.88
-neuron_128,39.2
-batch_256,39.18
-frequent_training,39.1
-fast_exploration_decay,39.44

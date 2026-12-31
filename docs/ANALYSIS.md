@@ -91,7 +91,7 @@ This order arranges the analysis as a narrative; it is not the order in which th
 - The single run lies outside the range of the 3 repeats for both training win rate and 100-coin profit. This has not been examined.
 - The experiment log records neither the number of training tournaments nor the seed.
 - There is only one table per tournament.
-- The redesigned Streamlit dashboard has not yet been checked visually. Its narrative logic was tested only with stand-in libraries and sample data.
+- The dashboard layout was checked with screenshots on small test data, not on every screen size.
 
 ### Cautions when reading the `ANALYSIS` output
 
@@ -133,5 +133,5 @@ The change history is in [TECHNICAL.md](TECHNICAL.md#3-changelog). In order of i
 
 - [x] Compare Q-Learning, opponent modelling, DQN and multi-agent.
 - [x] Measure variation between trainings of the main AI.
-- [ ] Check the appearance of the redesigned Streamlit dashboard.
+- [x] Check the appearance of the redesigned Streamlit dashboard.
 - [ ] Complete tasks 1–3 above.
