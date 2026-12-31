@@ -1,0 +1,121 @@
+state,visit_count,reliability_category
+Strong_Moderate_Expensive_L4,4,RARE (less reliable)
+Medium_Moderate_Expensive_L4,5,RARE (less reliable)
+Weak_Moderate_Expensive_L4,7,RARE (less reliable)
+VeryStrong_Moderate_Expensive_L4,8,RARE (less reliable)
+Strong_Moderate_Expensive_L1,10,RARE (less reliable)
+Medium_Moderate_Expensive_L1,11,RARE (less reliable)
+Weak_Moderate_Expensive_L1,14,RARE (less reliable)
+VeryStrong_Moderate_Expensive_L1,20,RARE (less reliable)
+VeryWeak_Moderate_Expensive_L1,20,RARE (less reliable)
+Medium_Moderate_Expensive_L23,24,RARE (less reliable)
+Strong_Moderate_Expensive_L23,28,RARE (less reliable)
+Weak_Moderate_Expensive_L23,35,CUKUP/SERING
+VeryWeak_Moderate_Expensive_L4,41,CUKUP/SERING
+VeryStrong_Moderate_Expensive_L23,53,CUKUP/SERING
+Strong_High_Expensive_L4,90,CUKUP/SERING
+Medium_High_Expensive_L4,121,CUKUP/SERING
+Strong_Low_Fair_L4,121,CUKUP/SERING
+Medium_Low_Fair_L4,138,CUKUP/SERING
+VeryStrong_High_Expensive_L4,148,CUKUP/SERING
+VeryWeak_Moderate_Expensive_L23,152,CUKUP/SERING
+Weak_Low_Fair_L4,156,CUKUP/SERING
+Weak_High_Expensive_L4,157,CUKUP/SERING
+VeryStrong_Low_Fair_L4,186,CUKUP/SERING
+Strong_Moderate_Fair_L4,706,CUKUP/SERING
+Strong_High_Expensive_L23,837,CUKUP/SERING
+Medium_Moderate_Fair_L4,889,CUKUP/SERING
+Weak_Moderate_Fair_L4,946,CUKUP/SERING
+Strong_Low_Fair_L23,1010,CUKUP/SERING
+Medium_High_Expensive_L23,1066,CUKUP/SERING
+Medium_Low_Cheap_L1,1095,CUKUP/SERING
+Medium_Low_Fair_L1,1126,CUKUP/SERING
+Strong_Low_Cheap_L1,1169,CUKUP/SERING
+Weak_Low_Cheap_L1,1179,CUKUP/SERING
+Weak_Low_Fair_L23,1182,CUKUP/SERING
+VeryWeak_Low_Fair_L4,1193,CUKUP/SERING
+VeryWeak_Low_Cheap_L1,1196,CUKUP/SERING
+Medium_Low_Fair_L23,1208,CUKUP/SERING
+Weak_Low_Fair_L1,1230,CUKUP/SERING
+VeryStrong_Moderate_Fair_L4,1240,CUKUP/SERING
+VeryWeak_Low_Fair_L1,1247,CUKUP/SERING
+Weak_High_Expensive_L23,1271,CUKUP/SERING
+Strong_Low_Cheap_L4,1284,CUKUP/SERING
+VeryWeak_High_Expensive_L4,1291,CUKUP/SERING
+VeryStrong_High_Expensive_L23,1440,CUKUP/SERING
+Strong_Low_Fair_L1,1472,CUKUP/SERING
+Medium_Low_Cheap_L4,1695,CUKUP/SERING
+Weak_Low_Cheap_L4,1792,CUKUP/SERING
+Medium_Moderate_Cheap_L1,1887,CUKUP/SERING
+Strong_Moderate_Cheap_L1,1947,CUKUP/SERING
+VeryStrong_Low_Fair_L23,2047,CUKUP/SERING
+VeryStrong_Low_Cheap_L4,2135,CUKUP/SERING
+Strong_Moderate_Cheap_L4,2163,CUKUP/SERING
+Weak_Moderate_Cheap_L1,2214,CUKUP/SERING
+VeryWeak_Moderate_Cheap_L1,2319,CUKUP/SERING
+Strong_Low_Cheap_L23,2636,CUKUP/SERING
+VeryStrong_Low_Cheap_L1,2771,CUKUP/SERING
+Weak_Moderate_Cheap_L4,2797,CUKUP/SERING
+Medium_Moderate_Cheap_L4,2889,CUKUP/SERING
+Weak_Low_Cheap_L23,3103,CUKUP/SERING
+Medium_Low_Cheap_L23,3200,CUKUP/SERING
+VeryStrong_Moderate_Cheap_L4,3427,CUKUP/SERING
+VeryWeak_Low_Fair_L23,3585,CUKUP/SERING
+Strong_Moderate_Fair_L23,3844,CUKUP/SERING
+Strong_High_Fair_L4,3849,CUKUP/SERING
+VeryStrong_Moderate_Cheap_L1,3927,CUKUP/SERING
+Medium_Moderate_Fair_L1,3981,CUKUP/SERING
+VeryStrong_Low_Fair_L1,4146,CUKUP/SERING
+Medium_Moderate_Fair_L23,4204,CUKUP/SERING
+Strong_Moderate_Fair_L1,4240,CUKUP/SERING
+Weak_Moderate_Fair_L1,4250,CUKUP/SERING
+VeryWeak_Moderate_Fair_L1,4315,CUKUP/SERING
+Weak_Moderate_Fair_L23,4340,CUKUP/SERING
+Strong_Moderate_Cheap_L23,4451,CUKUP/SERING
+VeryWeak_High_Expensive_L23,4746,CUKUP/SERING
+Strong_High_Expensive_L1,4858,CUKUP/SERING
+Medium_High_Fair_L4,4996,CUKUP/SERING
+Medium_Moderate_Cheap_L23,5065,CUKUP/SERING
+Weak_Moderate_Cheap_L23,5264,CUKUP/SERING
+Weak_High_Fair_L4,5332,CUKUP/SERING
+VeryStrong_Low_Cheap_L23,5378,CUKUP/SERING
+Medium_High_Cheap_L1,5497,CUKUP/SERING
+Strong_High_Cheap_L1,5778,CUKUP/SERING
+Medium_High_Expensive_L1,5785,CUKUP/SERING
+VeryStrong_High_Expensive_L1,6024,CUKUP/SERING
+Strong_High_Cheap_L4,6175,CUKUP/SERING
+VeryWeak_High_Cheap_L1,6409,CUKUP/SERING
+Weak_High_Cheap_L1,6422,CUKUP/SERING
+VeryStrong_High_Fair_L4,6657,CUKUP/SERING
+VeryWeak_Moderate_Fair_L4,6878,CUKUP/SERING
+Medium_High_Cheap_L4,7672,CUKUP/SERING
+Weak_High_Expensive_L1,7959,CUKUP/SERING
+Weak_High_Cheap_L4,8034,CUKUP/SERING
+VeryStrong_Moderate_Fair_L23,8231,CUKUP/SERING
+VeryStrong_Moderate_Cheap_L23,8583,CUKUP/SERING
+VeryWeak_High_Expensive_L1,9087,CUKUP/SERING
+VeryStrong_High_Cheap_L4,10521,CUKUP/SERING
+VeryWeak_Low_Cheap_L23,10896,CUKUP/SERING
+Strong_High_Cheap_L23,11413,CUKUP/SERING
+VeryWeak_Low_Cheap_L4,12568,CUKUP/SERING
+VeryStrong_Moderate_Fair_L1,12591,CUKUP/SERING
+Medium_High_Cheap_L23,12649,CUKUP/SERING
+Weak_High_Cheap_L23,13777,CUKUP/SERING
+VeryStrong_High_Cheap_L1,13812,CUKUP/SERING
+VeryWeak_Moderate_Fair_L23,14767,CUKUP/SERING
+Strong_High_Fair_L23,16354,CUKUP/SERING
+Medium_High_Fair_L23,17449,CUKUP/SERING
+Weak_High_Fair_L23,18943,CUKUP/SERING
+VeryWeak_Moderate_Cheap_L23,19486,CUKUP/SERING
+VeryWeak_Moderate_Cheap_L4,20600,CUKUP/SERING
+VeryStrong_High_Cheap_L23,23124,CUKUP/SERING
+VeryStrong_High_Fair_L23,32847,CUKUP/SERING
+VeryWeak_High_Fair_L4,45006,CUKUP/SERING
+VeryWeak_High_Cheap_L23,49029,CUKUP/SERING
+Medium_High_Fair_L1,58756,CUKUP/SERING
+VeryWeak_High_Fair_L23,60156,CUKUP/SERING
+Strong_High_Fair_L1,62814,CUKUP/SERING
+Weak_High_Fair_L1,65812,CUKUP/SERING
+VeryWeak_High_Cheap_L4,66709,CUKUP/SERING
+VeryWeak_High_Fair_L1,67156,CUKUP/SERING
+VeryStrong_High_Fair_L1,176049,CUKUP/SERING

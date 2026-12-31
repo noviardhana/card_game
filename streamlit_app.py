@@ -1,5 +1,5 @@
 """
-Streamlit dashboard (British English, dark theme).
+Streamlit dashboard.
 
     pip install -r requirements.txt
     streamlit run streamlit_app.py
@@ -11,53 +11,44 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from merah_biru.dashboard import baca
-from merah_biru.konfigurasi import MODEL_AI_PATH
-from merah_biru.penyimpanan import muat_model
+from red_blue.dashboard import read_rows
+from red_blue.config import AI_MODEL_PATH
+from red_blue.storage import load_model_file
 
 ROOT = Path(__file__).parent
-RESULTS = ROOT / 'hasil'
-SIMULATE = 'python main.py latih --turnamen 80000 --no-show'
+RESULTS = ROOT / 'results'
+SIMULATE = 'python main.py train --tournaments 80000 --no-show'
 ACCENT, MUTED, TEXT, GRID = '#E5615A', '#6F8BA8', '#E7ECF2', '#2B3749'
 AI = 'Learning AI'
 
 COLUMNS = {
-    'profil': 'Profile', 'jumlah_kemunculan': 'Appearances', 'jumlah_kemenangan': 'Wins',
-    'win_rate_persen': 'Win rate (%)', 'rata_rata_ronde_bertahan': 'Avg rounds survived',
-    'fold_persen': 'Fold (%)', 'call_persen': 'Call (%)', 'raise_persen': 'Raise (%)',
-    'bluff_attempt': 'Bluffs', 'bluff_menang': 'Bluffs won',
-    'win_rate_bluff_persen': 'Bluff win rate (%)', 'persentase_raise_yang_bluff': 'Raises that are bluffs (%)',
-    'avg_raise_jujur': 'Avg honest raise', 'avg_raise_bluff': 'Avg bluff raise',
-    'win_rate_turnamen_persen': 'Tournament win rate (%)', 'nilai_bluff_koin': 'Bluff value (coins)',
-    'margin_95': '95% margin', 'agen': 'Agent', 'turnamen_latih': 'Training tournaments',
-    'laba': 'Coins per round', 'konfigurasi': 'Configuration', 'laba_validasi': 'Validation coins per round',
-    'jumlah_seed': 'Seeds', 'aturan': 'Rules', 'kartu_biru': 'Blue card',
-    'laba_semua_ronde': 'Coins per round', 'fold_%': 'Fold (%)', 'call_%': 'Call (%)',
-    'raise_%': 'Raise (%)', 'latih_lawan': 'Trained against', 'uji_lawan': 'Tested against',
-    'koin_awal': 'Starting coins', 'win_rate_turnamen_%': 'Tournament win rate (%)',
-    'learning_rate': 'Learning rate', 'turnamen': 'Tournament', 'eksplorasi': 'Exploration rate',
-    'skenario': 'Scenario', 'strategi': 'Strategy', 'koin_per_ronde': 'Coins per round',
+    'profile': 'Profile', 'appearances': 'Appearances', 'wins': 'Wins',
+    'win_rate_percent': 'Win rate (%)', 'avg_rounds_survived': 'Avg rounds survived',
+    'fold_percent': 'Fold (%)', 'call_percent': 'Call (%)', 'raise_percent': 'Raise (%)',
+    'bluff_attempt': 'Bluffs', 'bluffs_won': 'Bluffs won',
+    'bluff_win_rate_percent': 'Bluff win rate (%)', 'bluff_raise_percent': 'Raises that are bluffs (%)',
+    'avg_honest_raise': 'Avg honest raise', 'avg_raise_bluff': 'Avg bluff raise',
+    'tournament_win_rate_percent': 'Tournament win rate (%)', 'bluff_value_coins': 'Bluff value (coins)',
+    'margin_95': '95% margin', 'agent': 'Agent', 'training_tournaments': 'Training tournaments',
+    'profit': 'Coins per round', 'configuration': 'Configuration', 'validation_profit': 'Validation coins per round',
+    'seed_count': 'Seeds', 'rules': 'Rules', 'blue_card': 'Blue card',
+    'profit_all_rounds': 'Coins per round', 'fold_%': 'Fold (%)', 'call_%': 'Call (%)',
+    'raise_%': 'Raise (%)', 'trained_against': 'Trained against', 'tested_against': 'Tested against',
+    'starting_coins': 'Starting coins', 'tournament_win_rate_%': 'Tournament win rate (%)',
+    'learning_rate': 'Learning rate', 'tournament': 'Tournament', 'exploration': 'Exploration rate',
+    'scenario': 'Scenario', 'strategy': 'Strategy', 'coins_per_round': 'Coins per round',
 }
 VALUES = {
-    'Batu': 'Rock', 'Calling_Station': 'Calling Station', 'Maniak': 'Maniac',
-    'Penakut_Bom': 'Bomb Fearer', 'Pressure_Sensitive': 'Pressure Sensitive',
-    'Kelly_like': 'Kelly-like', 'AI_Belajar': AI,
-    'Dengan Bom': 'With Joker Bomb', 'Tanpa Bom': 'Without Joker Bomb', 'semua': 'All cards',
-    'rawan': 'Joker or 10', 'Pasif': 'Passive', 'Agresif': 'Aggressive',
-    'lawan': 'Opponent modelling', 'Opponent modeling': 'Opponent modelling',
-    'q': 'Q-Learning', 'dqn': 'DQN', 'marl': 'Multi-agent', 'DQN bawaan': 'DQN default',
-    'bawaan': 'default', 'lr_kecil': 'low learning rate', 'DQN lr_kecil': 'DQN low learning rate',
-    'lr_besar': 'high learning rate', 'neuron_32': '32 neurons', 'neuron_128': '128 neurons',
-    'batch_256': 'batch 256', 'sering_latih': 'train more often',
-    'eksplorasi_cepat_turun': 'faster exploration decay',
-    'Selalu call': 'Always call', 'Selalu fold': 'Always fold',
+    'Calling_Station': 'Calling Station', 'Bomb_Fearer': 'Bomb Fearer',
+    'Pressure_Sensitive': 'Pressure Sensitive', 'Kelly_like': 'Kelly-like', 'Learning_AI': AI,
+    'all': 'All cards', 'risky': 'Joker or 10', 'opponent': 'Opponent modelling',
+    'q': 'Q-Learning', 'dqn': 'DQN', 'marl': 'Multi-agent', 'low_lr': 'low learning rate',
+    'DQN low_lr': 'DQN low learning rate', 'high_lr': 'high learning rate',
+    'neuron_32': '32 neurons', 'neuron_128': '128 neurons', 'batch_256': 'batch 256',
+    'frequent_training': 'train more often', 'fast_exploration_decay': 'faster exploration decay',
 }
-PHRASES = [('tren netral', 'neutral trend'), ('Tren agresif', 'Aggressive trend'),
-           ('Tren pasif', 'Passive trend'), ('Ronde', 'Round'), ('ronde', 'round'), ('koin', 'coins')]
 STATE_WORDS = {
-    'SangatLemah': 'Very weak', 'Lemah': 'Weak', 'Sedang': 'Medium', 'Kuat': 'Strong',
-    'SangatKuat': 'Very strong', 'Sedikit': 'Low', 'Cukup': 'Medium', 'Banyak': 'High',
-    'Murah': 'Cheap', 'Wajar': 'Fair', 'Mahal': 'Expensive',
+    'VeryWeak': 'Very weak', 'VeryStrong': 'Very strong', 'Moderate': 'Medium',
 }
 STRENGTHS = ['Very weak', 'Weak', 'Medium', 'Strong', 'Very strong']
 
@@ -66,11 +57,7 @@ STRENGTHS = ['Very weak', 'Weak', 'Medium', 'Strong', 'Very strong']
 def english(value):
     if not isinstance(value, str):
         return value
-    if value in VALUES:
-        return VALUES[value]
-    for old, new in PHRASES:
-        value = value.replace(old, new)
-    return value
+    return VALUES.get(value, value)
 
 
 def load(name):
@@ -78,7 +65,7 @@ def load(name):
     path = RESULTS / name
     if not path.exists():
         return None
-    rows = baca(path)
+    rows = read_rows(path)
     if len(rows) < 2:
         return None
     df = pd.DataFrame(rows[1:], columns=rows[0])
@@ -91,7 +78,7 @@ def load(name):
 @st.cache_resource
 def load_model(path, modified):
     """`modified` is only there to refresh the cache when the file changes."""
-    return muat_model(path)
+    return load_model_file(path)
 
 
 def missing(command):
@@ -159,7 +146,7 @@ def header(title, subtitle):
 def overview():
     header('Red-Blue Card Tournament',
            'A bluffing card game in which a Q-Learning agent plays against rule-based opponents.')
-    df = load('laporan_profil.csv')
+    df = load('profile_report.csv')
     if df is None:
         return missing(SIMULATE)
     ai = df[df['Profile'] == AI].iloc[0]
@@ -200,7 +187,7 @@ def overview():
 
 # --- Performance ---
 def training_tab():
-    df = load('riwayat_training.csv')
+    df = load('training_history.csv')
     if df is None:
         return missing(SIMULATE)
     left, right = st.columns(2, gap='large')
@@ -222,9 +209,9 @@ def training_tab():
 
 
 def evaluation_tab():
-    df = load('evaluasi.csv')
+    df = load('evaluation.csv')
     if df is None:
-        return missing('python main.py evaluasi')
+        return missing('python main.py evaluate')
     st.subheader('Coins per round across scenarios')
     show(alt.Chart(df).mark_bar().encode(
         y=alt.Y('Scenario:N', title=None, sort=None),
@@ -247,7 +234,7 @@ def evaluation_tab():
 
 
 def bluffing_tab():
-    df = load('laporan_bluffing.csv')
+    df = load('bluff_report.csv')
     if df is None:
         return missing(SIMULATE)
     st.subheader('Value of a bluff by profile')
@@ -267,36 +254,34 @@ def bluffing_tab():
 
 
 def stability_tab():
-    """Results of ulang_latih.py: how much separate trainings differ."""
-    batches = sorted((ROOT / 'ulangan').glob('*/'), reverse=True)
+    """Results of retrain.py: how much separate trainings differ."""
+    batches = sorted((ROOT / 'retraining').glob('*/'), reverse=True)
     if not batches:
-        return missing('python ulang_latih.py --kali 3')
+        return missing('python retrain.py --runs 3')
     batch = st.selectbox('Batch', batches, format_func=lambda p: p.name)
-    result = batch / 'perbandingan.csv'
+    result = batch / 'comparison.csv'
     if not result.exists():
         return st.info('This batch is unfinished. The comparison is written when it ends.')
     data = pd.read_csv(result)
-    names = {'Win rate training (%)': 'Training win rate (%)', 'Ronde bertahan': 'Rounds survived',
-             'Win rate 10 batch terakhir (%)': 'Win rate, last 10 batches (%)'}
 
     def label(name):
-        scenario = re.match(r'Evaluasi: (.+) \(koin/ronde\)', name)
-        return f'Coins per round: {english(scenario[1])}' if scenario else names.get(name, english(name))
+        scenario = re.match(r'Evaluation: (.+) \(coins/round\)', name)
+        return f'Coins per round: {english(scenario[1])}' if scenario else english(name)
 
-    data['ukuran'] = data['ukuran'].map(label)
+    data['measure'] = data['measure'].map(label)
     runs = [c for c in data.columns if c.startswith('run_')]
-    pick = st.selectbox('Measure', list(data['ukuran']))
-    row = data[data['ukuran'] == pick].iloc[0]
+    pick = st.selectbox('Measure', list(data['measure']))
+    row = data[data['measure'] == pick].iloc[0]
     a, b, c = st.columns(3)
-    a.metric('Mean', f"{row['rata_rata']:.2f}", border=True)
+    a.metric('Mean', f"{row['mean']:.2f}", border=True)
     b.metric('95% margin', f"± {row['margin_95']:.2f}", border=True)
     c.metric('Range', f'{row[runs].min():.2f} to {row[runs].max():.2f}', border=True)
     explain(lambda: (
-        f"Across {len(runs)} independent trainings, {pick} averages {row['rata_rata']:.2f} and the runs "
+        f"Across {len(runs)} independent trainings, {pick} averages {row['mean']:.2f} and the runs "
         f"differ by at most {row[runs].max() - row[runs].min():.2f}. A small gap relative to the mean "
         "suggests the result does not rest on one lucky run. With few runs, the margin is only a rough guide."))
-    data_table(data.rename(columns={'ukuran': 'Measure', 'rata_rata': 'Mean',
-                                    'simpangan_baku': 'Std dev', 'margin_95': '95% margin'}), 'View all measures')
+    data_table(data.rename(columns={'measure': 'Measure', 'mean': 'Mean',
+                                    'std_dev': 'Std dev', 'margin_95': '95% margin'}), 'View all measures')
 
 
 def performance():
@@ -324,7 +309,7 @@ def ranked(title, name, command, label, value, caveat):
     data_table(df)
 
 
-def duel_text(df):
+def duel_summary(df):
     key = df.columns[0]
     grid = df.set_index(key)
     ai = grid.loc[AI].drop(AI, errors='ignore').dropna()
@@ -333,14 +318,14 @@ def duel_text(df):
 
 
 def experiment_tab():
-    choices = {'Head-to-head': ('duel', 'duel'), 'Starting coins': ('modal_awal', 'modal'),
-               'Learning rate': ('learning_rate', 'laju'), 'Joker Bomb': ('bom_joker', 'bom'),
-               'New opponents': ('lawan_baru', 'lawan')}
+    choices = {'Head-to-head': ('duel', 'duel'), 'Starting coins': ('starting_stake', 'stake'),
+               'Learning rate': ('learning_rate', 'rate'), 'Joker Bomb': ('joker_bomb', 'bomb'),
+               'New opponents': ('new_opponents', 'opponent')}
     pick = st.radio('Experiment', list(choices), horizontal=True)
     name, key = choices[pick]
     df = load(f'eksperimen/{name}.csv')
     if df is None:
-        return missing(f'python main.py eksperimen {key}')
+        return missing(f'python main.py experiment {key}')
     value = 'Coins per round'
 
     def extreme():
@@ -348,7 +333,7 @@ def experiment_tab():
 
     if pick == 'Head-to-head':
         st.dataframe(df, hide_index=True, width='stretch')
-        return explain(lambda: duel_text(df))
+        return explain(lambda: duel_summary(df))
 
     def text():
         best, worst = extreme()
@@ -373,16 +358,16 @@ def agents():
     header('Agents and experiments', 'Alternative learning methods and changes to game conditions.')
     compare, tuning, experiments = st.tabs(['Comparison', 'DQN tuning', 'Experiments'])
     with compare:
-        ranked('Coins per round by agent', 'banding_agen.csv', 'python main.py agen banding --seed 5',
+        ranked('Coins per round by agent', 'agent_comparison.csv', 'python main.py agent compare --seed 5',
                'Agent', 'Coins per round',
                'A gap smaller than the 95% margins should not be read as a real difference.')
     with tuning:
         left, right = st.columns(2, gap='large')
         with left:
-            ranked('Multi-seed test', 'banding_seed.csv', 'python main.py tala', 'Agent',
+            ranked('Multi-seed test', 'seed_comparison.csv', 'python main.py tune', 'Agent',
                    'Coins per round', 'Overlapping margins mean the lead is not firmly established.')
         with right:
-            ranked('Validation', 'tuning_dqn.csv', 'python main.py tala', 'Configuration',
+            ranked('Validation', 'dqn_tuning.csv', 'python main.py tune', 'Configuration',
                    'Validation coins per round', 'This stage only shortlists configurations.')
     with experiments:
         experiment_tab()
@@ -391,21 +376,21 @@ def agents():
 # --- Q-table ---
 def q_table():
     header('Q-table', 'The action the AI currently rates highest in each situation.')
-    path = Path(MODEL_AI_PATH)
+    path = Path(AI_MODEL_PATH)
     model = load_model(str(path), path.stat().st_mtime) if path.exists() else None
     if model is None or not model.q_table:
         return missing(SIMULATE)
-    actions = {'fold': 'Fold', 'call': 'Call', 'raise_kecil': 'Small raise',
-               'raise_pot': 'Pot raise', 'all_in': 'All-in'}
+    actions = {'fold': 'Fold', 'call': 'Call', 'small_raise': 'Small raise',
+               'pot_raise': 'Pot raise', 'all_in': 'All-in'}
     rows = []
     for state, q in model.q_table.items():
         strength, coins, price, opponents = state.split('_')[:4]
-        visits = model.keputusan_per_state[state]
+        visits = model.decisions_per_state[state]
         tried = [a for a in q if visits[a]]     # untried actions keep a meaningless 0.0
         if tried:
             best = max(tried, key=q.get)
-            rows.append({'Strength': STATE_WORDS[strength], 'Coins': STATE_WORDS[coins],
-                         'Price': STATE_WORDS[price], 'Opponents': {'L1': '1', 'L23': '2-3', 'L4': '4+'}[opponents],
+            rows.append({'Strength': STATE_WORDS.get(strength, strength), 'Coins': STATE_WORDS.get(coins, coins),
+                         'Price': STATE_WORDS.get(price, price), 'Opponents': {'L1': '1', 'L23': '2-3', 'L4': '4+'}[opponents],
                          'Best action': actions.get(best, best), 'Best Q': round(q[best], 1),
                          'Samples': sum(visits.values())})
     table = pd.DataFrame(rows)
@@ -435,9 +420,9 @@ def q_table():
 # --- Games ---
 def games():
     header('Games', 'Replays recorded in God Mode.')
-    logs = sorted((ROOT / 'simulasi').glob('simulasi_*.txt'), reverse=True)
+    logs = sorted((ROOT / 'simulations').glob('simulation_*.txt'), reverse=True)
     if not logs:
-        return missing('python main.py tonton')
+        return missing('python main.py watch')
     log = st.selectbox('Game', logs, format_func=lambda p: p.stem)
     image = log.with_suffix('.png')
     if image.exists():
@@ -445,7 +430,7 @@ def games():
         middle.image(str(image), width='stretch')
         st.markdown('The chart traces each player’s coins round by round. A rising line means pots won; '
                     'a line reaching zero means the player has been eliminated.')
-    with st.expander('Game log (recorded in Indonesian)'):
+    with st.expander('Game log'):
         st.code(log.read_text(encoding='utf-8'), language=None, height=500)
 
 

@@ -1,0 +1,5 @@
+trained_against,tested_against,profit,margin_95
+Passive,Passive,34.18,1.13
+Passive,Aggressive,44.71,1.44
+Aggressive,Passive,33.97,1.15
+Aggressive,Aggressive,44.73,1.47

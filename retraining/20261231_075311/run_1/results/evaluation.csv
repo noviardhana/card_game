@@ -1,0 +1,19 @@
+scenario,strategy,coins_per_round,margin_95
+"100 coins, round 10, neutral trend",AI,38.28,1.99
+"100 coins, round 10, neutral trend",Always call,-16.83,2.12
+"100 coins, round 10, neutral trend",Always fold,-5.0,0.0
+25 coins,AI,7.62,0.56
+25 coins,Always call,-3.85,0.65
+25 coins,Always fold,-5.0,0.0
+50 coins,AI,16.67,1.01
+50 coins,Always call,-9.29,1.19
+50 coins,Always fold,-5.0,0.0
+Rounds 1-5,AI,38.49,1.99
+Rounds 1-5,Always call,-15.09,2.06
+Rounds 1-5,Always fold,-5.0,0.0
+Aggressive trend,AI,38.38,1.99
+Aggressive trend,Always call,-18.24,2.24
+Aggressive trend,Always fold,-5.0,0.0
+Passive trend,AI,37.88,1.97
+Passive trend,Always call,-18.63,2.19
+Passive trend,Always fold,-5.0,0.0

@@ -1,31 +1,31 @@
 """
-Pintu masuk tunggal. Pakai: python main.py <perintah> [opsi]
+Single entry point. Usage: python main.py <command> [options]
 
-  latih        training AI dan laporan (--turnamen, --lanjut, --no-show)
-  evaluasi     kekuatan AI pada enam skenario
-  analisis     menu analisis Q-table
-  tonton       turnamen dengan semua kartu terbuka
-  eksperimen   bom, duel, lawan, modal, laju
-  agen         DQN, opponent modeling, multi-agent, banding
-  tala         penyetelan DQN
-  dashboard    dashboard web (--serve)
+  train        AI training and reports (--tournaments, --resume, --no-show)
+  evaluate     AI strength across six scenarios
+  analyse      Q-table analysis menu
+  watch        tournament with every card visible
+  experiment   bomb, duel, opponent, stake, rate
+  agent        DQN, opponent modelling, multi-agent, compare
+  tune         DQN tuning
+  dashboard    web dashboard (--serve)
 
-Bantuan tiap perintah: python main.py <perintah> --help
+Help for each command: python main.py <command> --help
 """
 import importlib
 import sys
 
-PERINTAH = {
-    'latih': ('turnamen', 'main'), 'evaluasi': ('evaluasi', 'main'),
-    'analisis': ('analisis', 'main'), 'tonton': ('god_mode', 'main'),
-    'eksperimen': ('eksperimen', 'main'), 'agen': ('lanjutan', 'main_agen'),
-    'tala': ('lanjutan', 'main_tala'), 'dashboard': ('dashboard', 'main'),
+COMMANDS = {
+    'train': ('tournament', 'main'), 'evaluate': ('evaluation', 'main'),
+    'analyse': ('analysis', 'main'), 'watch': ('god_mode', 'main'),
+    'experiment': ('experiments', 'main'), 'agent': ('advanced', 'main_agent'),
+    'tune': ('advanced', 'main_tuning'), 'dashboard': ('dashboard', 'main'),
 }
 
 if __name__ == '__main__':
-    if len(sys.argv) < 2 or sys.argv[1] not in PERINTAH:
+    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
         print(__doc__)
         sys.exit(0 if sys.argv[1:] in ([], ['-h'], ['--help']) else 2)
-    modul, fungsi = PERINTAH[sys.argv[1]]
+    modul, func = COMMANDS[sys.argv[1]]
     sys.argv = [f'main.py {sys.argv[1]}'] + sys.argv[2:]
-    getattr(importlib.import_module(f'merah_biru.{modul}'), fungsi)()
+    getattr(importlib.import_module(f'red_blue.{modul}'), func)()

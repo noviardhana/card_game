@@ -1,0 +1,18 @@
+profile,bluff_attempt,bluffs_won,bluff_win_rate_percent,tournament_win_rate_percent,bluff_value_coins,margin_95
+Rock,231980,116487,50.21,1.75,-2.24,0.12
+Calling_Station,1678,510,30.39,5.23,-22.43,2.55
+Maniac,70785,36920,52.16,4.88,-1.9,0.55
+Bomb_Fearer,110343,53738,48.7,9.21,-4.88,0.19
+Trapper,219333,90680,41.34,16.56,-10.86,0.14
+Pressure_Sensitive,367745,119743,32.56,14.22,-17.45,0.14
+Copycat,100493,38560,38.37,12.04,-9.94,0.18
+Kelly_like,21788,8125,37.29,14.34,-10.41,0.37
+Learning_AI,113544,30641,26.99,34.38,-25.78,0.38
+
+RINGKASAN_GLOBAL,,,,,
+total_bluff_attempt,1237689
+total_bluffs_won,495404
+global_bluff_win_rate_percent,40.03
+bomb_total,657382
+double_joker_total (double joker),329344
+"bomb_tie_total (pot refunded, no winner)",9404

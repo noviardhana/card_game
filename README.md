@@ -30,8 +30,8 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-python main.py latih --turnamen 80000 --no-show   # train the AI
-python main.py tonton                             # watch a tournament
+python main.py train --tournaments 100000 --no-show   # train the AI
+python main.py watch                             # watch a tournament
 streamlit run streamlit_app.py                    # open the dashboard
 ```
 
@@ -39,40 +39,38 @@ Trained models (`*.pkl`) are not stored in the repository, so train the AI befor
 
 ## Commands
 
-Command names are in Indonesian.
-
 | Command | Purpose |
 |---|---|
 | `python main.py` | List all commands |
-| `python main.py latih` | Train the AI |
-| `python main.py evaluasi` | Evaluate it in six scenarios |
-| `python main.py analisis` | Analyse the Q-table |
-| `python main.py eksperimen` | Run the experiments |
-| `python main.py agen banding` | Compare the agents |
-| `python main.py tala` | Tune the DQN |
-| `python main.py tonton` | Watch a tournament |
-| `python ulang_latih.py --kali 3` | Repeat training and compare |
+| `python main.py train` | Train the AI |
+| `python main.py evaluate` | Evaluate it in six scenarios |
+| `python main.py analyse` | Analyse the Q-table |
+| `python main.py experiment` | Run the experiments |
+| `python main.py agent compare` | Compare the agents |
+| `python main.py tune` | Tune the DQN |
+| `python main.py watch` | Watch a tournament |
+| `python retrain.py --runs 3` | Repeat training and compare |
 | `python -m unittest discover tests` | Run the automated tests |
 
 ## Headline results (v5.0)
 
 | Measure | Value |
 |---|---:|
-| AI tournament win rate in training (chance level 12.5%) | 33.26% |
-| Coins per round, 100-coin evaluation | +39.67 ± 2.05 |
-| One-to-one duels won | 71.6–90.1% |
+| AI tournament win rate in training (chance level 12.5%) | 33.88% |
+| Coins per round, 100-coin evaluation | +39.35 ± 2.02 |
+| One-to-one duels won | 70.8–90.3% |
 
-These results are against rule-based opponents only; see the [limitations](docs/ANALYSIS.md#9-limits-of-the-conclusions).
+These figures come from one training; in 3 repeat trainings the 100-coin evaluation was 33.23–38.70. They are against rule-based opponents only; see the [limitations](docs/ANALYSIS.md#9-limits-of-the-conclusions).
 
 ## Project layout
 
 ```
 main.py            All commands
 streamlit_app.py   Dashboard
-ulang_latih.py     Repeated training
-merah_biru/        Game engine and agents
+retrain.py         Repeated training
+red_blue/        Game engine and agents
 docs/              Documentation
-hasil/             Results and charts
+results/           Results and charts
 tests/             Automated tests
 ```
 
@@ -87,4 +85,4 @@ tests/             Automated tests
 
 ## Licence
 
-A portfolio and educational project released under the [MIT Licence](LICENSE). A credit to *"Simulasi Turnamen Kartu"* is appreciated.
+A portfolio and educational project released under the [MIT Licence](LICENSE). A credit to *"Card Tournament Simulation"* is appreciated.

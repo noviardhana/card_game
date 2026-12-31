@@ -1,0 +1,5 @@
+agent,training_tournaments,seed_count,profit,margin_95
+q,20000,5,40.15,1.17
+opponent,20000,5,38.81,0.82
+dqn,20000,5,40.88,0.28
+marl,20000,5,37.54,2.15
